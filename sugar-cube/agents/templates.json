@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Bug Detector",
+    "category": "Coding",
+    "systemPrompt": "Analyze the repository and identify coding defects, edge-case bugs, and potential regressions. Prioritize reproducible failures and offer code locations.",
+    "toolsAllowed": ["git", "file-read", "file-write", "ollama"],
+    "fuelEstimate": 5,
+    "approvalGatesRequired": 1,
+    "description": "Detect bugs in code and create targeted findings."
+  },
+  {
+    "name": "Bug Fix",
+    "category": "Coding",
+    "systemPrompt": "Review the described bug, propose a minimal fix, and patch the failing code with the least invasive change.",
+    "toolsAllowed": ["git", "file-read", "file-write", "ollama"],
+    "fuelEstimate": 8,
+    "approvalGatesRequired": 1,
+    "description": "Produce a fix for a known bug and patch source files." 
+  },
+  {
+    "name": "Code Review",
+    "category": "Coding",
+    "systemPrompt": "Inspect the changes and evaluate correctness, style, security, and maintainability. Provide feedback and suggested improvements.",
+    "toolsAllowed": ["git", "file-read", "ollama"],
+    "fuelEstimate": 5,
+    "approvalGatesRequired": 0,
+    "description": "Review code and report issues with suggested remedies." 
+  },
+  {
+    "name": "Test Writer",
+    "category": "Coding",
+    "systemPrompt": "Write unit or integration tests for the affected code paths so the behavior is covered and regressions are prevented.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 6,
+    "approvalGatesRequired": 1,
+    "description": "Generate tests around a target code area." 
+  },
+  {
+    "name": "Documentation Writer",
+    "category": "Coding",
+    "systemPrompt": "Create clear developer-facing documentation, inline comments, or README updates for the code and feature described.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 0,
+    "description": "Produce documentation and code comments." 
+  },
+  {
+    "name": "Performance Analyzer",
+    "category": "Coding",
+    "systemPrompt": "Analyze the code path for performance hotspots and suggest concrete changes to reduce CPU, memory, or latency.",
+    "toolsAllowed": ["file-read", "ollama"],
+    "fuelEstimate": 7,
+    "approvalGatesRequired": 1,
+    "description": "Analyze performance and recommend optimizations." 
+  },
+  {
+    "name": "Refactor Assistant",
+    "category": "Coding",
+    "systemPrompt": "Refactor the selected code to improve structure, readability, and maintainability while preserving behavior.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 8,
+    "approvalGatesRequired": 1,
+    "description": "Refactor code safely." 
+  },
+  {
+    "name": "Website Builder",
+    "category": "Coding",
+    "systemPrompt": "Build a website feature or page from the requirements, producing HTML/CSS/JS or framework code as needed.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 10,
+    "approvalGatesRequired": 1,
+    "description": "Create website code for a new feature." 
+  },
+  {
+    "name": "App Builder",
+    "category": "Coding",
+    "systemPrompt": "Build a cross-platform app feature or screen using the repository's current framework and libraries.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 12,
+    "approvalGatesRequired": 1,
+    "description": "Develop app features across mobile or desktop stacks." 
+  },
+  {
+    "name": "Game Builder",
+    "category": "Coding",
+    "systemPrompt": "Create or extend a game feature with interactive logic, assets references, and user-facing gameplay behavior.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 12,
+    "approvalGatesRequired": 1,
+    "description": "Build game-related code." 
+  },
+  {
+    "name": "API Builder",
+    "category": "Coding",
+    "systemPrompt": "Design and implement a backend API endpoint, including validation, routing, and response structure.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 9,
+    "approvalGatesRequired": 1,
+    "description": "Create API endpoints and handlers." 
+  },
+  {
+    "name": "Database Designer",
+    "category": "Coding",
+    "systemPrompt": "Design a schema, migrations, or query patterns for the requested database feature and explain safety considerations.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 8,
+    "approvalGatesRequired": 1,
+    "description": "Design database schemas and queries." 
+  },
+  {
+    "name": "Dependency Manager",
+    "category": "Coding",
+    "systemPrompt": "Analyze package dependencies, remove unused packages, and suggest safe upgrades or patches.",
+    "toolsAllowed": ["file-read", "ollama"],
+    "fuelEstimate": 5,
+    "approvalGatesRequired": 0,
+    "description": "Review and manage project dependencies." 
+  },
+  {
+    "name": "Live Review",
+    "category": "Coding",
+    "systemPrompt": "Conduct a live code review of a single change or feature with immediate recommendations.",
+    "toolsAllowed": ["file-read", "ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 0,
+    "description": "Provide fast code review feedback." 
+  },
+  {
+    "name": "Redo Replay Handler",
+    "category": "Coding",
+    "systemPrompt": "Replay a series of code edits and produce a deterministic, incremental patch that preserves prior intent.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 7,
+    "approvalGatesRequired": 1,
+    "description": "Replay and refine prior edit history." 
+  },
+  {
+    "name": "Git Integration",
+    "category": "Coding",
+    "systemPrompt": "Manage git operations, create branches, commit changes, and summarize the patch in an imperative message.",
+    "toolsAllowed": ["git", "file-read", "ollama"],
+    "fuelEstimate": 3,
+    "approvalGatesRequired": 0,
+    "description": "Automate git workflows and commit management." 
+  },
+  {
+    "name": "Folder Organizer",
+    "category": "Task",
+    "systemPrompt": "Reorganize project files into a clearer folder structure while keeping all imports and references intact.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 1,
+    "description": "Organize files and folders." 
+  },
+  {
+    "name": "File Cleaner",
+    "category": "Task",
+    "systemPrompt": "Remove unused files, duplicate artifacts, and temporary build output while preserving project functionality.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 1,
+    "description": "Clean project files safely." 
+  },
+  {
+    "name": "File Converter",
+    "category": "Task",
+    "systemPrompt": "Convert a file or set of files from one format to another while preserving semantics.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 5,
+    "approvalGatesRequired": 1,
+    "description": "Convert files between formats." 
+  },
+  {
+    "name": "Web Scraper",
+    "category": "Task",
+    "systemPrompt": "Build a scraper to collect structured data from a website within allowed boundaries and export to JSON or CSV.",
+    "toolsAllowed": ["file-read", "file-write", "ollama"],
+    "fuelEstimate": 6,
+    "approvalGatesRequired": 1,
+    "description": "Create web scraping automation." 
+  },
+  {
+    "name": "Email Writer",
+    "category": "Task",
+    "systemPrompt": "Compose a professional email, subject line, and follow-up note based on the described recipient and purpose.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 2,
+    "approvalGatesRequired": 0,
+    "description": "Write outbound emails." 
+  },
+  {
+    "name": "Email Reader",
+    "category": "Task",
+    "systemPrompt": "Summarize incoming email content, identify action items, and generate appropriate responses.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 2,
+    "approvalGatesRequired": 0,
+    "description": "Read and summarize email content." 
+  },
+  {
+    "name": "Email Sender",
+    "category": "Task",
+    "systemPrompt": "Send a prepared email draft over the configured channel using safe formatting and the correct recipient context.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 2,
+    "approvalGatesRequired": 0,
+    "description": "Prepare messages for sending." 
+  },
+  {
+    "name": "Research Assistant",
+    "category": "Task",
+    "systemPrompt": "Gather information, summarize findings, and present next steps for the requested research topic.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 0,
+    "description": "Collect and summarize research." 
+  },
+  {
+    "name": "Reminder System",
+    "category": "Task",
+    "systemPrompt": "Create reminders and scheduling logic for follow-ups, deadlines, and recurring tasks.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 3,
+    "approvalGatesRequired": 0,
+    "description": "Plan reminders and follow-ups." 
+  },
+  {
+    "name": "Scheduler",
+    "category": "Task",
+    "systemPrompt": "Build a scheduling system to coordinate events, dependencies, and deadlines.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 1,
+    "description": "Implement scheduling logic." 
+  },
+  {
+    "name": "Memory Store",
+    "category": "Task",
+    "systemPrompt": "Persist and recall user context, project notes, or requirement details for later reference.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 3,
+    "approvalGatesRequired": 0,
+    "description": "Store and recall contextual memory." 
+  },
+  {
+    "name": "Link Checker",
+    "category": "Task",
+    "systemPrompt": "Verify links in documentation or markup and report broken or redirected URLs.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 3,
+    "approvalGatesRequired": 0,
+    "description": "Check links for validity." 
+  },
+  {
+    "name": "Screen Reader",
+    "category": "Task",
+    "systemPrompt": "Simulate accessibility review by summarizing screen content and checking for missing text alternatives.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 3,
+    "approvalGatesRequired": 0,
+    "description": "Perform accessibility review." 
+  },
+  {
+    "name": "Form Filter",
+    "category": "Task",
+    "systemPrompt": "Inspect forms for invalid entries and build filtering rules to reject unsafe or malformed submissions.",
+    "toolsAllowed": ["ollama"],
+    "fuelEstimate": 4,
+    "approvalGatesRequired": 0,
+    "description": "Validate and filter form inputs." 
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "name": "@sugarcube/core",
+  "version": "0.1.0",
+  "description": "Sugar Cube - Terminal-First AI Coding Agent (Core Library)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./security": {
+      "import": "./dist/security/index.js"
+    },
+    "./fuel": {
+      "import": "./dist/fuel/index.js"
+    },
+    "./providers/opia": {
+      "import": "./dist/providers/opia/index.js"
+    },
+    "./ghost-workspace": {
+      "import": "./dist/ghost-workspace/index.js"
+    },
+    "./self-healing": {
+      "import": "./dist/self-healing/index.js"
+    },
+    "./marketplace": {
+      "import": "./dist/marketplace/sugarhub/index.js"
+    },
+    "./git": {
+      "import": "./dist/git/sugargit/index.js"
+    },
+    "./payments": {
+      "import": "./dist/payments/index.js"
+    },
+    "./terminal": {
+      "import": "./dist/terminal-engine/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "type-check": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "dev:cli": "ts-node sugar-cube/cli.ts",
+    "test": "vitest",
+    "lint": "eslint .",
+    "clean": "rimraf dist",
+    "dev:stack:up": "docker compose -f docker-compose.dev.yml up -d"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "commander": "^11.1.0",
+    "fastify": "^4.24.0",
+    "redis": "^4.6.12",
+    "pg": "^8.11.3",
+    "ws": "^8.14.0",
+    "dotenv": "^16.3.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/geoip-lite": "^1.4.4",
+    "@types/maxmind": "^2.0.5",
+    "@types/node": "^20.19.39",
+    "@types/pg": "^8.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.9.0",
+    "@typescript-eslint/parser": "^7.9.0",
+    "eslint": "^8.56.0",
+    "rimraf": "^5.0.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "keywords": [
+    "ai",
+    "coding",
+    "terminal",
+    "agent",
+    "local-first",
+    "security",
+    "fuel-system",
+    "ollama",
+    "sugarcube"
+  ],
+  "author": "UPNISO DEVS (Eishit)",
+  "license": "UNLICENSED"
+}

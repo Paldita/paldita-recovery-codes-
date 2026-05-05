@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        working-directory: sugar-cube
+        run: npm ci
+      - name: Lint
+        working-directory: sugar-cube
+        run: npm run lint
+      - name: Run tests
+        working-directory: sugar-cube
+        run: npm test
+      - name: Build package
+        working-directory: sugar-cube
+        run: npm run build
+      - name: Package bundle
+        working-directory: sugar-cube
+        run: npm pack

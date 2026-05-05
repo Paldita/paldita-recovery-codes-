@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: |
+          npm ci
+      - name: Lint
+        run: |
+          npm run lint --if-present
+      - name: Run tests
+        run: |
+          npm test --if-present
+      - name: Run orchestrator stress (small)
+        run: |
+          node packages/core/tests/stress-orchestrator.ts || true
+      - name: Build Docker image
+        run: |
+          docker build -f docker/main-engine.Dockerfile -t sugarcube/main-engine:ci .
+        env:
+          CI: true

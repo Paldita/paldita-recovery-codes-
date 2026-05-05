@@ -1,0 +1,87 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sugar-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: sugar
+      POSTGRES_PASSWORD: sugar
+      POSTGRES_DB: sugarcube
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U sugar -d sugarcube || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7
+    container_name: sugar-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sugar-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    environment:
+      OLLAMA_API_KEY: ""
+    healthcheck:
+      test: ["CMD-SHELL","curl -sSf http://localhost:11434/api/tags || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  gitea:
+    image: gitea/gitea:1.22
+    container_name: sugar-gitea
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      - "22222:22"
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    volumes:
+      - gitea-data:/data
+    healthcheck:
+      test: ["CMD-SHELL","curl -sSf http://localhost:3000 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  migrator:
+    image: postgres:16
+    container_name: sugar-migrator
+    depends_on:
+      - postgres
+    volumes:
+      - ./migrations:/workspace/migrations:ro
+    environment:
+      PGPASSWORD: sugar
+    entrypoint: ["/bin/sh","-c"]
+    command: |
+      "until pg_isready -h postgres -p 5432; do sleep 1; done;
+      for f in /workspace/migrations/*.sql; do
+        echo 'Running' $f;
+        psql -h postgres -U sugar -d sugarcube -f $f || exit 1;
+      done;
+      echo 'Migrations complete.';"
+    restart: 'no'
+
+volumes:
+  pgdata:
+  gitea-data:
