@@ -5,6 +5,7 @@
  */
 
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
+import type { AdapterRegistry } from './adapters/factory.js';
 
 export interface MainEngineConfig {
   port: number;
@@ -21,11 +22,15 @@ async function tryImport<T = any>(p: string): Promise<T | null> {
   }
 }
 
-export async function createMainEngine(config: MainEngineConfig): Promise<FastifyInstance> {
+export async function createMainEngine(config: MainEngineConfig, adapters?: AdapterRegistry): Promise<FastifyInstance> {
   const FastifyPkg = await tryImport('fastify');
   if (!FastifyPkg) throw new Error('Fastify is not installed. Please install fastify before starting the Main Engine.');
   const Fastify = (FastifyPkg as any).default ?? FastifyPkg;
   const fastify = Fastify({ logger: true });
+
+  fastify.addHook('preHandler', async (req: FastifyRequest) => {
+    (req as any).adapters = adapters ?? null;
+  });
 
   // Health endpoint
   fastify.get('/health', async () => {
@@ -135,6 +140,146 @@ export async function createMainEngine(config: MainEngineConfig): Promise<Fastif
   });
 
   // WebSocket mount note: leave WebSocket wiring to a dedicated module (no placeholder here)
+
+  // Adapter Endpoints
+  // OpenClaw memory sync and search
+  fastify.post('/adapters/openclaw/sync', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.openclaw) {
+        return reply.status(503).send({ error: 'OpenClaw adapter not available' });
+      }
+      const { userId, projectId, extraPaths } = body;
+      const count = await adapters.openclaw.syncMemory(userId, projectId ?? null, extraPaths);
+      return reply.send({ success: true, syncedChunks: count });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  fastify.post('/adapters/openclaw/search', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.openclaw) {
+        return reply.status(503).send({ error: 'OpenClaw adapter not available' });
+      }
+      const { userId, projectId, query, topK } = body;
+      const results = await adapters.openclaw.search(userId, projectId ?? null, query, topK ?? 5);
+      return reply.send({ results });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  // Paperclip issue management
+  fastify.get('/adapters/paperclip/issues', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const adapters = (req as any).adapters;
+      if (!adapters?.paperclip) {
+        return reply.status(503).send({ error: 'Paperclip adapter not available' });
+      }
+      const issues = await adapters.paperclip.listIssues();
+      return reply.send({ issues });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  fastify.post('/adapters/paperclip/issues', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.paperclip) {
+        return reply.status(503).send({ error: 'Paperclip adapter not available' });
+      }
+      const { title, description } = body;
+      const issue = await adapters.paperclip.createIssue(title, description);
+      return reply.status(201).send(issue);
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  // Ruflo task coordination
+  fastify.get('/adapters/ruflo/tasks', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const adapters = (req as any).adapters;
+      if (!adapters?.ruflo) {
+        return reply.status(503).send({ error: 'Ruflo adapter not available' });
+      }
+      const tasks = adapters.ruflo.listTasks();
+      return reply.send({ tasks });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  fastify.post('/adapters/ruflo/tasks', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.ruflo) {
+        return reply.status(503).send({ error: 'Ruflo adapter not available' });
+      }
+      const { title, description } = body;
+      const task = adapters.ruflo.submitTask(title, description);
+      return reply.status(201).send(task);
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  fastify.patch('/adapters/ruflo/tasks/:id', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const { id } = (req as any).params ?? {};
+      const body = (req as any).body ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.ruflo) {
+        return reply.status(503).send({ error: 'Ruflo adapter not available' });
+      }
+      const { assignee, status } = body;
+      let task = adapters.ruflo.getTask(id);
+      if (assignee) task = adapters.ruflo.assignTask(id, assignee);
+      if (status) task = adapters.ruflo.updateTaskStatus(id, status);
+      return reply.send(task);
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  // ClaudeCode session memory
+  fastify.post('/adapters/claude-code/sessions/:sessionId/memory', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const { sessionId } = (req as any).params ?? {};
+      const body = (req as any).body ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.claudeCode) {
+        return reply.status(503).send({ error: 'ClaudeCode adapter not available' });
+      }
+      const { type, content } = body;
+      const memory = await adapters.claudeCode.storeMemory(sessionId, type, content);
+      return reply.status(201).send(memory);
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  fastify.get('/adapters/claude-code/sessions/:sessionId/memory', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const { sessionId } = (req as any).params ?? {};
+      const query = (req as any).query ?? {};
+      const adapters = (req as any).adapters;
+      if (!adapters?.claudeCode) {
+        return reply.status(503).send({ error: 'ClaudeCode adapter not available' });
+      }
+      const memories = await adapters.claudeCode.queryMemories(sessionId, query.type);
+      return reply.send({ memories });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
 
   console.log(`✓ Main Engine initialized on http://${config.host}:${config.port}`);
   return fastify as FastifyInstance;

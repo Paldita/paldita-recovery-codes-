@@ -45,9 +45,8 @@ export { FeedbackAnalyzer, FeedbackLoop } from './feedback.js';
 // Failure Safeguards
 export { FailureSafeguards, GuardedMemoryRouter } from './guards.js';
 
-/**
- * Create a fully initialized memory system
- */
+// Enhanced Manager
+export { EnhancedMemoryManager } from './enhanced_manager.js';
 import { MemoryRegistry } from './core/registry.js';
 import { MemoryRouter } from './core/router.js';
 import { SignalBus } from './signals/bus.js';

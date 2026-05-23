@@ -12,6 +12,14 @@ import { createAutoCommit } from './git/sugargit/ai-commits.js';
 import { getDeviceFingerprint } from './security/device.js';
 import { createSessionManager } from './security/index.js';
 import { verifyToolIntegrity, scanToolSecurity, publishToSugarHub, installToolFromHub } from './marketplace/sugarhub/security.js';
+import {
+  detectIndicatorType,
+  getCyberToolDefinitions,
+  investigateIndicator,
+  queryCyberTool,
+  type CyberToolId,
+  type CyberToolResult,
+} from './terminal-engine/cyber.js';
 
 const VERSION = '2026.1.0';
 const DEFAULT_MODEL: 'fast' | 'smart' | 'deep' = (process.env.DEFAULT_OPIA_MODEL as any) ?? 'fast';
@@ -38,6 +46,56 @@ async function getFuelBalance(userId: string): Promise<string> {
 function renderHeader(model: string, fuel: string): string {
   return `\nSugar Cube v${VERSION} — Active Model: ${model} — Fuel: ${fuel}\n` +
     '────────────────────────────────────────────────────────────────\n';
+}
+
+function renderCyberResult(result: CyberToolResult, json = false): string {
+  if (json) return JSON.stringify(result, null, 2);
+  const lines = [
+    `[${result.ok ? 'ok' : 'needs-config'}] ${result.tool}: ${result.summary}`,
+  ];
+  if (result.source) lines.push(`source: ${result.source}`);
+  if (result.nextSteps?.length) lines.push(`next: ${result.nextSteps.join(' ')}`);
+  if (result.data !== undefined) lines.push(`data: ${JSON.stringify(result.data, null, 2)}`);
+  return lines.join('\n');
+}
+
+async function createOrchestratorWithAdapters(userId: string): Promise<AgentOrchestrator> {
+  const orchestrator = new AgentOrchestrator(userId, DEFAULT_MODEL);
+  await orchestrator.initAdapters();
+  return orchestrator;
+}
+
+async function runCyberCommand(action: string | undefined, target: string | undefined, opts: any): Promise<void> {
+  if (!action || action === 'list') {
+    const rows = getCyberToolDefinitions().map((tool) => {
+      const env = tool.env?.length ? ` env=${tool.env.join(',')}` : '';
+      return `- ${tool.id}: ${tool.capability} via ${tool.name}.${env}`;
+    });
+    console.log(rows.join('\n'));
+    return;
+  }
+
+  if (!target) {
+    throw new Error('A target indicator, ATT&CK technique, or search term is required.');
+  }
+
+  if (action === 'investigate') {
+    const results = await investigateIndicator(target, {
+      limit: opts.limit ? Number(opts.limit) : undefined,
+      splunkIndex: opts.index,
+      splunkSearch: opts.search,
+    });
+    console.log(opts.json ? JSON.stringify(results, null, 2) : results.map((result) => renderCyberResult(result)).join('\n\n'));
+    return;
+  }
+
+  const result = await queryCyberTool(action as CyberToolId, target, {
+    indicatorType: opts.type ?? detectIndicatorType(target),
+    limit: opts.limit ? Number(opts.limit) : undefined,
+    splunkIndex: opts.index,
+    splunkSearch: opts.search,
+  });
+  console.log(renderCyberResult(result, Boolean(opts.json)));
 }
 
 async function verifyMarketplaceTool(name: string, toolPath: string, expectedHash: string, expectedSignature: string | undefined, hmacSecret: string) {
@@ -89,7 +147,7 @@ async function runInteractiveSession(): Promise<void> {
       }
 
       console.log('\n⏳ Planning agent work...');
-      const orchestrator = new AgentOrchestrator(userId, DEFAULT_MODEL);
+      const orchestrator = await createOrchestratorWithAdapters(userId);
       const workers = await orchestrator.spawnAgents(input);
       const stopMonitor = await orchestrator.monitorAgents(workers);
       const results = await orchestrator.distributeWork(workers);
@@ -175,6 +233,16 @@ program
   });
 
 program
+  .command('cyber [action] [target]')
+  .description('Run cyber investigation tools: otx, virustotal, sigma, mitre-attack, anyrun, zeek, splunk, investigate, list')
+  .option('--type <type>', 'indicator type override: ip, domain, url, hash, cve, attack-technique')
+  .option('--limit <number>', 'maximum local/SIEM results to return')
+  .option('--index <name>', 'Splunk index name')
+  .option('--search <query>', 'full Splunk search query')
+  .option('--json', 'print raw JSON')
+  .action(runCyberCommand);
+
+program
   .command('auth')
   .description('Authenticate and create Trust Card')
   .action(async () => {
@@ -189,6 +257,188 @@ program
   .description('Clear session and revoke token')
   .action(() => {
     console.log('Logout: local session cleared.');
+  });
+
+// Adapter commands
+program
+  .command('openclaw <action> [target]')
+  .description('OpenClaw memory management: sync <projectId?>, search <query>')
+  .action(async (action: string, target: string | undefined, opts: any) => {
+    const userId = process.env.SUGAR_CUBE_USER_ID ?? 'dev-user';
+    const projectId = target || null;
+
+    if (action === 'sync') {
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(userId);
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.openclaw) {
+          console.error('OpenClaw adapter not available');
+          process.exit(1);
+        }
+        const count = await adapters.openclaw.syncMemory(userId, projectId);
+        console.log(`✓ Synced ${count} memory chunks`);
+      } catch (err: any) {
+        console.error('Sync failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else if (action === 'search') {
+      if (!target) {
+        console.error('openclaw search <query> required');
+        process.exit(1);
+      }
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(userId);
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.openclaw) {
+          console.error('OpenClaw adapter not available');
+          process.exit(1);
+        }
+        const results = await adapters.openclaw.search(userId, projectId, target, 5);
+        console.log(`Found ${results.length} results:\n`);
+        results.forEach((result: any, idx: number) => {
+          console.log(`[${idx + 1}] ${result.id}`);
+          console.log(`    ${result.content.substring(0, 100)}...`);
+        });
+      } catch (err: any) {
+        console.error('Search failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else {
+      console.error('openclaw: action must be sync or search');
+      process.exit(1);
+    }
+  });
+
+program
+  .command('paperclip <action> [details...]')
+  .description('Paperclip issue tracking: list, create <title> <description>')
+  .action(async (action: string, details: string[] | undefined) => {
+    if (action === 'list') {
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(process.env.SUGAR_CUBE_USER_ID ?? 'dev-user');
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.paperclip) {
+          console.error('Paperclip adapter not available');
+          process.exit(1);
+        }
+        const issues = await adapters.paperclip.listIssues();
+        console.log(`Found ${issues.length} issue(s):\n`);
+        issues.forEach((issue: any) => {
+          console.log(`[${issue.id}] ${issue.title}`);
+          console.log(`    ${issue.description.substring(0, 80)}...`);
+        });
+      } catch (err: any) {
+        console.error('List failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else if (action === 'create') {
+      const title = details?.[0];
+      const description = details?.slice(1).join(' ');
+      if (!title || !description) {
+        console.error('paperclip create <title> <description> required');
+        process.exit(1);
+      }
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(process.env.SUGAR_CUBE_USER_ID ?? 'dev-user');
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.paperclip) {
+          console.error('Paperclip adapter not available');
+          process.exit(1);
+        }
+        const issue = await adapters.paperclip.createIssue(title, description);
+        console.log(`✓ Issue created: ${issue.id}`);
+      } catch (err: any) {
+        console.error('Create failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else {
+      console.error('paperclip: action must be list or create');
+      process.exit(1);
+    }
+  });
+
+program
+  .command('ruflo <action> [target] [value]')
+  .description('Ruflo task coordination: list, create <title> <description>, assign <id> <assignee>, status <id> <status>')
+  .action(async (action: string, target: string | undefined, value: string | undefined) => {
+    const userId = process.env.SUGAR_CUBE_USER_ID ?? 'dev-user';
+
+    if (action === 'list') {
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(userId);
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.ruflo) {
+          console.error('Ruflo adapter not available');
+          process.exit(1);
+        }
+        const tasks = adapters.ruflo.listTasks();
+        console.log(`Found ${tasks.length} task(s):\n`);
+        tasks.forEach((task: any) => {
+          console.log(`[${task.id}] ${task.title} [${task.status}]`);
+          if (task.assignee) console.log(`    assignee: ${task.assignee}`);
+        });
+      } catch (err: any) {
+        console.error('List failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else if (action === 'create') {
+      if (!target || !value) {
+        console.error('ruflo create <title> <description> required');
+        process.exit(1);
+      }
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(userId);
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.ruflo) {
+          console.error('Ruflo adapter not available');
+          process.exit(1);
+        }
+        const task = adapters.ruflo.submitTask(target, value);
+        console.log(`✓ Task created: ${task.id}`);
+      } catch (err: any) {
+        console.error('Create failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else if (action === 'assign') {
+      if (!target || !value) {
+        console.error('ruflo assign <id> <assignee> required');
+        process.exit(1);
+      }
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(userId);
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.ruflo) {
+          console.error('Ruflo adapter not available');
+          process.exit(1);
+        }
+        const task = adapters.ruflo.assignTask(target, value);
+        console.log(`✓ Task assigned: ${task.id} -> ${value}`);
+      } catch (err: any) {
+        console.error('Assign failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else if (action === 'status') {
+      if (!target || !value) {
+        console.error('ruflo status <id> <status> required');
+        process.exit(1);
+      }
+      try {
+        const orchestrator = await createOrchestratorWithAdapters(userId);
+        const adapters = (orchestrator as any).adapters;
+        if (!adapters?.ruflo) {
+          console.error('Ruflo adapter not available');
+          process.exit(1);
+        }
+        const task = adapters.ruflo.updateTaskStatus(target, value as any);
+        console.log(`✓ Task status updated: ${task.id} [${task.status}]`);
+      } catch (err: any) {
+        console.error('Status update failed:', err?.message ?? err);
+        process.exit(1);
+      }
+    } else {
+      console.error('ruflo: action must be list, create, assign, or status');
+      process.exit(1);
+    }
   });
 
 program.parse(process.argv);

@@ -1,0 +1,54 @@
+Project: Sugar-Cube <> OpenClaw merge
+Date: 2026-05-22
+
+Summary:
+- Purpose: Merge missing OpenClaw gateway/protocol/server implementations into the Sugar-Cube codebase and remediate security findings.
+- Workspace roots inspected: sugar-cube/src (target), openclaw/openclaw/src (source).
+
+What I've done so far:
+- Inventory: counted files in gateway and tasks trees.
+  - sugar-cube/src/gateway: 460 files
+  - openclaw/openclaw/src/gateway: 716 files
+  - openclaw includes 256 gateway files not present in sugar-cube (breakdown below).
+  - tasks: both trees have 52 files — tasks are matched.
+- Identified primary merge gaps:
+  - protocol/: 43 files (schemas, protocol primitives, client-info, version, etc.)
+  - server-methods/: 133 files (agent APIs, artifacts, chat/media, channels, approvals, attachments, etc.)
+  - server/: 48 files (runtime, http, ws, plugins, readiness, health, hooks)
+  - methods/: 4 files (method descriptors/registry)
+  - root-level gateway files: ~27 files
+  - test/: 1 file
+- Performed static scan analysis (from report.txt): Semgrep flagged configuration/container issues and unsafe-format string warnings; some test files timed out during scanning.
+- Dependency scan (from BUG.txt): identified CVEs in dependencies: langsmith (HIGH), protobufjs (MEDIUM), uuid (MEDIUM), ws (fix available). No CRITICAL/zero-day unknown findings; these are known CVEs with fixes available.
+
+What remains (high-level):
+- Prepare a file-by-file merge map for the 256 open-only gateway files, grouping by feature and target location in sugar-cube.
+- For each file, decide: copy/merge/adapt/skip. Some files are runtime-specific or duplicate tests that shouldn't be merged.
+- Apply merges in a reviewable commit series (not yet executed).
+- Upgrade vulnerable dependencies to fixed versions and adjust package-lock/pnpm-lock accordingly.
+- Harden Docker/Docker Compose: add non-root USER, set security_opt/no-new-privileges and read_only where appropriate.
+- Re-run Semgrep and Trivy to validate fixes.
+
+Immediate next steps I recommend (confirm before I run them):
+1) Produce detailed per-file merge map (file list, purpose, proposed action: merge/adapt/skip).
+2) Review & approve the map (you can request exclusions).
+3) Apply merges as separate commits and run type-check/tests.
+4) Upgrade dependencies and update lockfiles.
+5) Fix Dockerfile and docker-compose issues and re-run scans.
+6) Deliver final "merged vs not merged" TXT report with per-file details in this folder.
+
+Notes about automation and safety:
+- I will not modify code or run upgrades until you confirm the approach for handling files that are tests, platform-specific, or duplicate implementations.
+- Upgrading dependencies may introduce type or runtime changes; I will run lightweight validation but require your CI to fully test.
+
+Files summary (open-only samples):
+- protocol/: schema.ts, client-info.ts, version.ts, protocol/schema/* (agents, sessions, tasks, commands, plugins)
+- server-methods/: agent.ts, agents.ts, artifacts.ts, chat-transcript-inject.ts, channels.ts, chat-webchat-media.ts, approval-shared.ts, attachment-normalize.ts, base-hash.ts, etc.
+- server/: server.ts, server-http.ts, server-ws-runtime.ts, server-runtime-services.ts, server-startup-*.ts, server-plugins.ts
+- methods/: descriptor.ts, registry.ts, core-descriptors.ts
+
+Where to from here:
+- Reply "Approve merge plan" to have me generate the full per-file merge map and a proposed commit plan.
+- Reply "Only report" to stop at creating the full TXT report without making changes.
+
+End of thread summary.

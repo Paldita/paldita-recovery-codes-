@@ -21,3 +21,6 @@ export type { SecurityEvent, SecurityWalls } from './walls.js';
 
 export { verifyFrameSignature, computeTestHmac } from './hmac-verify.js';
 export type { SignedFrame, HmacVerificationResult } from './hmac-verify.js';
+
+export { analyzeCommandSafety } from './command-safety.js';
+export type { CommandSafetyBehavior, CommandSafetyFinding, CommandSafetyResult } from './command-safety.js';

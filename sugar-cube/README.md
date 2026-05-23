@@ -46,6 +46,29 @@ Sugar Cube is a **terminal-first AI coding agent** exactly like Claude Code CLI.
 34. **Bootstrap Tokens**: Device onboarding
 35. **Ollama Reasoning**: Output filtering
 36. **SugarGit AI Commits**: Auto-generated messages
+37. **Cyber Terminal Tools**: OTX, VirusTotal, Sigma HQ, MITRE ATT&CK, ANY.RUN, Zeek, and Splunk integrations
+
+---
+
+## Cyber Terminal Tools
+
+Sugar Cube can run cyber investigations from the terminal:
+
+- Threat intelligence: AlienVault OTX (`OTX_API_KEY`)
+- Malware analysis: VirusTotal (`VIRUSTOTAL_API_KEY`)
+- Detection rules: Sigma HQ
+- ATT&CK mapping: MITRE ATT&CK
+- Sandbox analysis: ANY.RUN (`ANYRUN_API_KEY`, optional `ANYRUN_API_URL`)
+- Network telemetry: Zeek (`ZEEK_LOG_DIR`)
+- SIEM integration: Splunk (`SPLUNK_BASE_URL`, `SPLUNK_TOKEN`, optional `SPLUNK_INDEX`)
+
+```bash
+sc cyber list
+sc cyber virustotal 44d88612fea8a8f36de82e1278abb02f
+sc cyber zeek 8.8.8.8 --limit 10
+sc cyber splunk example.com --index security
+sc cyber investigate T1059.001
+```
 
 ---
 

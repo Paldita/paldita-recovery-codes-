@@ -8,6 +8,7 @@ import type { RedisClientType as Redis } from 'redis';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { createMemorySystem } from './memory/index.js';
+import { MemoryLifecycleScheduler } from './memory/scheduler.js';
 import { AgentOrchestrator } from './agents/orchestrator.js';
 
 export interface SugarCubeConfig {
@@ -27,7 +28,8 @@ export interface SugarCubeRuntime {
   config: SugarCubeConfig;
   pool: Pool; // PostgreSQL
   redis: Redis; // Cache + sessions
-  memory: any; // Mem0Memory
+  memory: any; // Memory system with 10-layer architecture
+  lifecycleScheduler: MemoryLifecycleScheduler; // Background memory maintenance
   orchestrator: any; // AgentOrchestrator
   status: 'initializing' | 'running' | 'stopping' | 'error';
 }
@@ -63,6 +65,7 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     redis: null as unknown as Redis,
     status: 'initializing',
     memory: null as any,
+    lifecycleScheduler: null as unknown as MemoryLifecycleScheduler,
     orchestrator: null as any,
   };
 
@@ -132,16 +135,118 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     console.log('🧠 Memory: initializing...');
     const { createMemorySystem } = await import('./memory/index.js');
     runtime.memory = createMemorySystem(runtime.pool, runtime.redis);
+    // Ensure memory adapters are initialized (registers postgres/openclaw/claude adapters)
+    try {
+      await runtime.memory.initialize();
+      console.log('   ✓ Memory adapters initialized');
+    } catch (err: any) {
+      console.warn('   ⚠️ Memory initialization failed:', err && err.message);
+    }
     console.log('   ✓ Memory system ready');
+
+    // Memory Lifecycle Scheduler
+    console.log('🔄 Memory Lifecycle Scheduler: starting...');
+    try {
+      const { MemoryLifecycleScheduler } = await import('./memory/scheduler.js');
+      runtime.lifecycleScheduler = new MemoryLifecycleScheduler(runtime.memory, {
+        decayInterval: 60 * 60 * 1000, // 1 hour
+        consolidateInterval: 6 * 60 * 60 * 1000, // 6 hours
+        archiveInterval: 24 * 60 * 60 * 1000, // 1 day
+        pruneInterval: 7 * 24 * 60 * 60 * 1000, // 7 days
+        enabled: true,
+      });
+      await runtime.lifecycleScheduler.start();
+      console.log('   ✓ Memory Lifecycle Scheduler started');
+    } catch (err: any) {
+      console.warn('   ⚠️ Memory Lifecycle Scheduler initialization failed:', err && err.message);
+    }
 
     // Orchestrator
     console.log('🎯 Orchestrator: initializing...');
     const { AgentOrchestrator } = await import('./agents/orchestrator.js');
     runtime.orchestrator = new AgentOrchestrator('system', 'fast', runtime.pool, runtime.redis);
+    // Inject memory manager into orchestrator (best-effort)
+    try {
+      (runtime.orchestrator as any).memory = runtime.memory.memoryManager ?? runtime.memory;
+      console.log('   ✓ Memory injected into orchestrator');
+    } catch {
+      // non-fatal
+    }
     console.log('   ✓ Orchestrator ready');
+
+    // Adapters: Initialize external integrations (OpenClaw, Paperclip, Ruflo, ClaudeCode)
+    console.log('🔗 Adapters: initializing...');
+    try {
+      const { AdapterFactory } = await import('./adapters/factory.js');
+      const memoryManager = runtime.memory.memoryManager ?? runtime.memory;
+      const adapterRegistry = AdapterFactory.createRegistry(memoryManager, runtime.pool, process.cwd());
+      
+      // Initialize adapters (load resources, discover files, etc.)
+      await AdapterFactory.initializeRegistry(adapterRegistry);
+      
+      // Inject adapter registry into orchestrator for access
+      (runtime.orchestrator as any).adapters = adapterRegistry;
+      
+      console.log('   ✓ All adapters initialized and injected');
+    } catch (err: any) {
+      console.warn('   ⚠️ Adapter initialization failed:', err && err.message);
+      // Non-fatal - system can run without adapters
+    }
 
     // Monitoring: basic process metrics (best-effort)
     console.log('📈 Monitoring: basic setup complete');
+
+    // OpenClaw Gateway: Start in background without blocking Sugar Cube startup.
+    // Disabled when OPENCLAW_DISABLE_GATEWAY=1 to allow dev control.
+    console.log('🌐 OpenClaw Gateway: preparing startup...');
+    try {
+      (async () => {
+        try {
+          if (process.env.OPENCLAW_DISABLE_GATEWAY === '1') {
+            console.log('   ℹ️ OpenClaw Gateway disabled via OPENCLAW_DISABLE_GATEWAY=1');
+            return;
+          }
+          
+          // Try to load gateway from the merged src/gateway/ directory
+          const gatewayModulePaths = [
+            './src/gateway/server.js',
+            './src/gateway/server.ts',
+          ];
+          let gatewayMod: any = null;
+          let lastLoadError: any = null;
+          
+          for (const modulePath of gatewayModulePaths) {
+            try {
+              gatewayMod = await import(modulePath);
+              if (gatewayMod && typeof gatewayMod.startGatewayServer === 'function') {
+                break;
+              }
+            } catch (e: any) {
+              lastLoadError = e;
+            }
+          }
+          
+          if (!gatewayMod || typeof gatewayMod.startGatewayServer !== 'function') {
+            throw lastLoadError ?? new Error('OpenClaw gateway startGatewayServer export not found');
+          }
+          
+          // Start gateway on dynamic port (0 = auto-assign) in background
+          console.log('   ⏳ Starting OpenClaw Gateway...');
+          void gatewayMod
+            .startGatewayServer(0, { controlUiEnabled: false, bind: 'loopback' })
+            .then((port: number) => {
+              console.log(`   ✓ OpenClaw Gateway running on port ${port}`);
+            })
+            .catch((e: any) => {
+              console.warn('   ⚠️ OpenClaw Gateway failed to start:', e && e.message);
+            });
+        } catch (e: any) {
+          console.warn('   ⚠️ Failed to load OpenClaw gateway module:', e && e.message);
+        }
+      })();
+    } catch (err: any) {
+      console.warn('   ⚠️ OpenClaw gateway startup wrapper threw:', err && err.message);
+    }
 
     runtime.status = 'running';
     console.log('✅ Sugar Cube Ready');
@@ -162,6 +267,16 @@ export async function shutdownSugarCube(runtime: SugarCubeRuntime): Promise<void
   console.log('🛑 Sugar Cube Shutting Down...');
 
   try {
+    // Stop Memory Lifecycle Scheduler
+    try {
+      if (runtime.lifecycleScheduler) {
+        await runtime.lifecycleScheduler.stop();
+        console.log('   ✓ Memory Lifecycle Scheduler stopped');
+      }
+    } catch (err: any) {
+      console.warn('   ⚠️ Error stopping Memory Lifecycle Scheduler:', err && err.message);
+    }
+
     // Close PostgreSQL pool
     try {
       if (runtime.pool && (runtime.pool as any).end) {

@@ -12,7 +12,8 @@
 ### Phase 1 Foundation Deliverables
 
 #### ✅ File Inventory (39 Files Total)
-- [x] **security/** 6 files (5 scaffolded + 1 integration)
+
+- [x] security/ 6 files (5 scaffolded + 1 integration)
   - instruction.ts ← HMAC-SHA256 [SCAFFOLD READY]
   - session.ts ← JWT + refresh [SCAFFOLD READY]  
   - device.ts ← 6-factor binding [SCAFFOLD READY]
@@ -26,7 +27,7 @@
   - schema.ts ← PostgreSQL [COMPLETE]
   - index.ts ← Exports [COMPLETE]
 
-- [x] **providers/opia/** 2 files
+- [x] **providers/opia/** 2 files (1 complete + 1 export)
   - client.ts ← Ollama integration [COMPLETE]
   - index.ts ← Exports [COMPLETE]
 

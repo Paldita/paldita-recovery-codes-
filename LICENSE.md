@@ -1,5 +1,3 @@
- Proprietary License
-
 Copyright (c) 2026 Sugar Cube. All rights reserved.
 
 This software and associated files are the exclusive intellectual property of Sugar Cube.

@@ -17,5 +17,17 @@
     "incremental": true
   },
   "include": ["**/*.ts"],
-  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/__tests__/**",
+    "**/test-*.ts",
+    "**/test-helpers*.ts",
+    "**/*.e2e.test.ts",
+    "**/*.live.test.ts",
+    "tests/",
+    // Exclude build/cache files
+    "*.buildinfo"
+  ]
 }

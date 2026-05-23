@@ -1,0 +1,33 @@
+paperclip/paperclip/packages/db/src/migration-runtime.ts(81,30): error TS2307: Cannot find module 'embedded-postgres' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(2,34): error TS2307: Cannot find module 'drizzle-orm' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(3,25): error TS2307: Cannot find module '@paperclipai/db' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(4,35): error TS2307: Cannot find module '@paperclipai/db' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(12,8): error TS2307: Cannot find module '@paperclipai/shared' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(17,8): error TS2307: Cannot find module '@paperclipai/plugin-sdk' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(18,41): error TS2307: Cannot find module '@paperclipai/adapter-utils/ssh' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/environment-runtime.ts(815,8): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/environment-runtime.ts(864,8): error TS7006: Parameter 'candidate' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/sandbox-provider-runtime.ts(8,8): error TS2307: Cannot find module '@paperclipai/shared' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(8,50): error TS2307: Cannot find module '@paperclipai/adapter-utils' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(9,25): error TS2307: Cannot find module '@paperclipai/db' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(10,82): error TS2307: Cannot find module '@paperclipai/db' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(15,8): error TS2307: Cannot find module '@paperclipai/shared' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(16,40): error TS2307: Cannot find module 'drizzle-orm' or its corresponding type declarations.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(1847,12): error TS7006: Parameter 'rows' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2277,11): error TS7006: Parameter 'command' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2356,26): error TS7006: Parameter '_' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2356,29): error TS7006: Parameter 'index' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2773,70): error TS7006: Parameter 'row' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2821,66): error TS2339: Property 'metadata' does not exist on type '{}'.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2887,50): error TS7006: Parameter 'row' implicitly has an 'any' type.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2891,33): error TS2339: Property 'startedAt' does not exist on type '{}'.
+paperclip/paperclip/server/src/services/workspace-runtime.ts(2892,33): error TS2339: Property 'createdAt' does not exist on type '{}'.
+paperclip/paperclip/ui/src/hooks/usePaperclipIssueRuntime.ts(1,44): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+paperclip/paperclip/ui/src/hooks/usePaperclipIssueRuntime.ts(7,8): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+paperclip/paperclip/ui/src/hooks/usePaperclipIssueRuntime.ts(34,14): error TS7006: Parameter 'part' implicitly has an 'any' type.
+paperclip/paperclip/ui/src/hooks/usePaperclipIssueRuntime.ts(35,11): error TS7006: Parameter 'part' implicitly has an 'any' type.
+paperclip/paperclip/ui/src/hooks/usePaperclipIssueRuntime.ts(60,19): error TS7006: Parameter 'message' implicitly has an 'any' type.
+runtime.ts(28,9): error TS2749: 'Pool' refers to a value, but is being used as a type here. Did you mean 'typeof Pool'?
+runtime.ts(62,30): error TS2749: 'Pool' refers to a value, but is being used as a type here. Did you mean 'typeof Pool'?
+runtime.ts(75,126): error TS2749: 'Pool' refers to a value, but is being used as a type here. Did you mean 'typeof Pool'?
+runtime.ts(82,43): error TS2749: 'Pool' refers to a value, but is being used as a type here. Did you mean 'typeof Pool'?

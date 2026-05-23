@@ -1,4 +1,5 @@
-import { initChatModel } from "langchain";
+import { ChatOpenAI } from "@langchain/openai";
+import { Anthropic } from "@langchain/anthropic";
 
 export interface ToolInvocation {
   tool: string;
@@ -41,14 +42,25 @@ function buildLLMPrompt(plan: string, request: string): string {
 }
 
 export async function runLLM(plan: string, request: string): Promise<ToolInvocation> {
-  const modelName = process.env.LLM_MODEL ?? process.env.LANGCHAIN_MODEL ?? "openai:gpt-4o-mini";
-  const modelConfig: Record<string, string> = {
-    ...(process.env.OPENAI_API_KEY ? { apiKey: process.env.OPENAI_API_KEY } : {}),
-    ...(process.env.ANTHROPIC_API_KEY ? { apiKey: process.env.ANTHROPIC_API_KEY } : {}),
-    ...(process.env.LLM_PROVIDER ? { modelProvider: process.env.LLM_PROVIDER } : {})
-  };
+  const provider = process.env.LLM_PROVIDER ?? "openai";
+  const apiKey = process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY;
+  
+  if (!apiKey) {
+    throw new Error("No LLM API key configured (OPENAI_API_KEY or ANTHROPIC_API_KEY)");
+  }
 
-  const model = await initChatModel(modelName, modelConfig);
+  let model;
+  
+  if (provider === "anthropic") {
+    model = new Anthropic({ apiKey });
+  } else {
+    const modelName = process.env.LLM_MODEL ?? "gpt-4o-mini";
+    model = new ChatOpenAI({ 
+      apiKey,
+      modelName,
+      temperature: 0.7
+    });
+  }
   
   // Timeout after 30 seconds
   const timeoutMs = 30000;

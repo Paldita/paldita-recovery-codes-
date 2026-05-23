@@ -1,0 +1,19 @@
+{
+  "results": [
+    {
+      "agentId": "agent-mp3xyti2-fqyjt8",
+      "subtask": {
+        "id": "subtask-1",
+        "title": "Perform the requested work",
+        "description": "write codes of python to ssay hello"
+      },
+      "status": "failed",
+      "output": "",
+      "fuelUsed": 0,
+      "startedAt": "2026-05-13T10:53:39.007Z",
+      "endedAt": "2026-05-13T10:53:39.018Z",
+      "fileChanges": [],
+      "error": ""
+    }
+  ]
+}

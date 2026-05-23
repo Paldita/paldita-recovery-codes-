@@ -1,0 +1,295 @@
+SUGAR CUBE / OPENCLAW MERGE STATUS REPORT
+Generated: 2026-05-23
+
+1. BASELINE AND VERIFICATION
+- merge_map.json is malformed: the file contains a stray token `},git` and could not be parsed by strict JSON tools.
+- Fresh parser pass over the file counted 256 entries: 159 merge and 97 skip.
+- Fresh `git status --short` output contains 14195 lines, including 14127 deletions under `openclaw/`.
+- `LICENSE.md` modified: True.
+- `PRODUCTION_READY_VERIFICATION.md` modified: True.
+- `git diff --name-only -- sugar-cube/src/gateway` returned 0 paths; the fresh command output was: NO_DIFF.
+- Fresh `get_errors` on `sugar-cube` reported: No errors found.
+- Fresh non-test runtime audit for `TODO`/`FIXME`: 0 matches.
+- Fresh non-test runtime audit for `fake`/`stub`: 0 matches.
+- Fresh non-test runtime audit for `mock`: 3 matches in test-oriented files only: `gateway-connection.test-mocks.ts`, `server.agent.gateway-server-agent.mocks.ts`, `test-openai-responses-model.ts`.
+- Placeholder findings that are intentional or safety-related:
+  * `protocol/schema/config.ts` and `protocol/schema/wizard.ts` expose a UI input `placeholder` field.
+  * `known-weak-gateway-secrets.ts` rejects published example placeholder credentials.
+  * `server-methods/chat.ts` uses an oversized-history placeholder for bounded transcript rendering.
+  * `model-pricing-cache.ts` uses placeholder normalization when deriving provider metadata.
+  * `openai-http.ts` contains an image-only placeholder comment and scoped logic.
+
+2. MERGE MAP AGGREGATION BY TARGET ROOT
+- sugar-cube: 256 entries
+
+3. FULL MERGE MAP LEDGER
+MERGE entries:
+- MERGE | file: methods/core-descriptors.ts | target: sugar-cube/src/gateway/methods/core-descriptors.ts | reason: implementation file to merge
+- MERGE | file: methods/descriptor.ts | target: sugar-cube/src/gateway/methods/descriptor.ts | reason: implementation file to merge
+- MERGE | file: methods/registry.ts | target: sugar-cube/src/gateway/methods/registry.ts | reason: implementation file to merge
+- MERGE | file: protocol/client-info.ts | target: sugar-cube/src/gateway/protocol/client-info.ts | reason: implementation file to merge
+- MERGE | file: protocol/connect-error-details.ts | target: sugar-cube/src/gateway/protocol/connect-error-details.ts | reason: implementation file to merge
+- MERGE | file: protocol/index.ts | target: sugar-cube/src/gateway/protocol/index.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema.ts | target: sugar-cube/src/gateway/protocol/schema.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/agent.ts | target: sugar-cube/src/gateway/protocol/schema/agent.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/agents-models-skills.ts | target: sugar-cube/src/gateway/protocol/schema/agents-models-skills.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/artifacts.ts | target: sugar-cube/src/gateway/protocol/schema/artifacts.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/channels.ts | target: sugar-cube/src/gateway/protocol/schema/channels.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/commands.ts | target: sugar-cube/src/gateway/protocol/schema/commands.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/config.ts | target: sugar-cube/src/gateway/protocol/schema/config.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/cron.ts | target: sugar-cube/src/gateway/protocol/schema/cron.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/devices.ts | target: sugar-cube/src/gateway/protocol/schema/devices.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/environments.ts | target: sugar-cube/src/gateway/protocol/schema/environments.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/error-codes.ts | target: sugar-cube/src/gateway/protocol/schema/error-codes.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/exec-approvals.ts | target: sugar-cube/src/gateway/protocol/schema/exec-approvals.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/frames.ts | target: sugar-cube/src/gateway/protocol/schema/frames.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/logs-chat.ts | target: sugar-cube/src/gateway/protocol/schema/logs-chat.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/nodes.ts | target: sugar-cube/src/gateway/protocol/schema/nodes.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/plugin-approvals.ts | target: sugar-cube/src/gateway/protocol/schema/plugin-approvals.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/plugins.ts | target: sugar-cube/src/gateway/protocol/schema/plugins.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/primitives.ts | target: sugar-cube/src/gateway/protocol/schema/primitives.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/protocol-schemas.ts | target: sugar-cube/src/gateway/protocol/schema/protocol-schemas.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/push.ts | target: sugar-cube/src/gateway/protocol/schema/push.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/secrets.ts | target: sugar-cube/src/gateway/protocol/schema/secrets.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/sessions.ts | target: sugar-cube/src/gateway/protocol/schema/sessions.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/snapshot.ts | target: sugar-cube/src/gateway/protocol/schema/snapshot.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/tasks.ts | target: sugar-cube/src/gateway/protocol/schema/tasks.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/types.ts | target: sugar-cube/src/gateway/protocol/schema/types.ts | reason: implementation file to merge
+- MERGE | file: protocol/schema/wizard.ts | target: sugar-cube/src/gateway/protocol/schema/wizard.ts | reason: implementation file to merge
+- MERGE | file: protocol/startup-unavailable.ts | target: sugar-cube/src/gateway/protocol/startup-unavailable.ts | reason: implementation file to merge
+- MERGE | file: protocol/version.ts | target: sugar-cube/src/gateway/protocol/version.ts | reason: implementation file to merge
+- MERGE | file: server-methods/agent-job.ts | target: sugar-cube/src/gateway/server-methods/agent-job.ts | reason: implementation file to merge
+- MERGE | file: server-methods/agent-timestamp.ts | target: sugar-cube/src/gateway/server-methods/agent-timestamp.ts | reason: implementation file to merge
+- MERGE | file: server-methods/agent-wait-dedupe.ts | target: sugar-cube/src/gateway/server-methods/agent-wait-dedupe.ts | reason: implementation file to merge
+- MERGE | file: server-methods/agent.ts | target: sugar-cube/src/gateway/server-methods/agent.ts | reason: implementation file to merge
+- MERGE | file: server-methods/agents-config-mutations.ts | target: sugar-cube/src/gateway/server-methods/agents-config-mutations.ts | reason: implementation file to merge
+- MERGE | file: server-methods/agents.ts | target: sugar-cube/src/gateway/server-methods/agents.ts | reason: implementation file to merge
+- MERGE | file: server-methods/approval-shared.ts | target: sugar-cube/src/gateway/server-methods/approval-shared.ts | reason: implementation file to merge
+- MERGE | file: server-methods/artifacts.ts | target: sugar-cube/src/gateway/server-methods/artifacts.ts | reason: implementation file to merge
+- MERGE | file: server-methods/attachment-normalize.ts | target: sugar-cube/src/gateway/server-methods/attachment-normalize.ts | reason: implementation file to merge
+- MERGE | file: server-methods/base-hash.ts | target: sugar-cube/src/gateway/server-methods/base-hash.ts | reason: implementation file to merge
+- MERGE | file: server-methods/channels.ts | target: sugar-cube/src/gateway/server-methods/channels.ts | reason: implementation file to merge
+- MERGE | file: server-methods/chat-reply-media.ts | target: sugar-cube/src/gateway/server-methods/chat-reply-media.ts | reason: implementation file to merge
+- MERGE | file: server-methods/chat-transcript-inject.ts | target: sugar-cube/src/gateway/server-methods/chat-transcript-inject.ts | reason: implementation file to merge
+- MERGE | file: server-methods/chat-webchat-media.ts | target: sugar-cube/src/gateway/server-methods/chat-webchat-media.ts | reason: implementation file to merge
+- MERGE | file: server-methods/chat.abort.test-helpers.ts | target: sugar-cube/src/gateway/server-methods/chat.abort.test-helpers.ts | reason: implementation file to merge
+- MERGE | file: server-methods/chat.test-helpers.ts | target: sugar-cube/src/gateway/server-methods/chat.test-helpers.ts | reason: implementation file to merge
+- MERGE | file: server-methods/chat.ts | target: sugar-cube/src/gateway/server-methods/chat.ts | reason: implementation file to merge
+- MERGE | file: server-methods/commands.ts | target: sugar-cube/src/gateway/server-methods/commands.ts | reason: implementation file to merge
+- MERGE | file: server-methods/config-write-flow.ts | target: sugar-cube/src/gateway/server-methods/config-write-flow.ts | reason: implementation file to merge
+- MERGE | file: server-methods/config.test-helpers.ts | target: sugar-cube/src/gateway/server-methods/config.test-helpers.ts | reason: implementation file to merge
+- MERGE | file: server-methods/config.ts | target: sugar-cube/src/gateway/server-methods/config.ts | reason: implementation file to merge
+- MERGE | file: server-methods/connect.ts | target: sugar-cube/src/gateway/server-methods/connect.ts | reason: implementation file to merge
+- MERGE | file: server-methods/cron.ts | target: sugar-cube/src/gateway/server-methods/cron.ts | reason: implementation file to merge
+- MERGE | file: server-methods/deleted-agent-guard.test-helpers.ts | target: sugar-cube/src/gateway/server-methods/deleted-agent-guard.test-helpers.ts | reason: implementation file to merge
+- MERGE | file: server-methods/devices.ts | target: sugar-cube/src/gateway/server-methods/devices.ts | reason: implementation file to merge
+- MERGE | file: server-methods/diagnostics.ts | target: sugar-cube/src/gateway/server-methods/diagnostics.ts | reason: implementation file to merge
+- MERGE | file: server-methods/doctor.memory-core-runtime.ts | target: sugar-cube/src/gateway/server-methods/doctor.memory-core-runtime.ts | reason: implementation file to merge
+- MERGE | file: server-methods/doctor.ts | target: sugar-cube/src/gateway/server-methods/doctor.ts | reason: implementation file to merge
+- MERGE | file: server-methods/environments.ts | target: sugar-cube/src/gateway/server-methods/environments.ts | reason: implementation file to merge
+- MERGE | file: server-methods/exec-approval.ts | target: sugar-cube/src/gateway/server-methods/exec-approval.ts | reason: implementation file to merge
+- MERGE | file: server-methods/exec-approvals.ts | target: sugar-cube/src/gateway/server-methods/exec-approvals.ts | reason: implementation file to merge
+- MERGE | file: server-methods/health.ts | target: sugar-cube/src/gateway/server-methods/health.ts | reason: implementation file to merge
+- MERGE | file: server-methods/logs.ts | target: sugar-cube/src/gateway/server-methods/logs.ts | reason: implementation file to merge
+- MERGE | file: server-methods/models-auth-status.ts | target: sugar-cube/src/gateway/server-methods/models-auth-status.ts | reason: implementation file to merge
+- MERGE | file: server-methods/models.ts | target: sugar-cube/src/gateway/server-methods/models.ts | reason: implementation file to merge
+- MERGE | file: server-methods/native-hook-relay.ts | target: sugar-cube/src/gateway/server-methods/native-hook-relay.ts | reason: implementation file to merge
+- MERGE | file: server-methods/nodes-pending.ts | target: sugar-cube/src/gateway/server-methods/nodes-pending.ts | reason: implementation file to merge
+- MERGE | file: server-methods/nodes-wake-state.ts | target: sugar-cube/src/gateway/server-methods/nodes-wake-state.ts | reason: implementation file to merge
+- MERGE | file: server-methods/nodes.handlers.invoke-result.ts | target: sugar-cube/src/gateway/server-methods/nodes.handlers.invoke-result.ts | reason: implementation file to merge
+- MERGE | file: server-methods/nodes.helpers.ts | target: sugar-cube/src/gateway/server-methods/nodes.helpers.ts | reason: implementation file to merge
+- MERGE | file: server-methods/nodes.ts | target: sugar-cube/src/gateway/server-methods/nodes.ts | reason: implementation file to merge
+- MERGE | file: server-methods/plugin-approval.ts | target: sugar-cube/src/gateway/server-methods/plugin-approval.ts | reason: implementation file to merge
+- MERGE | file: server-methods/plugin-host-hooks.ts | target: sugar-cube/src/gateway/server-methods/plugin-host-hooks.ts | reason: implementation file to merge
+- MERGE | file: server-methods/push.ts | target: sugar-cube/src/gateway/server-methods/push.ts | reason: implementation file to merge
+- MERGE | file: server-methods/record-shared.ts | target: sugar-cube/src/gateway/server-methods/record-shared.ts | reason: implementation file to merge
+- MERGE | file: server-methods/restart-request.ts | target: sugar-cube/src/gateway/server-methods/restart-request.ts | reason: implementation file to merge
+- MERGE | file: server-methods/restart.ts | target: sugar-cube/src/gateway/server-methods/restart.ts | reason: implementation file to merge
+- MERGE | file: server-methods/secrets.ts | target: sugar-cube/src/gateway/server-methods/secrets.ts | reason: implementation file to merge
+- MERGE | file: server-methods/send.ts | target: sugar-cube/src/gateway/server-methods/send.ts | reason: implementation file to merge
+- MERGE | file: server-methods/sessions.runtime.ts | target: sugar-cube/src/gateway/server-methods/sessions.runtime.ts | reason: implementation file to merge
+- MERGE | file: server-methods/sessions.ts | target: sugar-cube/src/gateway/server-methods/sessions.ts | reason: implementation file to merge
+- MERGE | file: server-methods/shared-types.ts | target: sugar-cube/src/gateway/server-methods/shared-types.ts | reason: implementation file to merge
+- MERGE | file: server-methods/skills-config-mutations.ts | target: sugar-cube/src/gateway/server-methods/skills-config-mutations.ts | reason: implementation file to merge
+- MERGE | file: server-methods/skills-upload-store.ts | target: sugar-cube/src/gateway/server-methods/skills-upload-store.ts | reason: implementation file to merge
+- MERGE | file: server-methods/skills-upload.ts | target: sugar-cube/src/gateway/server-methods/skills-upload.ts | reason: implementation file to merge
+- MERGE | file: server-methods/skills.ts | target: sugar-cube/src/gateway/server-methods/skills.ts | reason: implementation file to merge
+- MERGE | file: server-methods/subagent-followup.test-helpers.ts | target: sugar-cube/src/gateway/server-methods/subagent-followup.test-helpers.ts | reason: implementation file to merge
+- MERGE | file: server-methods/system.ts | target: sugar-cube/src/gateway/server-methods/system.ts | reason: implementation file to merge
+- MERGE | file: server-methods/talk-client.ts | target: sugar-cube/src/gateway/server-methods/talk-client.ts | reason: implementation file to merge
+- MERGE | file: server-methods/talk-session.ts | target: sugar-cube/src/gateway/server-methods/talk-session.ts | reason: implementation file to merge
+- MERGE | file: server-methods/talk-shared.ts | target: sugar-cube/src/gateway/server-methods/talk-shared.ts | reason: implementation file to merge
+- MERGE | file: server-methods/talk.ts | target: sugar-cube/src/gateway/server-methods/talk.ts | reason: implementation file to merge
+- MERGE | file: server-methods/tasks.ts | target: sugar-cube/src/gateway/server-methods/tasks.ts | reason: implementation file to merge
+- MERGE | file: server-methods/tools-catalog.ts | target: sugar-cube/src/gateway/server-methods/tools-catalog.ts | reason: implementation file to merge
+- MERGE | file: server-methods/tools-effective.runtime.ts | target: sugar-cube/src/gateway/server-methods/tools-effective.runtime.ts | reason: implementation file to merge
+- MERGE | file: server-methods/tools-effective.ts | target: sugar-cube/src/gateway/server-methods/tools-effective.ts | reason: implementation file to merge
+- MERGE | file: server-methods/tools-invoke.ts | target: sugar-cube/src/gateway/server-methods/tools-invoke.ts | reason: implementation file to merge
+- MERGE | file: server-methods/tts.ts | target: sugar-cube/src/gateway/server-methods/tts.ts | reason: implementation file to merge
+- MERGE | file: server-methods/types.ts | target: sugar-cube/src/gateway/server-methods/types.ts | reason: implementation file to merge
+- MERGE | file: server-methods/update-managed-service-handoff.ts | target: sugar-cube/src/gateway/server-methods/update-managed-service-handoff.ts | reason: implementation file to merge
+- MERGE | file: server-methods/update.ts | target: sugar-cube/src/gateway/server-methods/update.ts | reason: implementation file to merge
+- MERGE | file: server-methods/usage.ts | target: sugar-cube/src/gateway/server-methods/usage.ts | reason: implementation file to merge
+- MERGE | file: server-methods/validation.ts | target: sugar-cube/src/gateway/server-methods/validation.ts | reason: implementation file to merge
+- MERGE | file: server-methods/voicewake-routing.ts | target: sugar-cube/src/gateway/server-methods/voicewake-routing.ts | reason: implementation file to merge
+- MERGE | file: server-methods/voicewake.ts | target: sugar-cube/src/gateway/server-methods/voicewake.ts | reason: implementation file to merge
+- MERGE | file: server-methods/web.ts | target: sugar-cube/src/gateway/server-methods/web.ts | reason: implementation file to merge
+- MERGE | file: server-methods/wizard.ts | target: sugar-cube/src/gateway/server-methods/wizard.ts | reason: implementation file to merge
+- MERGE | file: server/close-reason.ts | target: sugar-cube/src/gateway/server/close-reason.ts | reason: implementation file to merge
+- MERGE | file: server/event-loop-health.ts | target: sugar-cube/src/gateway/server/event-loop-health.ts | reason: implementation file to merge
+- MERGE | file: server/health-state.ts | target: sugar-cube/src/gateway/server/health-state.ts | reason: implementation file to merge
+- MERGE | file: server/hook-client-ip-config.ts | target: sugar-cube/src/gateway/server/hook-client-ip-config.ts | reason: implementation file to merge
+- MERGE | file: server/hooks-request-handler.ts | target: sugar-cube/src/gateway/server/hooks-request-handler.ts | reason: implementation file to merge
+- MERGE | file: server/hooks.ts | target: sugar-cube/src/gateway/server/hooks.ts | reason: implementation file to merge
+- MERGE | file: server/http-listen.ts | target: sugar-cube/src/gateway/server/http-listen.ts | reason: implementation file to merge
+- MERGE | file: server/plugin-node-capability-auth.ts | target: sugar-cube/src/gateway/server/plugin-node-capability-auth.ts | reason: implementation file to merge
+- MERGE | file: server/plugin-route-runtime-scopes.ts | target: sugar-cube/src/gateway/server/plugin-route-runtime-scopes.ts | reason: implementation file to merge
+- MERGE | file: server/plugins-http.ts | target: sugar-cube/src/gateway/server/plugins-http.ts | reason: implementation file to merge
+- MERGE | file: server/plugins-http/path-context.ts | target: sugar-cube/src/gateway/server/plugins-http/path-context.ts | reason: implementation file to merge
+- MERGE | file: server/plugins-http/route-auth.ts | target: sugar-cube/src/gateway/server/plugins-http/route-auth.ts | reason: implementation file to merge
+- MERGE | file: server/plugins-http/route-capability.ts | target: sugar-cube/src/gateway/server/plugins-http/route-capability.ts | reason: implementation file to merge
+- MERGE | file: server/plugins-http/route-match.ts | target: sugar-cube/src/gateway/server/plugins-http/route-match.ts | reason: implementation file to merge
+- MERGE | file: server/preauth-connection-budget.ts | target: sugar-cube/src/gateway/server/preauth-connection-budget.ts | reason: implementation file to merge
+- MERGE | file: server/presence-events.ts | target: sugar-cube/src/gateway/server/presence-events.ts | reason: implementation file to merge
+- MERGE | file: server/readiness.ts | target: sugar-cube/src/gateway/server/readiness.ts | reason: implementation file to merge
+- MERGE | file: server/tls.ts | target: sugar-cube/src/gateway/server/tls.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection.ts | target: sugar-cube/src/gateway/server/ws-connection.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection/auth-context.ts | target: sugar-cube/src/gateway/server/ws-connection/auth-context.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection/auth-messages.ts | target: sugar-cube/src/gateway/server/ws-connection/auth-messages.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection/connect-policy.ts | target: sugar-cube/src/gateway/server/ws-connection/connect-policy.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection/handshake-auth-helpers.ts | target: sugar-cube/src/gateway/server/ws-connection/handshake-auth-helpers.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection/message-handler.ts | target: sugar-cube/src/gateway/server/ws-connection/message-handler.ts | reason: implementation file to merge
+- MERGE | file: server/ws-connection/unauthorized-flood-guard.ts | target: sugar-cube/src/gateway/server/ws-connection/unauthorized-flood-guard.ts | reason: implementation file to merge
+- MERGE | file: server/ws-shared-generation.ts | target: sugar-cube/src/gateway/server/ws-shared-generation.ts | reason: implementation file to merge
+- MERGE | file: server/ws-types.ts | target: sugar-cube/src/gateway/server/ws-types.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.agent-results.ts | target: sugar-cube/src/gateway/test-helpers.agent-results.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.channels.ts | target: sugar-cube/src/gateway/test-helpers.channels.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.config-runtime.ts | target: sugar-cube/src/gateway/test-helpers.config-runtime.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.config-snapshots.ts | target: sugar-cube/src/gateway/test-helpers.config-snapshots.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.mocks.ts | target: sugar-cube/src/gateway/test-helpers.mocks.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.openai-mock.ts | target: sugar-cube/src/gateway/test-helpers.openai-mock.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.plugin-registry.ts | target: sugar-cube/src/gateway/test-helpers.plugin-registry.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.runtime-state.ts | target: sugar-cube/src/gateway/test-helpers.runtime-state.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.server.ts | target: sugar-cube/src/gateway/test-helpers.server.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.speech.ts | target: sugar-cube/src/gateway/test-helpers.speech.ts | reason: implementation file to merge
+- MERGE | file: test-helpers.ts | target: sugar-cube/src/gateway/test-helpers.ts | reason: implementation file to merge
+- MERGE | file: test-http-response.ts | target: sugar-cube/src/gateway/test-http-response.ts | reason: implementation file to merge
+- MERGE | file: test-openai-responses-model.ts | target: sugar-cube/src/gateway/test-openai-responses-model.ts | reason: implementation file to merge
+- MERGE | file: test-temp-config.ts | target: sugar-cube/src/gateway/test-temp-config.ts | reason: implementation file to merge
+- MERGE | file: test-with-server.ts | target: sugar-cube/src/gateway/test-with-server.ts | reason: implementation file to merge
+- MERGE | file: test/server-sessions.test-helpers.ts | target: sugar-cube/src/gateway/test/server-sessions.test-helpers.ts | reason: implementation file to merge
+- MERGE | file: tool-resolution.ts | target: sugar-cube/src/gateway/tool-resolution.ts | reason: implementation file to merge
+- MERGE | file: tools-invoke-http.ts | target: sugar-cube/src/gateway/tools-invoke-http.ts | reason: implementation file to merge
+- MERGE | file: tools-invoke-shared.ts | target: sugar-cube/src/gateway/tools-invoke-shared.ts | reason: implementation file to merge
+- MERGE | file: ws-log.ts | target: sugar-cube/src/gateway/ws-log.ts | reason: implementation file to merge
+- MERGE | file: ws-logging.ts | target: sugar-cube/src/gateway/ws-logging.ts | reason: implementation file to merge
+
+SKIP entries:
+- SKIP | file: methods/registry.test.ts | target: sugar-cube/src/gateway/methods/registry.test.ts | reason: test or spec file
+- SKIP | file: protocol/AGENTS.md | target: sugar-cube/src/gateway/protocol/AGENTS.md | reason: docs/markdown
+- SKIP | file: protocol/CLAUDE.md | target: sugar-cube/src/gateway/protocol/CLAUDE.md | reason: docs/markdown
+- SKIP | file: protocol/channels.schema.test.ts | target: sugar-cube/src/gateway/protocol/channels.schema.test.ts | reason: test or spec file
+- SKIP | file: protocol/connect-error-details.test.ts | target: sugar-cube/src/gateway/protocol/connect-error-details.test.ts | reason: test or spec file
+- SKIP | file: protocol/cron-validators.test.ts | target: sugar-cube/src/gateway/protocol/cron-validators.test.ts | reason: test or spec file
+- SKIP | file: protocol/exec-approvals-validators.test.ts | target: sugar-cube/src/gateway/protocol/exec-approvals-validators.test.ts | reason: test or spec file
+- SKIP | file: protocol/index.test.ts | target: sugar-cube/src/gateway/protocol/index.test.ts | reason: test or spec file
+- SKIP | file: protocol/native-protocol-levels.guard.test.ts | target: sugar-cube/src/gateway/protocol/native-protocol-levels.guard.test.ts | reason: test or spec file
+- SKIP | file: protocol/primitives.secretref.test.ts | target: sugar-cube/src/gateway/protocol/primitives.secretref.test.ts | reason: test or spec file
+- SKIP | file: protocol/push.test.ts | target: sugar-cube/src/gateway/protocol/push.test.ts | reason: test or spec file
+- SKIP | file: protocol/schema/agent.test.ts | target: sugar-cube/src/gateway/protocol/schema/agent.test.ts | reason: test or spec file
+- SKIP | file: protocol/talk-config.contract.test.ts | target: sugar-cube/src/gateway/protocol/talk-config.contract.test.ts | reason: test or spec file
+- SKIP | file: server-methods/AGENTS.md | target: sugar-cube/src/gateway/server-methods/AGENTS.md | reason: docs/markdown
+- SKIP | file: server-methods/CLAUDE.md | target: sugar-cube/src/gateway/server-methods/CLAUDE.md | reason: docs/markdown
+- SKIP | file: server-methods/agent-wait-dedupe.test.ts | target: sugar-cube/src/gateway/server-methods/agent-wait-dedupe.test.ts | reason: test or spec file
+- SKIP | file: server-methods/agent.create-event.test.ts | target: sugar-cube/src/gateway/server-methods/agent.create-event.test.ts | reason: test or spec file
+- SKIP | file: server-methods/agent.test.ts | target: sugar-cube/src/gateway/server-methods/agent.test.ts | reason: test or spec file
+- SKIP | file: server-methods/agents-mutate.test.ts | target: sugar-cube/src/gateway/server-methods/agents-mutate.test.ts | reason: test or spec file
+- SKIP | file: server-methods/approval-shared.test.ts | target: sugar-cube/src/gateway/server-methods/approval-shared.test.ts | reason: test or spec file
+- SKIP | file: server-methods/artifacts.test.ts | target: sugar-cube/src/gateway/server-methods/artifacts.test.ts | reason: test or spec file
+- SKIP | file: server-methods/channels.start.test.ts | target: sugar-cube/src/gateway/server-methods/channels.start.test.ts | reason: test or spec file
+- SKIP | file: server-methods/channels.status.test.ts | target: sugar-cube/src/gateway/server-methods/channels.status.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat-reply-media.test.ts | target: sugar-cube/src/gateway/server-methods/chat-reply-media.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat-webchat-media.test.ts | target: sugar-cube/src/gateway/server-methods/chat-webchat-media.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat.abort-authorization.test.ts | target: sugar-cube/src/gateway/server-methods/chat.abort-authorization.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat.abort-persistence.test.ts | target: sugar-cube/src/gateway/server-methods/chat.abort-persistence.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat.directive-tags.test.ts | target: sugar-cube/src/gateway/server-methods/chat.directive-tags.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat.inject.parentid.test.ts | target: sugar-cube/src/gateway/server-methods/chat.inject.parentid.test.ts | reason: test or spec file
+- SKIP | file: server-methods/chat.send-deleted-agent.test.ts | target: sugar-cube/src/gateway/server-methods/chat.send-deleted-agent.test.ts | reason: test or spec file
+- SKIP | file: server-methods/commands.test.ts | target: sugar-cube/src/gateway/server-methods/commands.test.ts | reason: test or spec file
+- SKIP | file: server-methods/config.shared-auth.test.ts | target: sugar-cube/src/gateway/server-methods/config.shared-auth.test.ts | reason: test or spec file
+- SKIP | file: server-methods/config.test.ts | target: sugar-cube/src/gateway/server-methods/config.test.ts | reason: test or spec file
+- SKIP | file: server-methods/cron.validation.test.ts | target: sugar-cube/src/gateway/server-methods/cron.validation.test.ts | reason: test or spec file
+- SKIP | file: server-methods/devices.test.ts | target: sugar-cube/src/gateway/server-methods/devices.test.ts | reason: test or spec file
+- SKIP | file: server-methods/diagnostics.test.ts | target: sugar-cube/src/gateway/server-methods/diagnostics.test.ts | reason: test or spec file
+- SKIP | file: server-methods/doctor.test.ts | target: sugar-cube/src/gateway/server-methods/doctor.test.ts | reason: test or spec file
+- SKIP | file: server-methods/environments.test.ts | target: sugar-cube/src/gateway/server-methods/environments.test.ts | reason: test or spec file
+- SKIP | file: server-methods/models-auth-status.test.ts | target: sugar-cube/src/gateway/server-methods/models-auth-status.test.ts | reason: test or spec file
+- SKIP | file: server-methods/models.test.ts | target: sugar-cube/src/gateway/server-methods/models.test.ts | reason: test or spec file
+- SKIP | file: server-methods/native-hook-relay.test.ts | target: sugar-cube/src/gateway/server-methods/native-hook-relay.test.ts | reason: test or spec file
+- SKIP | file: server-methods/nodes-pending.test.ts | target: sugar-cube/src/gateway/server-methods/nodes-pending.test.ts | reason: test or spec file
+- SKIP | file: server-methods/nodes.invoke-wake.test.ts | target: sugar-cube/src/gateway/server-methods/nodes.invoke-wake.test.ts | reason: test or spec file
+- SKIP | file: server-methods/nodes.wake-leak.test.ts | target: sugar-cube/src/gateway/server-methods/nodes.wake-leak.test.ts | reason: test or spec file
+- SKIP | file: server-methods/plugin-approval.test.ts | target: sugar-cube/src/gateway/server-methods/plugin-approval.test.ts | reason: test or spec file
+- SKIP | file: server-methods/push.test.ts | target: sugar-cube/src/gateway/server-methods/push.test.ts | reason: test or spec file
+- SKIP | file: server-methods/restart.test.ts | target: sugar-cube/src/gateway/server-methods/restart.test.ts | reason: test or spec file
+- SKIP | file: server-methods/secrets.test.ts | target: sugar-cube/src/gateway/server-methods/secrets.test.ts | reason: test or spec file
+- SKIP | file: server-methods/send.test.ts | target: sugar-cube/src/gateway/server-methods/send.test.ts | reason: test or spec file
+- SKIP | file: server-methods/server-methods.test.ts | target: sugar-cube/src/gateway/server-methods/server-methods.test.ts | reason: test or spec file
+- SKIP | file: server-methods/sessions.abort-agent-scope.test.ts | target: sugar-cube/src/gateway/server-methods/sessions.abort-agent-scope.test.ts | reason: test or spec file
+- SKIP | file: server-methods/sessions.send-deleted-agent.test.ts | target: sugar-cube/src/gateway/server-methods/sessions.send-deleted-agent.test.ts | reason: test or spec file
+- SKIP | file: server-methods/sessions.send-followup-status.test.ts | target: sugar-cube/src/gateway/server-methods/sessions.send-followup-status.test.ts | reason: test or spec file
+- SKIP | file: server-methods/skills-upload-store.test.ts | target: sugar-cube/src/gateway/server-methods/skills-upload-store.test.ts | reason: test or spec file
+- SKIP | file: server-methods/skills-upload.test.ts | target: sugar-cube/src/gateway/server-methods/skills-upload.test.ts | reason: test or spec file
+- SKIP | file: server-methods/skills.clawhub.test.ts | target: sugar-cube/src/gateway/server-methods/skills.clawhub.test.ts | reason: test or spec file
+- SKIP | file: server-methods/skills.search-detail.test.ts | target: sugar-cube/src/gateway/server-methods/skills.search-detail.test.ts | reason: test or spec file
+- SKIP | file: server-methods/skills.update.normalizes-api-key.test.ts | target: sugar-cube/src/gateway/server-methods/skills.update.normalizes-api-key.test.ts | reason: test or spec file
+- SKIP | file: server-methods/talk.test.ts | target: sugar-cube/src/gateway/server-methods/talk.test.ts | reason: test or spec file
+- SKIP | file: server-methods/tasks.test.ts | target: sugar-cube/src/gateway/server-methods/tasks.test.ts | reason: test or spec file
+- SKIP | file: server-methods/tools-catalog.test.ts | target: sugar-cube/src/gateway/server-methods/tools-catalog.test.ts | reason: test or spec file
+- SKIP | file: server-methods/tools-effective.test.ts | target: sugar-cube/src/gateway/server-methods/tools-effective.test.ts | reason: test or spec file
+- SKIP | file: server-methods/tts.test.ts | target: sugar-cube/src/gateway/server-methods/tts.test.ts | reason: test or spec file
+- SKIP | file: server-methods/update-managed-service-handoff.test.ts | target: sugar-cube/src/gateway/server-methods/update-managed-service-handoff.test.ts | reason: test or spec file
+- SKIP | file: server-methods/update.test.ts | target: sugar-cube/src/gateway/server-methods/update.test.ts | reason: test or spec file
+- SKIP | file: server-methods/usage.cost-usage-cache.test.ts | target: sugar-cube/src/gateway/server-methods/usage.cost-usage-cache.test.ts | reason: test or spec file
+- SKIP | file: server-methods/usage.sessions-usage.test.ts | target: sugar-cube/src/gateway/server-methods/usage.sessions-usage.test.ts | reason: test or spec file
+- SKIP | file: server-methods/usage.test.ts | target: sugar-cube/src/gateway/server-methods/usage.test.ts | reason: test or spec file
+- SKIP | file: server-methods/web.start.test.ts | target: sugar-cube/src/gateway/server-methods/web.start.test.ts | reason: test or spec file
+- SKIP | file: server/__tests__/test-utils.ts | target: sugar-cube/src/gateway/server/__tests__/test-utils.ts | reason: test or spec file
+- SKIP | file: server/event-loop-health.test.ts | target: sugar-cube/src/gateway/server/event-loop-health.test.ts | reason: test or spec file
+- SKIP | file: server/health-state.test.ts | target: sugar-cube/src/gateway/server/health-state.test.ts | reason: test or spec file
+- SKIP | file: server/hooks.agent-trust.test.ts | target: sugar-cube/src/gateway/server/hooks.agent-trust.test.ts | reason: test or spec file
+- SKIP | file: server/http-listen.test.ts | target: sugar-cube/src/gateway/server/http-listen.test.ts | reason: test or spec file
+- SKIP | file: server/plugin-route-runtime-scopes.test.ts | target: sugar-cube/src/gateway/server/plugin-route-runtime-scopes.test.ts | reason: test or spec file
+- SKIP | file: server/plugins-http.runtime-scopes.test.ts | target: sugar-cube/src/gateway/server/plugins-http.runtime-scopes.test.ts | reason: test or spec file
+- SKIP | file: server/plugins-http.test.ts | target: sugar-cube/src/gateway/server/plugins-http.test.ts | reason: test or spec file
+- SKIP | file: server/plugins-http/route-capability.test.ts | target: sugar-cube/src/gateway/server/plugins-http/route-capability.test.ts | reason: test or spec file
+- SKIP | file: server/presence-events.test.ts | target: sugar-cube/src/gateway/server/presence-events.test.ts | reason: test or spec file
+- SKIP | file: server/readiness.test.ts | target: sugar-cube/src/gateway/server/readiness.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection.startup.test.ts | target: sugar-cube/src/gateway/server/ws-connection.startup.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection.test.ts | target: sugar-cube/src/gateway/server/ws-connection.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/auth-context.state.test.ts | target: sugar-cube/src/gateway/server/ws-connection/auth-context.state.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/auth-context.test.ts | target: sugar-cube/src/gateway/server/ws-connection/auth-context.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/auth-messages.test.ts | target: sugar-cube/src/gateway/server/ws-connection/auth-messages.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/connect-policy.test.ts | target: sugar-cube/src/gateway/server/ws-connection/connect-policy.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/handshake-auth-helpers.test.ts | target: sugar-cube/src/gateway/server/ws-connection/handshake-auth-helpers.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/message-handler.post-connect-health.test.ts | target: sugar-cube/src/gateway/server/ws-connection/message-handler.post-connect-health.test.ts | reason: test or spec file
+- SKIP | file: server/ws-connection/unauthorized-flood-guard.test.ts | target: sugar-cube/src/gateway/server/ws-connection/unauthorized-flood-guard.test.ts | reason: test or spec file
+- SKIP | file: server/ws-shared-generation.test.ts | target: sugar-cube/src/gateway/server/ws-shared-generation.test.ts | reason: test or spec file
+- SKIP | file: test-helpers.agent-results.test.ts | target: sugar-cube/src/gateway/test-helpers.agent-results.test.ts | reason: test or spec file
+- SKIP | file: test-helpers.e2e.ts | target: sugar-cube/src/gateway/test-helpers.e2e.ts | reason: live/e2e test or harness
+- SKIP | file: test-helpers.server.test.ts | target: sugar-cube/src/gateway/test-helpers.server.test.ts | reason: test or spec file
+- SKIP | file: tool-resolution.test.ts | target: sugar-cube/src/gateway/tool-resolution.test.ts | reason: test or spec file
+- SKIP | file: tools-invoke-http.cron-regression.test.ts | target: sugar-cube/src/gateway/tools-invoke-http.cron-regression.test.ts | reason: test or spec file
+- SKIP | file: tools-invoke-http.test.ts | target: sugar-cube/src/gateway/tools-invoke-http.test.ts | reason: test or spec file
+- SKIP | file: ws-log.test.ts | target: sugar-cube/src/gateway/ws-log.test.ts | reason: test or spec file
+
+4. SUITABILITY NOTES
+- Safe to merge: implementation files under gateway methods, protocol, and runtime code paths that are not tests/docs and do not rely on unverified external context.
+- Skip: docs/markdown, test/spec files, and other non-runtime artifacts.
+- Not yet suitable for automated merge: files that are security-sensitive, dependency-bound, or require deeper validation of runtime wiring, especially command surface or auth flows that are already partially implemented in Sugar Cube.
+- Current branch has no changes under `sugar-cube/src/gateway`; the merge map is therefore a proposal document rather than an applied patch set.
+
+5. ACTIONABLE NEXT STEPS
+- Repair or normalize `chat thread/merge_map.json` before machine-driven apply.
+- Re-run targeted validation on any merge candidates that touch auth, secrets, permissions, or media delivery.
+- Clean or isolate the three test-only mock files before claiming a production-clean gateway tree.

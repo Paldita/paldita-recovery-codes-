@@ -1,0 +1,2758 @@
+{
+  "timestamp": "2026-05-23T12-22-51-577Z",
+  "apply": true,
+  "report": {
+    "copied": [
+      {
+        "entry": {
+          "file": "methods/core-descriptors.ts",
+          "size": 14331,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/methods/core-descriptors.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\methods\\core-descriptors.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\methods\\core-descriptors.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\methods\\core-descriptors.ts"
+      },
+      {
+        "entry": {
+          "file": "methods/descriptor.ts",
+          "size": 1439,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/methods/descriptor.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\methods\\descriptor.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\methods\\descriptor.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\methods\\descriptor.ts"
+      },
+      {
+        "entry": {
+          "file": "methods/registry.ts",
+          "size": 4420,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/methods/registry.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\methods\\registry.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\methods\\registry.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\methods\\registry.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/client-info.ts",
+          "size": 2613,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/client-info.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\client-info.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\client-info.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\client-info.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/connect-error-details.ts",
+          "size": 18795,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/connect-error-details.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\connect-error-details.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\connect-error-details.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\connect-error-details.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/index.ts",
+          "size": 41374,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/index.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\index.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\index.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\index.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema.ts",
+          "size": 926,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/agent.ts",
+          "size": 9502,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/agent.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\agent.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\agent.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\agent.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/agents-models-skills.ts",
+          "size": 14865,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/agents-models-skills.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\agents-models-skills.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\agents-models-skills.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\agents-models-skills.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/artifacts.ts",
+          "size": 2065,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/artifacts.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\artifacts.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\artifacts.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\artifacts.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/channels.ts",
+          "size": 22105,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/channels.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\channels.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\channels.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\channels.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/commands.ts",
+          "size": 3122,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/commands.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\commands.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\commands.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\commands.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/config.ts",
+          "size": 3746,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/config.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\config.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\config.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\config.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/cron.ts",
+          "size": 15672,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/cron.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\cron.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\cron.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\cron.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/devices.ts",
+          "size": 1930,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/devices.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\devices.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\devices.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\devices.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/environments.ts",
+          "size": 1082,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/environments.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\environments.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\environments.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\environments.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/error-codes.ts",
+          "size": 573,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/error-codes.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\error-codes.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\error-codes.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\error-codes.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/exec-approvals.ts",
+          "size": 5575,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/exec-approvals.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\exec-approvals.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\exec-approvals.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\exec-approvals.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/frames.ts",
+          "size": 5215,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/frames.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\frames.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\frames.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\frames.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/logs-chat.ts",
+          "size": 4089,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/logs-chat.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\logs-chat.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\logs-chat.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\logs-chat.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/nodes.ts",
+          "size": 5887,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/nodes.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\nodes.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\nodes.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\nodes.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/plugin-approvals.ts",
+          "size": 1580,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/plugin-approvals.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\plugin-approvals.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\plugin-approvals.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\plugin-approvals.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/plugins.ts",
+          "size": 2001,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/plugins.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\plugins.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\plugins.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\plugins.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/primitives.ts",
+          "size": 2866,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/primitives.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\primitives.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\primitives.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\primitives.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/protocol-schemas.ts",
+          "size": 19545,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/protocol-schemas.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\protocol-schemas.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\protocol-schemas.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\protocol-schemas.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/push.ts",
+          "size": 2042,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/push.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\push.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\push.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\push.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/secrets.ts",
+          "size": 1521,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/secrets.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\secrets.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\secrets.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\secrets.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/sessions.ts",
+          "size": 12960,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/sessions.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\sessions.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\sessions.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\sessions.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/snapshot.ts",
+          "size": 2191,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/snapshot.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\snapshot.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\snapshot.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\snapshot.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/tasks.ts",
+          "size": 2649,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/tasks.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\tasks.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\tasks.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\tasks.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/types.ts",
+          "size": 15277,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/types.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\types.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\types.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\types.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/schema/wizard.ts",
+          "size": 2705,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/schema/wizard.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\schema\\wizard.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\schema\\wizard.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\schema\\wizard.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/startup-unavailable.ts",
+          "size": 1899,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/startup-unavailable.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\startup-unavailable.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\startup-unavailable.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\startup-unavailable.ts"
+      },
+      {
+        "entry": {
+          "file": "protocol/version.ts",
+          "size": 153,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/protocol/version.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\protocol\\version.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\protocol\\version.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\protocol\\version.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/agent-job.ts",
+          "size": 11186,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/agent-job.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\agent-job.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\agent-job.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\agent-job.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/agent-timestamp.ts",
+          "size": 2734,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/agent-timestamp.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\agent-timestamp.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\agent-timestamp.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\agent-timestamp.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/agent-wait-dedupe.ts",
+          "size": 7860,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/agent-wait-dedupe.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\agent-wait-dedupe.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\agent-wait-dedupe.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\agent-wait-dedupe.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/agent.ts",
+          "size": 69521,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/agent.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\agent.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\agent.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\agent.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/agents-config-mutations.ts",
+          "size": 3750,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/agents-config-mutations.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\agents-config-mutations.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\agents-config-mutations.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\agents-config-mutations.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/agents.ts",
+          "size": 26045,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/agents.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\agents.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\agents.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\agents.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/approval-shared.ts",
+          "size": 14733,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/approval-shared.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\approval-shared.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\approval-shared.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\approval-shared.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/artifacts.ts",
+          "size": 17272,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/artifacts.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\artifacts.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\artifacts.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\artifacts.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/attachment-normalize.ts",
+          "size": 1734,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/attachment-normalize.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\attachment-normalize.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\attachment-normalize.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\attachment-normalize.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/base-hash.ts",
+          "size": 252,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/base-hash.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\base-hash.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\base-hash.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\base-hash.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/channels.ts",
+          "size": 23299,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/channels.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\channels.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\channels.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\channels.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/chat-reply-media.ts",
+          "size": 2990,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/chat-reply-media.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\chat-reply-media.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\chat-reply-media.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\chat-reply-media.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/chat-transcript-inject.ts",
+          "size": 4134,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/chat-transcript-inject.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\chat-transcript-inject.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\chat-transcript-inject.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\chat-transcript-inject.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/chat-webchat-media.ts",
+          "size": 9014,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/chat-webchat-media.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\chat-webchat-media.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\chat-webchat-media.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\chat-webchat-media.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/chat.abort.test-helpers.ts",
+          "size": 2723,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/chat.abort.test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\chat.abort.test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\chat.abort.test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\chat.abort.test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/chat.test-helpers.ts",
+          "size": 704,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/chat.test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\chat.test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\chat.test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\chat.test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/chat.ts",
+          "size": 107352,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/chat.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\chat.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\chat.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\chat.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/commands.ts",
+          "size": 9049,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/commands.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\commands.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\commands.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\commands.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/config-write-flow.ts",
+          "size": 9140,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/config-write-flow.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\config-write-flow.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\config-write-flow.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\config-write-flow.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/config.test-helpers.ts",
+          "size": 2135,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/config.test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\config.test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\config.test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\config.test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/config.ts",
+          "size": 19010,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/config.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\config.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\config.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\config.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/connect.ts",
+          "size": 359,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/connect.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\connect.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\connect.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\connect.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/cron.ts",
+          "size": 17811,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/cron.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\cron.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\cron.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\cron.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/deleted-agent-guard.test-helpers.ts",
+          "size": 1111,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/deleted-agent-guard.test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\deleted-agent-guard.test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\deleted-agent-guard.test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\deleted-agent-guard.test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/devices.ts",
+          "size": 16860,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/devices.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\devices.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\devices.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\devices.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/diagnostics.ts",
+          "size": 763,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/diagnostics.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\diagnostics.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\diagnostics.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\diagnostics.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/doctor.memory-core-runtime.ts",
+          "size": 268,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/doctor.memory-core-runtime.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\doctor.memory-core-runtime.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\doctor.memory-core-runtime.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\doctor.memory-core-runtime.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/doctor.ts",
+          "size": 39410,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/doctor.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\doctor.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\doctor.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\doctor.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/environments.ts",
+          "size": 3323,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/environments.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\environments.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\environments.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\environments.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/exec-approval.ts",
+          "size": 17726,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/exec-approval.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\exec-approval.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\exec-approval.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\exec-approval.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/exec-approvals.ts",
+          "size": 5464,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/exec-approvals.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\exec-approvals.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\exec-approvals.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\exec-approvals.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/health.ts",
+          "size": 4954,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/health.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\health.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\health.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\health.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/logs.ts",
+          "size": 1077,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/logs.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\logs.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\logs.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\logs.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/models-auth-status.ts",
+          "size": 17310,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/models-auth-status.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\models-auth-status.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\models-auth-status.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\models-auth-status.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/models.ts",
+          "size": 3624,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/models.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\models.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\models.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\models.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/native-hook-relay.ts",
+          "size": 878,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/native-hook-relay.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\native-hook-relay.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\native-hook-relay.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\native-hook-relay.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/nodes-pending.ts",
+          "size": 5873,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/nodes-pending.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\nodes-pending.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\nodes-pending.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\nodes-pending.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/nodes-wake-state.ts",
+          "size": 1292,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/nodes-wake-state.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\nodes-wake-state.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\nodes-wake-state.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\nodes-wake-state.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/nodes.handlers.invoke-result.ts",
+          "size": 2321,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/nodes.handlers.invoke-result.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\nodes.handlers.invoke-result.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\nodes.handlers.invoke-result.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\nodes.handlers.invoke-result.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/nodes.helpers.ts",
+          "size": 1718,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/nodes.helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\nodes.helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\nodes.helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\nodes.helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/nodes.ts",
+          "size": 45652,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/nodes.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\nodes.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\nodes.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\nodes.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/plugin-approval.ts",
+          "size": 7736,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/plugin-approval.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\plugin-approval.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\plugin-approval.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\plugin-approval.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/plugin-host-hooks.ts",
+          "size": 8472,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/plugin-host-hooks.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\plugin-host-hooks.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\plugin-host-hooks.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\plugin-host-hooks.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/push.ts",
+          "size": 6032,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/push.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\push.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\push.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\push.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/record-shared.ts",
+          "size": 302,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/record-shared.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\record-shared.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\record-shared.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\record-shared.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/restart-request.ts",
+          "size": 2239,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/restart-request.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\restart-request.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\restart-request.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\restart-request.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/restart.ts",
+          "size": 878,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/restart.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\restart.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\restart.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\restart.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/secrets.ts",
+          "size": 5332,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/secrets.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\secrets.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\secrets.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\secrets.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/send.ts",
+          "size": 25834,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/send.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\send.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\send.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\send.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/sessions.runtime.ts",
+          "size": 300,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/sessions.runtime.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\sessions.runtime.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\sessions.runtime.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\sessions.runtime.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/sessions.ts",
+          "size": 76382,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/sessions.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\sessions.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\sessions.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\sessions.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/shared-types.ts",
+          "size": 6802,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/shared-types.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\shared-types.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\shared-types.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\shared-types.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/skills-config-mutations.ts",
+          "size": 2016,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/skills-config-mutations.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\skills-config-mutations.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\skills-config-mutations.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\skills-config-mutations.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/skills-upload-store.ts",
+          "size": 19700,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/skills-upload-store.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\skills-upload-store.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\skills-upload-store.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\skills-upload-store.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/skills-upload.ts",
+          "size": 6733,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/skills-upload.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\skills-upload.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\skills-upload.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\skills-upload.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/skills.ts",
+          "size": 10534,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/skills.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\skills.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\skills.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\skills.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/subagent-followup.test-helpers.ts",
+          "size": 1247,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/subagent-followup.test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\subagent-followup.test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\subagent-followup.test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\subagent-followup.test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/system.ts",
+          "size": 5696,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/system.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\system.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\system.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\system.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/talk-client.ts",
+          "size": 8771,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/talk-client.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\talk-client.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\talk-client.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\talk-client.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/talk-session.ts",
+          "size": 23979,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/talk-session.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\talk-session.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\talk-session.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\talk-session.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/talk-shared.ts",
+          "size": 11789,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/talk-shared.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\talk-shared.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\talk-shared.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\talk-shared.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/talk.ts",
+          "size": 21887,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/talk.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\talk.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\talk.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\talk.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/tasks.ts",
+          "size": 7310,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/tasks.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\tasks.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\tasks.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\tasks.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/tools-catalog.ts",
+          "size": 7960,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/tools-catalog.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\tools-catalog.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\tools-catalog.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\tools-catalog.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/tools-effective.runtime.ts",
+          "size": 609,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/tools-effective.runtime.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\tools-effective.runtime.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\tools-effective.runtime.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\tools-effective.runtime.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/tools-effective.ts",
+          "size": 10813,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/tools-effective.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\tools-effective.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\tools-effective.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\tools-effective.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/tools-invoke.ts",
+          "size": 2500,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/tools-invoke.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\tools-invoke.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\tools-invoke.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\tools-invoke.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/tts.ts",
+          "size": 8224,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/tts.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\tts.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\tts.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\tts.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/types.ts",
+          "size": 40,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/types.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\types.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\types.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\types.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/update-managed-service-handoff.ts",
+          "size": 11072,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/update-managed-service-handoff.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\update-managed-service-handoff.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\update-managed-service-handoff.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\update-managed-service-handoff.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/update.ts",
+          "size": 9722,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/update.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\update.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\update.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\update.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/usage.ts",
+          "size": 47821,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/usage.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\usage.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\usage.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\usage.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/validation.ts",
+          "size": 658,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/validation.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\validation.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\validation.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\validation.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/voicewake-routing.ts",
+          "size": 1570,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/voicewake-routing.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\voicewake-routing.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\voicewake-routing.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\voicewake-routing.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/voicewake.ts",
+          "size": 1281,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/voicewake.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\voicewake.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\voicewake.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\voicewake.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/web.ts",
+          "size": 5210,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/web.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\web.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\web.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\web.ts"
+      },
+      {
+        "entry": {
+          "file": "server-methods/wizard.ts",
+          "size": 3979,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server-methods/wizard.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server-methods\\wizard.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server-methods\\wizard.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server-methods\\wizard.ts"
+      },
+      {
+        "entry": {
+          "file": "server/close-reason.ts",
+          "size": 365,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/close-reason.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\close-reason.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\close-reason.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\close-reason.ts"
+      },
+      {
+        "entry": {
+          "file": "server/event-loop-health.ts",
+          "size": 5556,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/event-loop-health.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\event-loop-health.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\event-loop-health.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\event-loop-health.ts"
+      },
+      {
+        "entry": {
+          "file": "server/health-state.ts",
+          "size": 4161,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/health-state.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\health-state.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\health-state.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\health-state.ts"
+      },
+      {
+        "entry": {
+          "file": "server/hook-client-ip-config.ts",
+          "size": 361,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/hook-client-ip-config.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\hook-client-ip-config.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\hook-client-ip-config.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\hook-client-ip-config.ts"
+      },
+      {
+        "entry": {
+          "file": "server/hooks-request-handler.ts",
+          "size": 16033,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/hooks-request-handler.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\hooks-request-handler.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\hooks-request-handler.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\hooks-request-handler.ts"
+      },
+      {
+        "entry": {
+          "file": "server/hooks.ts",
+          "size": 7735,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/hooks.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\hooks.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\hooks.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\hooks.ts"
+      },
+      {
+        "entry": {
+          "file": "server/http-listen.ts",
+          "size": 1858,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/http-listen.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\http-listen.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\http-listen.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\http-listen.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugin-node-capability-auth.ts",
+          "size": 1887,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugin-node-capability-auth.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugin-node-capability-auth.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugin-node-capability-auth.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugin-node-capability-auth.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugin-route-runtime-scopes.ts",
+          "size": 989,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugin-route-runtime-scopes.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugin-route-runtime-scopes.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugin-route-runtime-scopes.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugin-route-runtime-scopes.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugins-http.ts",
+          "size": 9996,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugins-http.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugins-http.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugins-http.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugins-http.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugins-http/path-context.ts",
+          "size": 1882,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugins-http/path-context.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugins-http\\path-context.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugins-http\\path-context.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugins-http\\path-context.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugins-http/route-auth.ts",
+          "size": 1072,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugins-http/route-auth.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugins-http\\route-auth.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugins-http\\route-auth.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugins-http\\route-auth.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugins-http/route-capability.ts",
+          "size": 2604,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugins-http/route-capability.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugins-http\\route-capability.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugins-http\\route-capability.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugins-http\\route-capability.ts"
+      },
+      {
+        "entry": {
+          "file": "server/plugins-http/route-match.ts",
+          "size": 1932,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/plugins-http/route-match.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\plugins-http\\route-match.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\plugins-http\\route-match.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\plugins-http\\route-match.ts"
+      },
+      {
+        "entry": {
+          "file": "server/preauth-connection-budget.ts",
+          "size": 1829,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/preauth-connection-budget.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\preauth-connection-budget.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\preauth-connection-budget.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\preauth-connection-budget.ts"
+      },
+      {
+        "entry": {
+          "file": "server/presence-events.ts",
+          "size": 632,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/presence-events.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\presence-events.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\presence-events.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\presence-events.ts"
+      },
+      {
+        "entry": {
+          "file": "server/readiness.ts",
+          "size": 3688,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/readiness.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\readiness.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\readiness.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\readiness.ts"
+      },
+      {
+        "entry": {
+          "file": "server/tls.ts",
+          "size": 512,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/tls.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\tls.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\tls.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\tls.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection.ts",
+          "size": 17046,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection/auth-context.ts",
+          "size": 8437,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection/auth-context.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection\\auth-context.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection\\auth-context.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection\\auth-context.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection/auth-messages.ts",
+          "size": 3540,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection/auth-messages.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection\\auth-messages.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection\\auth-messages.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection\\auth-messages.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection/connect-policy.ts",
+          "size": 5592,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection/connect-policy.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection\\connect-policy.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection\\connect-policy.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection\\connect-policy.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection/handshake-auth-helpers.ts",
+          "size": 13462,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection/handshake-auth-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection\\handshake-auth-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection\\handshake-auth-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection\\handshake-auth-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection/message-handler.ts",
+          "size": 75600,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection/message-handler.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection\\message-handler.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection\\message-handler.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection\\message-handler.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-connection/unauthorized-flood-guard.ts",
+          "size": 1781,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-connection/unauthorized-flood-guard.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-connection\\unauthorized-flood-guard.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-connection\\unauthorized-flood-guard.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-connection\\unauthorized-flood-guard.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-shared-generation.ts",
+          "size": 1908,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-shared-generation.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-shared-generation.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-shared-generation.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-shared-generation.ts"
+      },
+      {
+        "entry": {
+          "file": "server/ws-types.ts",
+          "size": 510,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/server/ws-types.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\server\\ws-types.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\server\\ws-types.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\server\\ws-types.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.agent-results.ts",
+          "size": 2467,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.agent-results.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.agent-results.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.agent-results.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.agent-results.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.channels.ts",
+          "size": 3304,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.channels.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.channels.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.channels.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.channels.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.config-runtime.ts",
+          "size": 9617,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.config-runtime.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.config-runtime.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.config-runtime.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.config-runtime.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.config-snapshots.ts",
+          "size": 990,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.config-snapshots.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.config-snapshots.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.config-snapshots.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.config-snapshots.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.mocks.ts",
+          "size": 11450,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.mocks.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.mocks.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.mocks.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.mocks.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.openai-mock.ts",
+          "size": 6266,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.openai-mock.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.openai-mock.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.openai-mock.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.openai-mock.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.plugin-registry.ts",
+          "size": 2323,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.plugin-registry.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.plugin-registry.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.plugin-registry.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.plugin-registry.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.runtime-state.ts",
+          "size": 6779,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.runtime-state.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.runtime-state.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.runtime-state.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.runtime-state.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.server.ts",
+          "size": 38446,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.server.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.server.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.server.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.server.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.speech.ts",
+          "size": 4618,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.speech.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.speech.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.speech.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.speech.ts"
+      },
+      {
+        "entry": {
+          "file": "test-helpers.ts",
+          "size": 832,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "test-http-response.ts",
+          "size": 704,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-http-response.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-http-response.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-http-response.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-http-response.ts"
+      },
+      {
+        "entry": {
+          "file": "test-openai-responses-model.ts",
+          "size": 889,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-openai-responses-model.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-openai-responses-model.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-openai-responses-model.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-openai-responses-model.ts"
+      },
+      {
+        "entry": {
+          "file": "test-temp-config.ts",
+          "size": 2056,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-temp-config.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-temp-config.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-temp-config.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-temp-config.ts"
+      },
+      {
+        "entry": {
+          "file": "test-with-server.ts",
+          "size": 1416,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test-with-server.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test-with-server.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test-with-server.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test-with-server.ts"
+      },
+      {
+        "entry": {
+          "file": "test/server-sessions.test-helpers.ts",
+          "size": 17137,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/test/server-sessions.test-helpers.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\test\\server-sessions.test-helpers.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\test\\server-sessions.test-helpers.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\test\\server-sessions.test-helpers.ts"
+      },
+      {
+        "entry": {
+          "file": "tool-resolution.ts",
+          "size": 7495,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/tool-resolution.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\tool-resolution.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\tool-resolution.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\tool-resolution.ts"
+      },
+      {
+        "entry": {
+          "file": "tools-invoke-http.ts",
+          "size": 3673,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/tools-invoke-http.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\tools-invoke-http.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\tools-invoke-http.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\tools-invoke-http.ts"
+      },
+      {
+        "entry": {
+          "file": "tools-invoke-shared.ts",
+          "size": 9412,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/tools-invoke-shared.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\tools-invoke-shared.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\tools-invoke-shared.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\tools-invoke-shared.ts"
+      },
+      {
+        "entry": {
+          "file": "ws-log.ts",
+          "size": 14515,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/ws-log.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\ws-log.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\ws-log.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\ws-log.ts"
+      },
+      {
+        "entry": {
+          "file": "ws-logging.ts",
+          "size": 346,
+          "action": "merge",
+          "reason": "implementation file to merge",
+          "target": "sugar-cube/src/gateway/ws-logging.ts"
+        },
+        "overwritten": true,
+        "src": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\openclaw\\openclaw\\src\\gateway\\ws-logging.ts",
+        "dest": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\sugar-cube\\src\\gateway\\ws-logging.ts",
+        "backup": "C:\\Users\\Dell\\OneDrive\\Desktop\\New folder\\merge-backup\\2026-05-23T12-22-51-577Z\\sugar-cube\\src\\gateway\\ws-logging.ts"
+      }
+    ],
+    "skipped": [
+      {
+        "file": "methods/registry.test.ts",
+        "size": 3402,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/methods/registry.test.ts"
+      },
+      {
+        "file": "protocol/AGENTS.md",
+        "size": 1043,
+        "action": "skip",
+        "reason": "docs/markdown",
+        "target": "sugar-cube/src/gateway/protocol/AGENTS.md"
+      },
+      {
+        "file": "protocol/CLAUDE.md",
+        "size": 9,
+        "action": "skip",
+        "reason": "docs/markdown",
+        "target": "sugar-cube/src/gateway/protocol/CLAUDE.md"
+      },
+      {
+        "file": "protocol/channels.schema.test.ts",
+        "size": 1877,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/channels.schema.test.ts"
+      },
+      {
+        "file": "protocol/connect-error-details.test.ts",
+        "size": 6538,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/connect-error-details.test.ts"
+      },
+      {
+        "file": "protocol/cron-validators.test.ts",
+        "size": 5347,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/cron-validators.test.ts"
+      },
+      {
+        "file": "protocol/exec-approvals-validators.test.ts",
+        "size": 2568,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/exec-approvals-validators.test.ts"
+      },
+      {
+        "file": "protocol/index.test.ts",
+        "size": 18962,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/index.test.ts"
+      },
+      {
+        "file": "protocol/native-protocol-levels.guard.test.ts",
+        "size": 4469,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/native-protocol-levels.guard.test.ts"
+      },
+      {
+        "file": "protocol/primitives.secretref.test.ts",
+        "size": 1429,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/primitives.secretref.test.ts"
+      },
+      {
+        "file": "protocol/push.test.ts",
+        "size": 698,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/push.test.ts"
+      },
+      {
+        "file": "protocol/schema/agent.test.ts",
+        "size": 2040,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/schema/agent.test.ts"
+      },
+      {
+        "file": "protocol/talk-config.contract.test.ts",
+        "size": 2237,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/protocol/talk-config.contract.test.ts"
+      },
+      {
+        "file": "server-methods/AGENTS.md",
+        "size": 325,
+        "action": "skip",
+        "reason": "docs/markdown",
+        "target": "sugar-cube/src/gateway/server-methods/AGENTS.md"
+      },
+      {
+        "file": "server-methods/CLAUDE.md",
+        "size": 9,
+        "action": "skip",
+        "reason": "docs/markdown",
+        "target": "sugar-cube/src/gateway/server-methods/CLAUDE.md"
+      },
+      {
+        "file": "server-methods/agent-wait-dedupe.test.ts",
+        "size": 9246,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/agent-wait-dedupe.test.ts"
+      },
+      {
+        "file": "server-methods/agent.create-event.test.ts",
+        "size": 3958,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/agent.create-event.test.ts"
+      },
+      {
+        "file": "server-methods/agent.test.ts",
+        "size": 129974,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/agent.test.ts"
+      },
+      {
+        "file": "server-methods/agents-mutate.test.ts",
+        "size": 44708,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/agents-mutate.test.ts"
+      },
+      {
+        "file": "server-methods/approval-shared.test.ts",
+        "size": 34653,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/approval-shared.test.ts"
+      },
+      {
+        "file": "server-methods/artifacts.test.ts",
+        "size": 25787,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/artifacts.test.ts"
+      },
+      {
+        "file": "server-methods/channels.start.test.ts",
+        "size": 8730,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/channels.start.test.ts"
+      },
+      {
+        "file": "server-methods/channels.status.test.ts",
+        "size": 13935,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/channels.status.test.ts"
+      },
+      {
+        "file": "server-methods/chat-reply-media.test.ts",
+        "size": 10217,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat-reply-media.test.ts"
+      },
+      {
+        "file": "server-methods/chat-webchat-media.test.ts",
+        "size": 11173,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat-webchat-media.test.ts"
+      },
+      {
+        "file": "server-methods/chat.abort-authorization.test.ts",
+        "size": 5728,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat.abort-authorization.test.ts"
+      },
+      {
+        "file": "server-methods/chat.abort-persistence.test.ts",
+        "size": 14325,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat.abort-persistence.test.ts"
+      },
+      {
+        "file": "server-methods/chat.directive-tags.test.ts",
+        "size": 118380,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat.directive-tags.test.ts"
+      },
+      {
+        "file": "server-methods/chat.inject.parentid.test.ts",
+        "size": 4671,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat.inject.parentid.test.ts"
+      },
+      {
+        "file": "server-methods/chat.send-deleted-agent.test.ts",
+        "size": 1060,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/chat.send-deleted-agent.test.ts"
+      },
+      {
+        "file": "server-methods/commands.test.ts",
+        "size": 16757,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/commands.test.ts"
+      },
+      {
+        "file": "server-methods/config.shared-auth.test.ts",
+        "size": 12823,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/config.shared-auth.test.ts"
+      },
+      {
+        "file": "server-methods/config.test.ts",
+        "size": 4494,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/config.test.ts"
+      },
+      {
+        "file": "server-methods/cron.validation.test.ts",
+        "size": 22848,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/cron.validation.test.ts"
+      },
+      {
+        "file": "server-methods/devices.test.ts",
+        "size": 26825,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/devices.test.ts"
+      },
+      {
+        "file": "server-methods/diagnostics.test.ts",
+        "size": 3305,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/diagnostics.test.ts"
+      },
+      {
+        "file": "server-methods/doctor.test.ts",
+        "size": 43299,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/doctor.test.ts"
+      },
+      {
+        "file": "server-methods/environments.test.ts",
+        "size": 3223,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/environments.test.ts"
+      },
+      {
+        "file": "server-methods/models-auth-status.test.ts",
+        "size": 30525,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/models-auth-status.test.ts"
+      },
+      {
+        "file": "server-methods/models.test.ts",
+        "size": 7462,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/models.test.ts"
+      },
+      {
+        "file": "server-methods/native-hook-relay.test.ts",
+        "size": 2080,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/native-hook-relay.test.ts"
+      },
+      {
+        "file": "server-methods/nodes-pending.test.ts",
+        "size": 5381,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/nodes-pending.test.ts"
+      },
+      {
+        "file": "server-methods/nodes.invoke-wake.test.ts",
+        "size": 31007,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/nodes.invoke-wake.test.ts"
+      },
+      {
+        "file": "server-methods/nodes.wake-leak.test.ts",
+        "size": 3177,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/nodes.wake-leak.test.ts"
+      },
+      {
+        "file": "server-methods/plugin-approval.test.ts",
+        "size": 28971,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/plugin-approval.test.ts"
+      },
+      {
+        "file": "server-methods/push.test.ts",
+        "size": 9875,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/push.test.ts"
+      },
+      {
+        "file": "server-methods/restart.test.ts",
+        "size": 3732,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/restart.test.ts"
+      },
+      {
+        "file": "server-methods/secrets.test.ts",
+        "size": 8428,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/secrets.test.ts"
+      },
+      {
+        "file": "server-methods/send.test.ts",
+        "size": 48298,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/send.test.ts"
+      },
+      {
+        "file": "server-methods/server-methods.test.ts",
+        "size": 93764,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/server-methods.test.ts"
+      },
+      {
+        "file": "server-methods/sessions.abort-agent-scope.test.ts",
+        "size": 8825,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/sessions.abort-agent-scope.test.ts"
+      },
+      {
+        "file": "server-methods/sessions.send-deleted-agent.test.ts",
+        "size": 1435,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/sessions.send-deleted-agent.test.ts"
+      },
+      {
+        "file": "server-methods/sessions.send-followup-status.test.ts",
+        "size": 4461,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/sessions.send-followup-status.test.ts"
+      },
+      {
+        "file": "server-methods/skills-upload-store.test.ts",
+        "size": 12219,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/skills-upload-store.test.ts"
+      },
+      {
+        "file": "server-methods/skills-upload.test.ts",
+        "size": 19526,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/skills-upload.test.ts"
+      },
+      {
+        "file": "server-methods/skills.clawhub.test.ts",
+        "size": 6555,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/skills.clawhub.test.ts"
+      },
+      {
+        "file": "server-methods/skills.search-detail.test.ts",
+        "size": 5989,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/skills.search-detail.test.ts"
+      },
+      {
+        "file": "server-methods/skills.update.normalizes-api-key.test.ts",
+        "size": 5145,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/skills.update.normalizes-api-key.test.ts"
+      },
+      {
+        "file": "server-methods/talk.test.ts",
+        "size": 45986,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/talk.test.ts"
+      },
+      {
+        "file": "server-methods/tasks.test.ts",
+        "size": 7057,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/tasks.test.ts"
+      },
+      {
+        "file": "server-methods/tools-catalog.test.ts",
+        "size": 7541,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/tools-catalog.test.ts"
+      },
+      {
+        "file": "server-methods/tools-effective.test.ts",
+        "size": 12331,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/tools-effective.test.ts"
+      },
+      {
+        "file": "server-methods/tts.test.ts",
+        "size": 2897,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/tts.test.ts"
+      },
+      {
+        "file": "server-methods/update-managed-service-handoff.test.ts",
+        "size": 10460,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/update-managed-service-handoff.test.ts"
+      },
+      {
+        "file": "server-methods/update.test.ts",
+        "size": 18172,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/update.test.ts"
+      },
+      {
+        "file": "server-methods/usage.cost-usage-cache.test.ts",
+        "size": 4868,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/usage.cost-usage-cache.test.ts"
+      },
+      {
+        "file": "server-methods/usage.sessions-usage.test.ts",
+        "size": 23996,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/usage.sessions-usage.test.ts"
+      },
+      {
+        "file": "server-methods/usage.test.ts",
+        "size": 6210,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/usage.test.ts"
+      },
+      {
+        "file": "server-methods/web.start.test.ts",
+        "size": 5573,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server-methods/web.start.test.ts"
+      },
+      {
+        "file": "server/__tests__/test-utils.ts",
+        "size": 386,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/__tests__/test-utils.ts"
+      },
+      {
+        "file": "server/event-loop-health.test.ts",
+        "size": 8658,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/event-loop-health.test.ts"
+      },
+      {
+        "file": "server/health-state.test.ts",
+        "size": 6478,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/health-state.test.ts"
+      },
+      {
+        "file": "server/hooks.agent-trust.test.ts",
+        "size": 11265,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/hooks.agent-trust.test.ts"
+      },
+      {
+        "file": "server/http-listen.test.ts",
+        "size": 2747,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/http-listen.test.ts"
+      },
+      {
+        "file": "server/plugin-route-runtime-scopes.test.ts",
+        "size": 3254,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/plugin-route-runtime-scopes.test.ts"
+      },
+      {
+        "file": "server/plugins-http.runtime-scopes.test.ts",
+        "size": 16810,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/plugins-http.runtime-scopes.test.ts"
+      },
+      {
+        "file": "server/plugins-http.test.ts",
+        "size": 18521,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/plugins-http.test.ts"
+      },
+      {
+        "file": "server/plugins-http/route-capability.test.ts",
+        "size": 1552,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/plugins-http/route-capability.test.ts"
+      },
+      {
+        "file": "server/presence-events.test.ts",
+        "size": 1292,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/presence-events.test.ts"
+      },
+      {
+        "file": "server/readiness.test.ts",
+        "size": 11274,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/readiness.test.ts"
+      },
+      {
+        "file": "server/ws-connection.startup.test.ts",
+        "size": 5177,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection.startup.test.ts"
+      },
+      {
+        "file": "server/ws-connection.test.ts",
+        "size": 9908,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection.test.ts"
+      },
+      {
+        "file": "server/ws-connection/auth-context.state.test.ts",
+        "size": 4388,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/auth-context.state.test.ts"
+      },
+      {
+        "file": "server/ws-connection/auth-context.test.ts",
+        "size": 10667,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/auth-context.test.ts"
+      },
+      {
+        "file": "server/ws-connection/auth-messages.test.ts",
+        "size": 516,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/auth-messages.test.ts"
+      },
+      {
+        "file": "server/ws-connection/connect-policy.test.ts",
+        "size": 13568,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/connect-policy.test.ts"
+      },
+      {
+        "file": "server/ws-connection/handshake-auth-helpers.test.ts",
+        "size": 23437,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/handshake-auth-helpers.test.ts"
+      },
+      {
+        "file": "server/ws-connection/message-handler.post-connect-health.test.ts",
+        "size": 15083,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/message-handler.post-connect-health.test.ts"
+      },
+      {
+        "file": "server/ws-connection/unauthorized-flood-guard.test.ts",
+        "size": 1935,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-connection/unauthorized-flood-guard.test.ts"
+      },
+      {
+        "file": "server/ws-shared-generation.test.ts",
+        "size": 1806,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/server/ws-shared-generation.test.ts"
+      },
+      {
+        "file": "test-helpers.agent-results.test.ts",
+        "size": 936,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/test-helpers.agent-results.test.ts"
+      },
+      {
+        "file": "test-helpers.e2e.ts",
+        "size": 8435,
+        "action": "skip",
+        "reason": "live/e2e test or harness",
+        "target": "sugar-cube/src/gateway/test-helpers.e2e.ts"
+      },
+      {
+        "file": "test-helpers.server.test.ts",
+        "size": 742,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/test-helpers.server.test.ts"
+      },
+      {
+        "file": "tool-resolution.test.ts",
+        "size": 1515,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/tool-resolution.test.ts"
+      },
+      {
+        "file": "tools-invoke-http.cron-regression.test.ts",
+        "size": 4515,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/tools-invoke-http.cron-regression.test.ts"
+      },
+      {
+        "file": "tools-invoke-http.test.ts",
+        "size": 31969,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/tools-invoke-http.test.ts"
+      },
+      {
+        "file": "ws-log.test.ts",
+        "size": 4702,
+        "action": "skip",
+        "reason": "test or spec file",
+        "target": "sugar-cube/src/gateway/ws-log.test.ts"
+      }
+    ],
+    "missing": [],
+    "errors": []
+  }
+}

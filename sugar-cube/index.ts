@@ -31,6 +31,12 @@ export * from './payments/index.js';
 
 // Terminal Engine
 export * from './terminal-engine/index.js';
+export * from './terminal-engine/cyber.js';
+
+// Real execution runtime
+export * from './execution/index.js';
+export * from './orchestration/protocol.js';
+export * from './prompts/system.js';
 
 // Configuration
 export { default as SUGAR_CUBE_CONFIG } from './config.js';

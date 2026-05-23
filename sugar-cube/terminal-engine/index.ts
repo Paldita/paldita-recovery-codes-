@@ -16,6 +16,20 @@ export {
   type TerminalLayout,
 } from './config.js';
 
+export {
+  CYBER_TOOLS,
+  detectIndicatorType,
+  getCyberToolDefinitions,
+  investigateIndicator,
+  parseZeekLog,
+  queryCyberTool,
+  type CyberQueryOptions,
+  type CyberToolDefinition,
+  type CyberToolId,
+  type CyberToolResult,
+  type IndicatorType,
+} from './cyber.js';
+
 const exec = promisify(childExec);
 
 export async function run_in_terminal(command: string, options: { mode: string; timeout: number }): Promise<{ output: string }> {
