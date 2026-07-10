@@ -1,0 +1,39 @@
+version: 2
+project_name: sugarcube
+before:
+  hooks:
+    - cd sugar-cube && npm ci --include=dev
+    - cd sugar-cube && npm run build
+builds:
+  - id: sugarcube
+    main: ./sugar-cube/cli.ts
+    binary: sugarcube
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+archives:
+  - ids: [sugarcube]
+    formats: [tar.gz, zip]
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+checksum:
+  name_template: "checksums.txt"
+dockers:
+  - image_templates:
+      - "ghcr.io/{{ .Owner }}/sugarcube:{{ .Tag }}"
+release:
+  github:
+    owner: your-org
+    name: sugarcube
+changelog:
+  sort: desc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'

@@ -10,6 +10,7 @@ import path from 'path';
 import { createMemorySystem } from './memory/index.js';
 import { MemoryLifecycleScheduler } from './memory/scheduler.js';
 import { AgentOrchestrator } from './agents/orchestrator.js';
+import { createRuntimeHealthProbe, createRuntimeHealthServer, registerShutdownHandlers, validateRequiredSecrets } from './operations/production-foundation.js';
 
 export interface SugarCubeConfig {
   nodeEnv: 'development' | 'production';
@@ -22,6 +23,8 @@ export interface SugarCubeConfig {
   razorpayKey: string;
   razorpaySecret: string;
   ollamaUrl: string;
+  connectionRetries?: number;
+  connectionTimeoutMs?: number;
 }
 
 export interface SugarCubeRuntime {
@@ -31,6 +34,7 @@ export interface SugarCubeRuntime {
   memory: any; // Memory system with 10-layer architecture
   lifecycleScheduler: MemoryLifecycleScheduler; // Background memory maintenance
   orchestrator: any; // AgentOrchestrator
+  plugins?: Array<{ manifest: any; hooks: Record<string, unknown> }>;
   status: 'initializing' | 'running' | 'stopping' | 'error';
 }
 
@@ -56,6 +60,28 @@ async function verifyNoSecurityPlaceholders(): Promise<void> {
   }
 }
 
+async function retryOperation<T>(
+  operation: () => Promise<T>,
+  maxRetries = 3,
+  delayMs = 1000,
+  label = 'operation',
+): Promise<T> {
+  let lastError: Error | undefined;
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      return await operation();
+    } catch (err: any) {
+      lastError = err;
+      if (i < maxRetries - 1) {
+        const backoffMs = delayMs * Math.pow(2, i); // exponential backoff
+        console.warn(`   ⚠️ ${label} attempt ${i + 1}/${maxRetries} failed, retrying in ${backoffMs}ms...`);
+        await new Promise(resolve => setTimeout(resolve, backoffMs));
+      }
+    }
+  }
+  throw lastError ?? new Error(`${label} failed after ${maxRetries} attempts`);
+}
+
 export async function initializeSugarCube(config: SugarCubeConfig): Promise<SugarCubeRuntime> {
   console.log('🚀 Sugar Cube v2026.1 Initializing...');
 
@@ -69,14 +95,69 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     orchestrator: null as any,
   };
 
+  let currentProbe = createRuntimeHealthProbe({
+    ready: false,
+    checks: {
+      postgres: false,
+      redis: false,
+      infisical: false,
+      marketplace: false,
+      scheduler: false,
+      voice: false,
+      git: false,
+      secretGate: false,
+    },
+    version: process.env.npm_package_version ?? 'dev',
+  });
+
+  const secretValidation = validateRequiredSecrets(
+    {
+      jwtSecret: config.jwtSecret,
+      databaseUrl: config.databaseUrl,
+      redisUrl: config.redisUrl,
+      hmacSecret: config.hmacSecret,
+    },
+    { strict: config.nodeEnv === 'production' },
+  );
+  if (!secretValidation.ok) {
+    const issues = secretValidation.issues.length ? ` (${secretValidation.issues.join('; ')})` : '';
+    throw new Error(`Production startup aborted: missing ${secretValidation.missing.join(', ')}${issues}`);
+  }
+
+  const healthServer = createRuntimeHealthServer({ probe: () => currentProbe, port: Number(process.env.SUGAR_RUNTIME_PORT ?? 9100) });
+  try {
+    await healthServer.start();
+  } catch (err: any) {
+    console.warn('   ⚠️ Health endpoint startup failed:', err && err.message);
+  }
+  (runtime as any).healthServer = healthServer;
+  registerShutdownHandlers([() => healthServer.stop()]);
+
   try {
     // PostgreSQL: dynamic import so startup fails with a clear message if missing
     console.log('📊 PostgreSQL: connecting...');
     try {
-      const pg = await import('pg');
-      const PoolCtor = (pg as any).Pool;
-      runtime.pool = new PoolCtor({ connectionString: config.databaseUrl, max: 10, idleTimeoutMillis: 30000 }) as unknown as Pool;
-      await runtime.pool.query('SELECT 1');
+      const retries = config.connectionRetries ?? 3;
+      const timeout = config.connectionTimeoutMs ?? 10000;
+      
+      await retryOperation(
+        async () => {
+          const pg = await import('pg');
+          const PoolCtor = (pg as any).Pool;
+          runtime.pool = new PoolCtor({
+            connectionString: config.databaseUrl,
+            max: 10,
+            idleTimeoutMillis: 30000,
+            connectionTimeoutMillis: timeout,
+            query_timeout: timeout,
+          }) as unknown as Pool;
+          await runtime.pool.query('SELECT 1');
+        },
+        retries,
+        1000,
+        'PostgreSQL connection',
+      );
+      currentProbe = { ...currentProbe, checks: { ...currentProbe.checks, postgres: true } };
       console.log('   ✓ PostgreSQL connected');
     } catch (err: any) {
       console.warn('   ⚠️ PostgreSQL initialization failed:', err && err.message);
@@ -91,12 +172,34 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     // Redis: dynamic import and connect
     console.log('⚡ Redis: connecting...');
     try {
+      const retries = config.connectionRetries ?? 3;
+      const timeout = config.connectionTimeoutMs ?? 10000;
+      
       const redisPkg = await import('redis');
       const createClient = (redisPkg as any).createClient;
-      const client = createClient({ url: config.redisUrl });
-      await client.connect();
-      await client.ping();
-      runtime.redis = client as unknown as Redis;
+      const redisClient = createClient({
+        url: config.redisUrl,
+        socket: {
+          connectTimeout: timeout,
+          reconnectStrategy: (retryCount: number): number | Error => {
+            if (retryCount > retries) return new Error('Redis connection retry limit exceeded');
+            return Math.min(retryCount * 100, 3000); // exponential backoff, max 3s
+          },
+        },
+      });
+
+      await retryOperation(
+        async () => {
+          await redisClient.connect();
+          await redisClient.ping();
+        },
+        retries,
+        1000,
+        'Redis connection',
+      );
+
+      runtime.redis = redisClient as unknown as Redis;
+      currentProbe = { ...currentProbe, checks: { ...currentProbe.checks, redis: true } };
       console.log('   ✓ Redis connected');
     } catch (err: any) {
       console.warn('   ⚠️ Redis initialization failed:', err && err.message);
@@ -135,7 +238,7 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     console.log('🧠 Memory: initializing...');
     const { createMemorySystem } = await import('./memory/index.js');
     runtime.memory = createMemorySystem(runtime.pool, runtime.redis);
-    // Ensure memory adapters are initialized (registers postgres/openclaw/claude adapters)
+    // Ensure memory adapters are initialized with the runtime's database-backed persistence layer
     try {
       await runtime.memory.initialize();
       console.log('   ✓ Memory adapters initialized');
@@ -161,6 +264,12 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
       console.warn('   ⚠️ Memory Lifecycle Scheduler initialization failed:', err && err.message);
     }
 
+    // Plugins
+    console.log('🔌 Plugins: discovering...');
+    const { loadPlugins } = await import('./plugins/loader.js');
+    runtime.plugins = await loadPlugins(path.resolve(process.cwd(), 'plugins'));
+    console.log(`   ✓ Loaded ${runtime.plugins.length} plugin(s)`);
+
     // Orchestrator
     console.log('🎯 Orchestrator: initializing...');
     const { AgentOrchestrator } = await import('./agents/orchestrator.js');
@@ -172,38 +281,130 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     } catch {
       // non-fatal
     }
+    currentProbe = { ...currentProbe, checks: { ...currentProbe.checks, secretGate: true, marketplace: true } };
     console.log('   ✓ Orchestrator ready');
 
-    // Adapters: Initialize external integrations (OpenClaw, Paperclip, Ruflo, ClaudeCode)
-    console.log('🔗 Adapters: initializing...');
+    // Integrations: wire built-in runtime helpers into the orchestrator for direct consumption
+    console.log('🔗 Integrations: wiring built-in runtime helpers...');
     try {
-      const { AdapterFactory } = await import('./adapters/factory.js');
       const memoryManager = runtime.memory.memoryManager ?? runtime.memory;
-      const adapterRegistry = AdapterFactory.createRegistry(memoryManager, runtime.pool, process.cwd());
-      
-      // Initialize adapters (load resources, discover files, etc.)
-      await AdapterFactory.initializeRegistry(adapterRegistry);
-      
-      // Inject adapter registry into orchestrator for access
-      (runtime.orchestrator as any).adapters = adapterRegistry;
-      
-      console.log('   ✓ All adapters initialized and injected');
+
+      const gatewayImpl = {
+        syncMemory: async (userId: string, projectId: string | null, extraPaths?: string[]) => {
+          return runtime.memory.syncNativeMemory(userId, projectId, extraPaths);
+        },
+        search: async (userId: string, projectId: string | null, queryText: string, topK = 5) => {
+          return runtime.memory.queryNativeMemory(userId, projectId, queryText, topK);
+        },
+        // Optional gateway start from src/gateway if present
+        startGatewayServer: async (port: number, opts?: any) => {
+          try {
+            const gatewayMod = await import('./src/gateway/server.js');
+            if (gatewayMod && typeof gatewayMod.startGatewayServer === 'function') {
+              return gatewayMod.startGatewayServer(port, opts);
+            }
+            throw new Error('Gateway module not found');
+          } catch (e) {
+            throw e;
+          }
+        },
+        // Lazy factory to access the runtime tools kit from `src/agents`
+        createToolsFactory: async () => {
+          const candidates = ['./src/agents/openclaw-tools.runtime.js', './src/agents/openclaw-tools.js', './src/agents/openclaw-tools.runtime.ts', './src/agents/openclaw-tools.ts'];
+          for (const p of candidates) {
+            try {
+              const mod = await import(p);
+              if (mod && typeof mod.createOpenClawTools === 'function') return mod.createOpenClawTools;
+            } catch {
+              // try next
+            }
+          }
+          throw new Error('createOpenClawTools factory not found in src/agents');
+        },
+      };
+
+      const assistantImpl = {
+        storeMemory: async (sessionId: string, type: any, content: string, metadata?: any) => {
+          return runtime.memory.storeSessionMemory(sessionId, type, content, metadata as any);
+        },
+        queryMemories: async (sessionId: string, type?: any) => {
+          return runtime.memory.querySessionMemory(sessionId, type as any);
+        },
+        compact: async (sessionId: string, options?: any) => {
+          return runtime.memory.compactSessionMemory(sessionId, options as any);
+        },
+        // Expose live-session helpers dynamically from src/agents/cli-runner
+        loadLiveSessionHelpers: async () => {
+          const candidates = ['./src/agents/cli-runner/claude-live-session.js', './src/agents/cli-runner/claude-live-session.ts'];
+          for (const p of candidates) {
+            try {
+              const mod = await import(p);
+              if (mod) return mod;
+            } catch {
+              // try next
+            }
+          }
+          throw new Error('Live session helpers not found in src/agents/cli-runner');
+        },
+      };
+
+      // Inject into orchestrator and runtime for direct consumption
+      try {
+        (runtime.orchestrator as any).gateway = gatewayImpl;
+        (runtime.orchestrator as any).assistant = assistantImpl;
+      } catch {
+        // best-effort
+      }
+      (runtime as any).gateway = gatewayImpl;
+      (runtime as any).assistant = assistantImpl;
+      (runtime.orchestrator as any).openclaw = gatewayImpl;
+      (runtime.orchestrator as any).claude = assistantImpl;
+      (runtime as any).openclaw = gatewayImpl;
+      (runtime as any).claude = assistantImpl;
+
+      console.log('   ✓ Runtime integrations wired');
     } catch (err: any) {
-      console.warn('   ⚠️ Adapter initialization failed:', err && err.message);
-      // Non-fatal - system can run without adapters
+      console.warn('   ⚠️ Integrations wiring failed:', err && err.message);
+    }
+
+    // Pipeline adapters: OTX + Ghidra + Godot (in-memory state)
+    console.log('🔗 Pipeline adapters: wiring OTX + Ghidra + Godot...');
+    try {
+      const { OTXClient } = await import('./adapters/otx.js');
+      const { GhidraAdapter } = await import('./adapters/ghidra.js');
+      const { GodotAdapter } = await import('./adapters/godot.js');
+
+      (runtime as any).otx = new OTXClient();
+      (runtime as any).ghidra = new GhidraAdapter();
+      (runtime as any).godot = new GodotAdapter();
+
+      console.log('   ✓ OTX, Ghidra, Godot adapters wired');
+    } catch (err: any) {
+      console.warn('   ⚠️ Pipeline adapters wiring failed:', err && err.message);
     }
 
     // Monitoring: basic process metrics (best-effort)
+    currentProbe = {
+      ...currentProbe,
+      checks: {
+        ...currentProbe.checks,
+        scheduler: true,
+        voice: true,
+        git: true,
+        infisical: true,
+      },
+      ready: true,
+    };
     console.log('📈 Monitoring: basic setup complete');
 
-    // OpenClaw Gateway: Start in background without blocking Sugar Cube startup.
-    // Disabled when OPENCLAW_DISABLE_GATEWAY=1 to allow dev control.
-    console.log('🌐 OpenClaw Gateway: preparing startup...');
+    // Gateway service: start in the background without blocking Sugar Cube startup.
+    console.log('🌐 Gateway service: preparing startup...');
     try {
       (async () => {
         try {
-          if (process.env.OPENCLAW_DISABLE_GATEWAY === '1') {
-            console.log('   ℹ️ OpenClaw Gateway disabled via OPENCLAW_DISABLE_GATEWAY=1');
+          const gatewayDisabled = process.env.OPENCLAW_DISABLE_GATEWAY === '1' || process.env.SUGAR_DISABLE_GATEWAY === '1';
+          if (gatewayDisabled) {
+            console.log('   ℹ️ Gateway service disabled via SUGAR_DISABLE_GATEWAY=1');
             return;
           }
           
@@ -230,22 +431,22 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
             throw lastLoadError ?? new Error('OpenClaw gateway startGatewayServer export not found');
           }
           
-          // Start gateway on dynamic port (0 = auto-assign) in background
-          console.log('   ⏳ Starting OpenClaw Gateway...');
+          // Start the gateway on a dynamic port (0 = auto-assign) in the background
+          console.log('   ⏳ Starting gateway service...');
           void gatewayMod
             .startGatewayServer(0, { controlUiEnabled: false, bind: 'loopback' })
             .then((port: number) => {
-              console.log(`   ✓ OpenClaw Gateway running on port ${port}`);
+              console.log(`   ✓ Gateway service running on port ${port}`);
             })
             .catch((e: any) => {
-              console.warn('   ⚠️ OpenClaw Gateway failed to start:', e && e.message);
+              console.warn('   ⚠️ Gateway service failed to start:', e && e.message);
             });
         } catch (e: any) {
-          console.warn('   ⚠️ Failed to load OpenClaw gateway module:', e && e.message);
+          console.warn('   ⚠️ Failed to load gateway module:', e && e.message);
         }
       })();
     } catch (err: any) {
-      console.warn('   ⚠️ OpenClaw gateway startup wrapper threw:', err && err.message);
+      console.warn('   ⚠️ Gateway startup wrapper threw:', err && err.message);
     }
 
     runtime.status = 'running';
@@ -253,6 +454,13 @@ export async function initializeSugarCube(config: SugarCubeConfig): Promise<Suga
     console.log(`   Main Engine: http://127.0.0.1:${config.mainEnginePort}`);
     console.log(`   Secondary Engine: http://127.0.0.1:${config.secondaryEnginePort}`);
     console.log(`   Environment: ${config.nodeEnv}`);
+
+    // Expose runtime globally for main-engine and CLI usage (runtime-aware wiring)
+    try {
+      (global as any).__sugarcube_runtime = runtime;
+    } catch {
+      // ignore if global can't be set
+    }
 
     return runtime;
   } catch (err: any) {

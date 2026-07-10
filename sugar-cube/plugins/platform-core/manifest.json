@@ -1,0 +1,9 @@
+{
+  "name": "platform-core",
+  "version": "0.1.0",
+  "description": "Core platform plugin providing health, migrations, and admin hooks.",
+  "entry": "./index.ts",
+  "hooks": ["health", "migrations", "admin"],
+  "capabilities": ["plugin-discovery", "health-check", "migrations"],
+  "license": "MIT-compatible"
+}

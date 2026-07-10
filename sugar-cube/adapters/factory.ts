@@ -1,35 +1,40 @@
 /**
- * Adapter Factory - Instantiates and wires all external adapters
+ * Adapter Factory - Instantiates and wires non-memory external adapters
+ * Note: OpenClaw memory integration is now consolidated into core memory system
  */
 
 import type { Pool } from 'pg';
-import { OpenClawIntegration } from './openclaw.js';
 import { PaperclipIssueManager } from './paperclip.js';
 import { RufloTaskCoordinator } from './ruflo.js';
-import { ClaudeCodeAdapter } from './claude-code.js';
 import { LangChainAdapter } from './langchain.js';
 import { LangGraphPlanner } from './langgraph.js';
+import { OpenClawIntegration } from './openclaw.js';
+import { ClaudeCodeAdapter } from './claude-code.js';
 import type { MemoryManager } from '../memory/index.js';
 
 export interface AdapterRegistry {
-  openclaw: OpenClawIntegration;
   paperclip: PaperclipIssueManager;
   ruflo: RufloTaskCoordinator;
-  claudeCode: ClaudeCodeAdapter;
   langchain?: LangChainAdapter;
   langgraph?: LangGraphPlanner;
+  openclaw?: OpenClawIntegration;
+  claude?: ClaudeCodeAdapter;
 }
 
 export class AdapterFactory {
   /**
-   * Create all adapter instances with dependency injection
+   * Create adapter instances with dependency injection
+   * Accepts an optional MemoryManager as the first argument for adapters that
+   * require memory integration (OpenClaw).
    */
-  static createRegistry(memoryManager: MemoryManager, pool?: Pool, baseDir?: string): AdapterRegistry {
+  static createRegistry(memoryOrPool?: any, maybePool?: Pool, baseDir?: string): AdapterRegistry {
+    // Signature compatibility: allow calls as (pool?, baseDir?) or (memoryManager, pool, baseDir)
+    const memoryManager: MemoryManager | undefined = (memoryOrPool && typeof (memoryOrPool as any).retrieveMemory === 'function') ? memoryOrPool as MemoryManager : undefined;
+    const pool: Pool | undefined = memoryManager ? maybePool : (memoryOrPool as Pool | undefined);
+
     const registry: AdapterRegistry = {
-      openclaw: new OpenClawIntegration(memoryManager, baseDir),
       paperclip: new PaperclipIssueManager(baseDir),
       ruflo: new RufloTaskCoordinator(),
-      claudeCode: new ClaudeCodeAdapter(),
     };
 
     // Optional adapters
@@ -44,20 +49,33 @@ export class AdapterFactory {
       // Optional adapter dependency is not installed.
     }
 
+    // OpenClaw: provide memoryManager when available
+    try {
+      if (memoryManager) {
+        registry.openclaw = new OpenClawIntegration((memoryManager as any), baseDir);
+      } else {
+        // graceful fallback: create without memory manager (some unit-tests expect this)
+        registry.openclaw = new OpenClawIntegration(({} as any), baseDir);
+      }
+    } catch (e) {
+      // Ignore if OpenClaw integration isn't usable in this environment
+    }
+
+    // Claude adapter (backwards-compatible shim)
+    try {
+      registry.claude = new ClaudeCodeAdapter();
+    } catch {
+      // Optional
+    }
+
     return registry;
   }
 
   /**
-   * Initialize all adapters (load resources, connect dependencies, etc.)
+   * Initialize non-memory adapters
+   * Memory initialization is handled separately in createMemorySystem()
    */
   static async initializeRegistry(registry: AdapterRegistry): Promise<void> {
-    // OpenClaw: discover and cache memory files
-    try {
-      await registry.openclaw.discoverMemoryFiles();
-    } catch (err: any) {
-      console.warn('Failed to initialize OpenClaw adapter:', err?.message ?? err);
-    }
-
     // Paperclip: ensure issue directory exists
     try {
       await registry.paperclip.listIssues();

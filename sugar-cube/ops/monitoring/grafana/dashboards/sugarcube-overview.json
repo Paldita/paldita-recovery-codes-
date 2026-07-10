@@ -1,0 +1,20 @@
+{
+  "title": "Sugar Cube Overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "templating": { "list": [] },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Runtime Ready",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sugarcube_runtime_ready", "legendFormat": "ready" }]
+    },
+    {
+      "type": "graph",
+      "title": "Heap Usage",
+      "gridPos": { "h": 8, "w": 16, "x": 8, "y": 0 },
+      "targets": [{ "expr": "sugarcube_runtime_heap_used_bytes", "legendFormat": "heap" }]
+    }
+  ]
+}

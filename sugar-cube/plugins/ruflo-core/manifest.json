@@ -1,0 +1,10 @@
+{
+  "name": "legacy-core",
+  "version": "0.1.0",
+  "description": "Deprecated legacy plugin placeholder (neutralized).",
+  "entry": "./index.ts",
+  "hooks": ["health", "migrations"],
+  "capabilities": ["plugin-discovery", "health-check", "migrations"],
+  "license": "MIT-compatible",
+  "deprecated": true
+}

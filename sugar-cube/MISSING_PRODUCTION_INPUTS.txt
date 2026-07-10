@@ -1,0 +1,176 @@
+SUGAR-CUBE v2026.1 — REQUIRED PRODUCTION INPUTS (MISSING/NEEDED)
+This file is intentionally “repo-level missing checklist” for the OTX -> Ghidra -> Godot pipeline.
+It includes the concrete API keys, URLs, tool paths, callback reachability requirements, and the wiring/injection notes required for the pipeline state to be observable.
+
+===============================================================================
+0) WHAT YOU MUST HAVE INSTALLED / AVAILABLE (HOST MACHINE)
+===============================================================================
+
+- Node.js 20+ (runtime that runs Main Engine)
+- PostgreSQL client (psql) + network access to your DB
+- Redis (reachable from Main Engine)
+- Ollama (best-effort health-check; not strictly required to keep server up)
+- Ghidra (analyzeHeadless executable + headless project directory)
+- Python available for Ghidra’s Jython script execution environment
+- (Optional, for containerized runs) Docker compose environment
+
+===============================================================================
+A) ALIENVAULT OTX — REQUIRED INPUTS
+===============================================================================
+
+A1) REQUIRED ENV VAR
+- OTX_API_KEY
+  - Used by: sugar-cube/adapters/otx.js
+  - If missing: Main Engine endpoint POST /adapters/otx/lookup will fail.
+
+A2) REQUIRED EXTERNAL API URL (hardcoded in adapter)
+- Base:
+  https://alienvault.com/{indicatorType}/{indicatorValue}/general
+- indicatorType examples you must pass in request:
+  - IPv4
+  - domain
+  - file hashes (MD5/SHA256 etc)
+
+===============================================================================
+B) GHIDRA HEADLESS ANALYSIS — REQUIRED INPUTS
+===============================================================================
+
+B1) REQUIRED ENV VARS (minimum)
+- GHIDRA_RUN_PATH
+  - Absolute path to the Ghidra “analyzeHeadless” executable (run binary)
+  - Used by: sugar-cube/adapters/ghidra.js
+
+- GHIDRA_PROJ_DIR
+  - Absolute path to the Ghidra projects root directory
+  - Used by: sugar-cube/adapters/ghidra.js
+
+B2) REQUIRED ENV VARS (script directory + callback route)
+- GHIDRA_SCRIPT_DIR
+  - Directory containing your bridge script (ghidra_bridge.py)
+  - Used by: sugar-cube/adapters/ghidra.js
+  - Fallbacks in code may include:
+    - request body scriptPath
+    - process.env.SCRIPT_DIR
+
+- GHIDRA_CALLBACK_URL
+  - URL that the Ghidra bridge script must POST to.
+  - Default expected behavior (code-side) is:
+    http://127.0.0.1:3000/api/adapters/ghidra/callback
+  - IMPORTANT:
+    - If Main Engine is not reachable from inside the Ghidra runtime at 127.0.0.1,
+      you MUST override GHIDRA_CALLBACK_URL to a reachable host URL.
+
+B3) EXPECTED REAL FILE (NOT ENV VAR)
+- ghidra_bridge.py
+  - Must exist on disk in GHIDRA_SCRIPT_DIR (or the scriptPath you pass to /adapters/ghidra/analyze).
+  - If missing, /adapters/ghidra/analyze may spawn Ghidra but callback will never arrive.
+
+B4) OPTIONAL ENV VARS / OVERRIDES
+- GHIDRA_BRIDGE_SCRIPT (optional)
+  - Default bridge filename is typically: ghidra_bridge.py
+  - Set if your script filename differs.
+
+- BINARIES_DIR (optional)
+  - Used to locate input binaries:
+    BINARIES_DIR/binaryName
+  - If unset, the adapter may fall back to a repo-relative binaries folder.
+
+===============================================================================
+C) GODOT “PIPELINE STATE” — REQUIRED INPUTS
+===============================================================================
+
+C1) API keys required?
+- None. Godot adapter is an in-memory state mechanism (JS side).
+
+C2) Structural wiring/injection requirement (repo note)
+- Main Engine must inject runtime.godot into HTTP request context:
+  - runtime injection happens via sugar-cube/runtime.ts global runtime object
+  - preHandler in sugar-cube/main-engine.ts assigns:
+    req.godot = runtime?.godot
+
+C3) REQUIRED POLLING ENDPOINT (what Godot would call)
+- GET /adapters/pipeline/status
+  - Returns current pipeline state from the in-memory Godot state adapter.
+
+===============================================================================
+D) CORE SUGAR-CUBE SERVER BOOT INPUTS
+===============================================================================
+
+These are required for Main Engine to start successfully (code/config boundary).
+
+D1) REQUIRED ENV VARS used by sugar-cube/runtime.ts
+- DATABASE_URL
+- REDIS_URL
+- jwtSecret
+- hmacSecret
+- OLLAMA_URL (health-check; server continues if Ollama health check fails)
+
+D2) Where this is enforced
+- runtime.ts uses provided config to bootstrap memory + lifecycle + orchestrator.
+- setup.sh indicates env-template workflow:
+  - copies .env.template -> .env.local
+  - then runs build/migrate/start.
+
+===============================================================================
+E) MAIN ENGINE PIPELINE ENDPOINTS (HTTP MUST EXIST)
+===============================================================================
+
+These endpoints are the “production surface” for the pipeline.
+
+E1) POST /adapters/otx/lookup
+Request body:
+- indicatorType: string (e.g., IPv4/domain/file-hash)
+- indicatorValue: string
+
+Requires:
+- OTX_API_KEY set in environment
+
+E2) POST /adapters/ghidra/analyze
+Request body (minimum):
+- binaryName: string
+Optional:
+- callbackUrl: string (if you want to override GHIDRA_CALLBACK_URL)
+- binariesDir: string (if you want to override BINARIES_DIR)
+- scriptPath: string (if you want to override GHIDRA_SCRIPT_DIR/bridge)
+- timeoutMs: number (if supported by adapter)
+
+Requires:
+- GHIDRA_RUN_PATH
+- GHIDRA_PROJ_DIR
+- bridge script exists at resolved script path
+- binaryName file exists at resolved binaries directory
+
+E3) POST /adapters/ghidra/callback
+- Called by ghidra_bridge.py webhook after analysis completes.
+- Payload must include:
+  - functionsExtracted: array (adapter/state contract)
+
+Requires:
+- GHIDRA_CALLBACK_URL reachable from the Ghidra bridge runtime
+
+E4) GET /adapters/pipeline/status
+- Used by Godot to poll the current state.
+
+===============================================================================
+F) TYPECHECK / DEPLOYMENT BLOCKERS (REQUIRED DEPENDENCY)
+===============================================================================
+
+F1) fastify availability
+- If your toolchain reports:
+  - “Cannot find module 'fastify' or its corresponding type declarations”
+- Fix by ensuring:
+  - fastify is installed (package.json already includes it)
+  - dependencies are installed from the correct workspace root
+  - TypeScript module resolution matches the installed package layout
+
+===============================================================================
+G) PORT / BINDING / REACHABILITY NOTES
+===============================================================================
+
+- Main Engine binds to 127.0.0.1 (never 0.0.0.0).
+- If any component runs in a container or separate VM, you MUST use:
+  - correct host networking
+  - correct GHIDRA_CALLBACK_URL host that the Ghidra environment can reach.
+
+===============================================================================
+END OF FILE

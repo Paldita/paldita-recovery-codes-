@@ -1,0 +1,25 @@
+[
+  {
+    "id": "2089cbca-b472-4dc6-9ef9-07f521a706a0",
+    "userId": "test-user-2",
+    "projectId": "test-project-2",
+    "layer": "semantic",
+    "content": "Initial memory content",
+    "createdAt": "2026-07-02T14:11:32.829Z",
+    "updatedAt": "2026-07-02T14:11:32.829Z",
+    "lastAccessed": "2026-07-02T14:11:32.831Z",
+    "archived": false,
+    "reinforcement": 3,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 1,
+    "metadata": {
+      "tag": "test"
+    },
+    "source": "semantic"
+  }
+]

@@ -1,0 +1,10 @@
+groups:
+  - name: sugarcube.rules
+    rules:
+      - alert: SugarCubeRuntimeNotReady
+        expr: sugarcube_runtime_ready != 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: Sugar Cube runtime is not ready

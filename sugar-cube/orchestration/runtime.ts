@@ -301,7 +301,8 @@ export class OrchestrationRuntime {
    */
   getState() {
     return {
-      teams: this.topology.getTeam,
+      teams: this.topology.getTeams(),
+      agents: this.topology.getAgents(),
       active_tasks: this.tasks.size,
       active_executions: this.activeExecutions.size,
       recent_events: this.eventBus.getEvents(undefined, undefined, 50)

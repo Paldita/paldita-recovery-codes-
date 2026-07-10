@@ -104,6 +104,20 @@ export class TopologyManager {
   }
 
   /**
+   * Get all teams currently managed by topology
+   */
+  getTeams(): TeamTopology[] {
+    return Array.from(this.teams.values());
+  }
+
+  /**
+   * Get all agents currently registered in topology
+   */
+  getAgents(): AgentNode[] {
+    return Array.from(this.agents.values());
+  }
+
+  /**
    * Get an agent by ID
    */
   getAgent(agentId: string): AgentNode | undefined {

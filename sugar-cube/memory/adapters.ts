@@ -15,7 +15,8 @@ export type MemoryLayer =
   | 'failurePattern'
   | 'abstraction'
   | 'worldState'
-  | 'toolState';
+  | 'toolState'
+  | 'session';
 
 export type GraphRelation =
   | 'related_to'
@@ -94,7 +95,22 @@ const LAYER_WEIGHTS: Record<MemoryLayer, number> = {
   abstraction: 0.82,
   worldState: 0.88,
   toolState: 0.8,
+  session: 0.93,
 };
+
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
+
+function readMetadataImportance(record: MemoryRecord): number {
+  const importance = typeof record.metadata?.importance === 'number' ? record.metadata.importance : 0.5;
+  return clamp01(importance);
+}
+
+function readMetadataTagBoost(record: MemoryRecord): number {
+  const tags = Array.isArray(record.metadata?.tags) ? record.metadata.tags : [];
+  return clamp01(tags.length * 0.03);
+}
 
 export function calculateFusionScore(record: MemoryRecord, semanticRelevance = 0.5): number {
   const recencyDecay = computeRecencyDecay(record.lastAccessed ?? record.updatedAt ?? record.createdAt);
@@ -104,16 +120,20 @@ export function calculateFusionScore(record: MemoryRecord, semanticRelevance = 0
   const successCorrelation = record.successCorrelation ?? 0.5;
   const confidenceScore = record.confidenceScore ?? 0.5;
   const contradictionPenalty = record.contradictionPenalty ?? 0;
+  const importanceBoost = readMetadataImportance(record) * 0.08;
+  const tagBoost = readMetadataTagBoost(record);
 
-  return (
-    semanticRelevance * 0.35 +
+  return clamp01(
+    semanticRelevance * 0.3 +
     recencyDecay * 0.15 +
     reinforcement * 0.2 +
     priorityWeight * 0.15 +
     layerWeight * 0.05 +
     successCorrelation * 0.05 +
-    confidenceScore * 0.03 -
-    contradictionPenalty * 0.02
+    confidenceScore * 0.03 +
+    importanceBoost +
+    tagBoost * 0.02 -
+    contradictionPenalty * 0.02,
   );
 }
 
@@ -381,8 +401,8 @@ export class PostgresMemoryAdapter implements MemoryAdapter {
       [vector, userId, projectId, Math.max(topK * 2, 10)],
     );
 
-    const primaryRecords = semanticResults.rows.map(this.rowToRecord);
-    const neighborRecords = await this.expandGraphNeighbors(primaryRecords.slice(0, 5).map((record) => record.id), userId, projectId, 2);
+    const primaryRecords: MemoryRecord[] = semanticResults.rows.map(this.rowToRecord);
+    const neighborRecords = await this.expandGraphNeighbors(primaryRecords.slice(0, 5).map((record: MemoryRecord) => record.id), userId, projectId, 2);
 
     const combined = new Map<string, MemoryRecord>();
     for (const record of [...primaryRecords, ...neighborRecords]) {
@@ -509,9 +529,9 @@ export class PostgresMemoryAdapter implements MemoryAdapter {
     );
     if (nearby.rows.length > 0) {
       const best = nearby.rows[0];
-      const centroid = Array.isArray(best.centroid) ? best.centroid : JSON.parse(best.centroid ?? '[]');
+      const centroid = Array.isArray(best.centroid) ? (best.centroid as number[]) : (JSON.parse(best.centroid ?? '[]') as number[]);
       const merged = centroid.map((value: number, index: number) => (value + embedding[index]) / 2);
-      const centroidLiteral = '[' + merged.map((n) => Number(n)).join(',') + ']';
+      const centroidLiteral = '[' + merged.map((n: number) => Number(n)).join(',') + ']';
       await this.pool.query(
         `UPDATE memory_clusters
          SET centroid = $1::vector, member_count = member_count + 1, updated_at = now()
@@ -745,13 +765,17 @@ export class RedisMemoryAdapter implements MemoryAdapter {
     if (this.fallback) {
       return this.fallback.put(record);
     }
+    const client = this.client;
+    if (!client) {
+      throw new Error('Redis client is not available');
+    }
     const key = this.formatRecordKey(record);
-    await this.client.set(key, JSON.stringify(record));
-    await this.client.sAdd(this.formatLayerSet(), key);
-    await this.client.zAdd(`memory:created:${this.layer}`, [{ score: new Date(record.createdAt).getTime(), value: key }]);
-    await this.client.sAdd(this.formatUserSet(record.userId), key);
+    await client.set(key, JSON.stringify(record));
+    await client.sAdd(this.formatLayerSet(), key);
+    await client.zAdd(`memory:created:${this.layer}`, [{ score: new Date(record.createdAt).getTime(), value: key }]);
+    await client.sAdd(this.formatUserSet(record.userId), key);
     if (record.projectId) {
-      await this.client.sAdd(this.formatProjectSet(record.userId, record.projectId), key);
+      await client.sAdd(this.formatProjectSet(record.userId, record.projectId), key);
     }
   }
 
@@ -759,19 +783,23 @@ export class RedisMemoryAdapter implements MemoryAdapter {
     if (this.fallback) {
       return this.fallback.query(userId, projectId, queryText, topK);
     }
+    const client = this.client;
+    if (!client) {
+      return [];
+    }
     const userSet = this.formatUserSet(userId);
     let candidates: string[] = [];
     if (projectId) {
-      candidates = await this.client.sInter([userSet, this.formatProjectSet(userId, projectId)]);
+      candidates = await client.sInter([userSet, this.formatProjectSet(userId, projectId)]);
     }
     if (candidates.length === 0) {
-      candidates = await this.client.sMembers(this.formatLayerSet());
+      candidates = await client.sMembers(this.formatLayerSet());
     }
     if (candidates.length === 0) {
       return [];
     }
-    const records = await Promise.all(candidates.map(async (key) => {
-      const raw = await this.client.get(key);
+    const records = await Promise.all(candidates.map(async (key: string) => {
+      const raw = await client.get(key);
       return raw ? (JSON.parse(raw) as MemoryRecord) : null;
     }));
     const filtered = records.filter(Boolean) as MemoryRecord[];
@@ -792,9 +820,13 @@ export class RedisMemoryAdapter implements MemoryAdapter {
     if (this.fallback) {
       return this.fallback.listAll?.(userId, projectId) ?? [];
     }
-    const keys = await this.client.sMembers(this.formatLayerSet());
-    const records = await Promise.all(keys.map(async (key) => {
-      const raw = await this.client.get(key);
+    const client = this.client;
+    if (!client) {
+      throw new Error('Redis client is not available');
+    }
+    const keys = await client.sMembers(this.formatLayerSet());
+    const records = await Promise.all(keys.map(async (key: string) => {
+      const raw = await client.get(key);
       return raw ? (JSON.parse(raw) as MemoryRecord) : null;
     }));
     return records.filter(Boolean) as MemoryRecord[];
@@ -804,9 +836,13 @@ export class RedisMemoryAdapter implements MemoryAdapter {
     if (this.fallback) {
       return this.fallback.delete?.(id);
     }
-    const keys = await this.client.keys(`memory:*:${id}`);
+    const client = this.client;
+    if (!client) {
+      throw new Error('Redis client is not available');
+    }
+    const keys = await client.keys(`memory:*:${id}`);
     for (const key of keys) {
-      await this.client.del(key);
+      await client.del(key);
     }
   }
 
@@ -1000,17 +1036,5 @@ export class HybridMemoryAdapter implements MemoryAdapter {
 
   async delete(id: string): Promise<void> {
     await Promise.all([this.primary.delete?.(id), this.secondary.delete?.(id)]);
-  }
-}
-
-export class ClaudeMemoryAdapter extends JsonFileMemoryAdapter {
-  constructor(dataDirectory: string) {
-    super(dataDirectory, 'claude');
-  }
-}
-
-export class OpenClawMemoryAdapter extends JsonFileMemoryAdapter {
-  constructor(dataDirectory: string) {
-    super(dataDirectory, 'openclaw');
   }
 }

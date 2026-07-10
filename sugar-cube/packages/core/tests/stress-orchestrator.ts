@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import { AgentOrchestrator } from '../agent/orchestrator.js';
 
 async function cpuWork(ms: number) {

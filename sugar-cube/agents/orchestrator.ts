@@ -8,7 +8,7 @@ import { createAutoCommit } from '../git/sugargit/ai-commits.js';
 import { GhostWorkspace, type GhostWorkspaceConfig, type GhostWorkspaceResult } from '../ghost-workspace/index.js';
 import { reserve, commitTx, releaseTx } from '../fuel/calculator.js';
 import { storeMemory, getMemory, MemoryManager } from '../memory/index.js';
-import { ClaudeMemoryAdapter, OpenClawMemoryAdapter, PostgresMemoryAdapter } from '../memory/adapters.js';
+import { PostgresMemoryAdapter } from '../memory/adapters.js';
 import { WorkerPool, type WorkerResult } from '../execution/worker.js';
 import { AIProviderOrchestrator, AIProviderFactory, type AIGenerationResponse } from '../execution/providers.js';
 import { AIModelExecutor } from '../execution/engine.js';
@@ -284,11 +284,11 @@ export class AgentOrchestrator {
       if (this.pool) {
         memoryManager.registerAdapter('postgres', new PostgresMemoryAdapter(this.pool));
       }
-      memoryManager.registerAdapter('openclaw', new OpenClawMemoryAdapter(baseDir));
-      memoryManager.registerAdapter('claude', new ClaudeMemoryAdapter(baseDir));
+      // Consolidated adapters: OpenClawMemoryAdapter and ClaudeMemoryAdapter
+      // are now handled by the core memory system (syncNativeMemory, queryNativeMemory)
       await memoryManager.initAll();
 
-      const registry = AdapterFactory.createRegistry(memoryManager, this.pool, baseDir);
+      const registry = AdapterFactory.createRegistry(undefined, this.pool, baseDir);
       await AdapterFactory.initializeRegistry(registry);
       this.adapters = registry;
     } catch (err: any) {

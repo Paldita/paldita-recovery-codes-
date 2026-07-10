@@ -1,0 +1,22 @@
+[
+  {
+    "id": "f7faadfd-3270-41bf-90c9-95e8146e5ba2",
+    "sessionId": "session-native",
+    "type": "decision",
+    "content": "Prefer native runtime memory paths",
+    "createdAt": "2026-07-02T15:08:46.786Z",
+    "updatedAt": "2026-07-02T15:08:46.786Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "claude-runtime-user",
+      "projectId": "claude-runtime-project",
+      "sessionId": "session-native",
+      "type": "decision",
+      "tags": [],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  }
+]

@@ -19,6 +19,14 @@ export type { DeviceFingerprint, TrustCard } from './device.js';
 export { initializeSecurityWalls, lockoutIp, isIpLocked } from './walls.js';
 export type { SecurityEvent, SecurityWalls } from './walls.js';
 
+export {
+  createSecurityLayer,
+  InputSanitizer,
+  ExecutionGuard,
+  FileAccessGuard,
+} from './guards.js';
+export type { ExecutionLimits, FileAccessRules } from './guards.js';
+
 export { verifyFrameSignature, computeTestHmac } from './hmac-verify.js';
 export type { SignedFrame, HmacVerificationResult } from './hmac-verify.js';
 

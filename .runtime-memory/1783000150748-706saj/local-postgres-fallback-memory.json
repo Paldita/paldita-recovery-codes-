@@ -1,0 +1,27 @@
+[
+  {
+    "id": "native-openclaw-user:MEMORY.md:1-7",
+    "userId": "native-openclaw-user",
+    "projectId": "native-openclaw-project",
+    "layer": "semantic",
+    "content": "# Runtime Memory\n\nThis is a native OpenClaw sync test.\n\n## Details\nUse the runtime memory manager directly.\n",
+    "createdAt": "2026-07-02T13:49:10.834Z",
+    "updatedAt": "2026-07-02T13:49:10.834Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.6,
+    "layerWeight": 0.7,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.6,
+    "confidenceScore": 0.7,
+    "score": 0,
+    "metadata": {
+      "filename": "MEMORY.md",
+      "directory": "openclaw",
+      "source": "native-file-discovery",
+      "startLine": 1,
+      "endLine": 7
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "3dd95105-5b79-4e09-83d1-a740bd3056ad",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "semantic",
+    "content": "Test memory for semantic layer",
+    "createdAt": "2026-07-05T14:24:40.275Z",
+    "updatedAt": "2026-07-05T14:24:40.275Z",
+    "lastAccessed": "2026-07-05T14:24:40.275Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "semantic",
+      "timestamp": 1783261480275
+    },
+    "source": "semantic"
+  }
+]

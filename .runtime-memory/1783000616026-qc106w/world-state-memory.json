@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bb8131e6-48b5-45a8-92d0-ceb38912acdf",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "worldState",
+    "content": "Test memory for worldState layer",
+    "createdAt": "2026-07-02T13:56:56.236Z",
+    "updatedAt": "2026-07-02T13:56:56.236Z",
+    "lastAccessed": "2026-07-02T13:56:56.236Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "worldState",
+      "timestamp": 1783000616236
+    },
+    "source": "worldState"
+  }
+]

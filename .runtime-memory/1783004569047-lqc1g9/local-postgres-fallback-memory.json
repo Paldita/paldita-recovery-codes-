@@ -1,0 +1,77 @@
+[
+  {
+    "id": "native-openclaw-user:MEMORY.md:1-1",
+    "userId": "native-openclaw-user",
+    "projectId": "native-openclaw-project",
+    "layer": "semantic",
+    "content": "# Runtime Memory",
+    "createdAt": "2026-07-02T15:02:49.201Z",
+    "updatedAt": "2026-07-02T15:02:49.202Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.6,
+    "layerWeight": 0.7,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.6,
+    "confidenceScore": 0.7,
+    "score": 0,
+    "metadata": {
+      "filename": "MEMORY.md",
+      "directory": "openclaw",
+      "source": "native-file-discovery",
+      "startLine": 1,
+      "endLine": 1
+    }
+  },
+  {
+    "id": "native-openclaw-user:MEMORY.md:3-3",
+    "userId": "native-openclaw-user",
+    "projectId": "native-openclaw-project",
+    "layer": "semantic",
+    "content": "This is a native OpenClaw sync test.",
+    "createdAt": "2026-07-02T15:02:49.209Z",
+    "updatedAt": "2026-07-02T15:02:49.209Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.6,
+    "layerWeight": 0.7,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.6,
+    "confidenceScore": 0.7,
+    "score": 0,
+    "metadata": {
+      "filename": "MEMORY.md",
+      "directory": "openclaw",
+      "source": "native-file-discovery",
+      "startLine": 3,
+      "endLine": 3
+    }
+  },
+  {
+    "id": "native-openclaw-user:MEMORY.md:5-6",
+    "userId": "native-openclaw-user",
+    "projectId": "native-openclaw-project",
+    "layer": "semantic",
+    "content": "## Details\nUse the runtime memory manager directly.",
+    "createdAt": "2026-07-02T15:02:49.210Z",
+    "updatedAt": "2026-07-02T15:02:49.210Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.6,
+    "layerWeight": 0.7,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.6,
+    "confidenceScore": 0.7,
+    "score": 0,
+    "metadata": {
+      "filename": "MEMORY.md",
+      "directory": "openclaw",
+      "source": "native-file-discovery",
+      "startLine": 5,
+      "endLine": 6
+    }
+  }
+]

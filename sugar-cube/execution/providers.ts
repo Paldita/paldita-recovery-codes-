@@ -26,6 +26,9 @@ export interface AIGenerationRequest {
   topP?: number;
 }
 
+import { generateWithFallback, checkOpiaHealth } from '../providers/opia/index.js';
+import type { ModelSize } from '../providers/opia/index.js';
+
 export interface AIGenerationResponse {
   provider: string;
   model: string;
@@ -39,6 +42,7 @@ export enum AIProviderType {
   OLLAMA = 'ollama',
   OPENAI = 'openai',
   ANTHROPIC = 'anthropic',
+  OPIA = 'opia',
   HUGGINGFACE = 'huggingface',
   OPENCLAW = 'openclaw',
   LOCAL_LLM = 'local_llm',
@@ -190,7 +194,7 @@ export class OpenAIProvider extends AIProvider {
 
     if (!response.ok) {
       const error = (await response.json()) as Record<string, unknown>;
-      throw new Error(`OpenAI error: ${error.error}`);
+      throw new Error(`OpenAI error: ${JSON.stringify(error)}`);
     }
 
     const data = (await response.json()) as Record<string, unknown>;
@@ -205,6 +209,61 @@ export class OpenAIProvider extends AIProvider {
       output,
       tokensUsed: (Number(usage?.total_tokens) || 0),
       duration,
+      cached: false,
+    };
+  }
+}
+
+/**
+ * Opia local model provider
+ */
+export class OpiaProvider extends AIProvider {
+  private readonly modelSize: ModelSize;
+
+  constructor(config: AIProviderConfig = {}) {
+    const modelSize = (config.model as ModelSize) || 'fast';
+    super(AIProviderType.OPIA, {
+      ...config,
+      name: config.name ?? 'Opia',
+      enabled: config.enabled ?? true,
+      baseUrl: config.baseUrl || 'http://localhost:11434',
+      model: modelSize,
+      timeout: config.timeout || 30000,
+    });
+    this.modelSize = modelSize;
+  }
+
+  async canHandle(): Promise<boolean> {
+    return this.isEnabled();
+  }
+
+  async healthCheck(): Promise<boolean> {
+    try {
+      const health = await checkOpiaHealth();
+      return health.available;
+    } catch {
+      return false;
+    }
+  }
+
+  async generate(request: AIGenerationRequest): Promise<AIGenerationResponse> {
+    const prompt = request.systemPrompt ? `${request.systemPrompt}\n\n${request.prompt}` : request.prompt;
+    const response = await generateWithFallback(
+      {
+        prompt,
+        modelSize: this.modelSize,
+        maxTokens: request.maxTokens,
+        temperature: request.temperature,
+      },
+      process.env.SYSTEM_USER_ID || 'system',
+    );
+
+    return {
+      provider: this.name,
+      model: response.model,
+      output: response.response,
+      tokensUsed: response.tokensGenerated + response.tokensPrompt,
+      duration: response.responseTimeMs,
       cached: false,
     };
   }
@@ -294,6 +353,19 @@ export class AIProviderOrchestrator {
     }
   }
 
+  private async sortProvidersByHealth(providers: AIProvider[]): Promise<AIProvider[]> {
+    const statuses = await Promise.all(
+      providers.map(async (provider) => ({
+        provider,
+        healthy: await provider.healthCheck().catch(() => false),
+      })),
+    );
+
+    const healthyProviders = statuses.filter((item) => item.healthy).map((item) => item.provider);
+    const fallbackProviders = statuses.filter((item) => !item.healthy).map((item) => item.provider);
+    return [...healthyProviders, ...fallbackProviders];
+  }
+
   async generate(request: AIGenerationRequest): Promise<AIGenerationResponse> {
     const enabledProviders = this.providers.filter((p) => p.isEnabled());
 
@@ -301,18 +373,12 @@ export class AIProviderOrchestrator {
       throw new Error('No enabled AI providers configured');
     }
 
-    // Try primary first
-    if (this.primaryProvider && this.primaryProvider.isEnabled()) {
-      try {
-        const response = await this.primaryProvider.generate(request);
-        return response;
-      } catch (err) {
-        console.warn(`Primary provider ${this.primaryProvider.getConfig().name} failed:`, err);
-      }
+    const orderedProviders = await this.sortProvidersByHealth(enabledProviders);
+    if (!this.primaryProvider || !this.primaryProvider.isEnabled() || orderedProviders[0] !== this.primaryProvider) {
+      this.primaryProvider = orderedProviders[0];
     }
 
-    // Fallback chain
-    for (const provider of enabledProviders) {
+    for (const provider of orderedProviders) {
       try {
         const response = await provider.generate(request);
         return response;
@@ -360,13 +426,17 @@ export class AIProviderFactory {
     return new AnthropicProvider({ apiKey, model });
   }
 
+  static createOpia(model?: string, baseUrl?: string, enabled = true): OpiaProvider {
+    return new OpiaProvider({ model: model || 'fast', baseUrl: baseUrl || 'http://localhost:11434', enabled });
+  }
+
   static createOrchestrator(): AIProviderOrchestrator {
     return new AIProviderOrchestrator();
   }
 
   static createFromEnv(env: NodeJS.ProcessEnv = process.env): AIProviderOrchestrator {
     const orchestrator = new AIProviderOrchestrator();
-    const priority = (env.AI_PROVIDER_PRIORITY ?? 'openai,anthropic,ollama')
+    const priority = (env.AI_PROVIDER_PRIORITY ?? 'openai,anthropic,ollama,opia')
       .split(',')
       .map((item) => item.trim().toLowerCase())
       .filter(Boolean);
@@ -375,6 +445,7 @@ export class AIProviderFactory {
       ollama: this.createOllama(env.OLLAMA_URL || 'http://localhost:11434', env.OLLAMA_MODEL || 'phi'),
       openai: this.createOpenAI(env.OPENAI_API_KEY || '', env.OPENAI_MODEL || 'gpt-4-turbo'),
       anthropic: this.createAnthropic(env.ANTHROPIC_API_KEY || '', env.ANTHROPIC_MODEL || 'claude-3-5-sonnet-latest'),
+      opia: this.createOpia(env.OPIA_MODEL || 'fast', env.OPIA_URL || 'http://localhost:11434', env.OPIA_ENABLED !== 'false'),
     };
 
     for (const key of priority) {

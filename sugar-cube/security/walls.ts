@@ -1,60 +1,27 @@
 /**
  * SUGAR CUBE SECURITY CORE: 5 SECURITY WALLS (HAND-WRITTEN)
- * 
+ *
  * Five independent layers prevent attackers from accessing user code or data.
  * Even if one layer is breached, four others remain.
- * 
- * SECURITY: Pure TypeScript, zero AI assistance.
- * 
- * Wall 1: Binary compilation
- *   - Node.js: PKG (ncc) bundles code into unreadable binary
- *   - Go: Native binary, source unreadable
- *   - Crack time: 6-12 months
- *   - Never ship source, only compiled binaries
- * 
- * Wall 2: AES-256-GCM encryption for credentials
- *   - All API keys, tokens, passwords encrypted at rest
- *   - Same algorithm as banks (AES-256-GCM)
- *   - Key derived from 6-factor device fingerprint
- *   - Crack time: Longer than universe age
- * 
- * Wall 3: 6-factor hardware binding
- *   - CPU + RAM + MAC + OS + screen + timezone combined hash
- *   - Stolen credential useless on another machine
- *   - Trust Card in PostgreSQL tracks device history
- *   - Crack time: Impossible (requires stealing hardware)
- * 
- * Wall 4: HMAC-SHA256 signed instructions
- *   - Every message between engines signed with HMAC-SHA256
- *   - Nonce + 30-second timestamp window prevents replay
- *   - Attacker must forge signature (SHA-256 is universe-age safe)
- *   - Crack time: Longer than universe age
- * 
- * Wall 5: OS sandbox + file system walls + network whitelist
- *   - Cannot touch files outside project folder (file system jail)
- *   - Cannot call unknown servers (network whitelist)
- *   - .env file protected from agent access
- *   - Rate limiting on auth attempts + exponential lockout
- *   - Crack time: Requires breaking macOS/Windows itself (impossible in practice)
- * 
- * @example
- * const walls = initializeSecurityWalls();
- * walls.validateProjectPath('./my-code'); // Must be inside project folder
- * walls.validateNetworkCall('https://api.sugarcube.ai'); // Must be whitelisted
- * walls.protectEnvFile(); // Blocks any agent from reading .env
- * walls.enforceRateLimit('auth', ip, 10); // Max 10 attempts per minute
  */
 
-import path from 'node:path';
 import fs from 'node:fs';
+import path from 'node:path';
 import type { Pool } from 'pg';
 import type { RedisClientType as Redis } from 'redis';
 
 export interface SecurityEvent {
   type: 'rate_limit_exceeded' | 'unauthorized_path_access' | 'network_violation' | 'env_access_attempt';
-  identifier: string; // IP, user ID, or device ID
+  identifier: string;
   timestamp: Date;
   details: Record<string, unknown>;
+}
+
+export interface SecurityPolicy {
+  projectRoot?: string;
+  allowedHosts: string[];
+  allowedPaths?: string[];
+  defaultDeny?: boolean;
 }
 
 export interface SecurityWalls {
@@ -67,16 +34,23 @@ export interface SecurityWalls {
 }
 
 const inMemoryRate = new Map<string, { count: number; firstAt: number }>();
+const DEFAULT_POLICY: SecurityPolicy = {
+  projectRoot: process.cwd(),
+  allowedHosts: ['api.sugarcube.ai', 'hub.sugarcube.ai', 'git.sugarcube.ai', 'models.ollama.local', 'sarvam-api.example.com', 'localhost', '127.0.0.1'],
+  defaultDeny: true,
+};
 
-export function initializeSecurityWalls(_config: unknown, pool: Pool, redis: Redis): SecurityWalls {
-  const projectBoundary = getProjectBoundary();
+export function initializeSecurityWalls(config: unknown, pool?: Pool, redis?: Redis): SecurityWalls {
+  const policy = loadSecurityPolicy(config);
+  const projectBoundary = path.resolve(policy.projectRoot ?? process.cwd());
 
   return {
     validateProjectPath(p: string) {
       const resolved = path.resolve(p);
-      if (!resolved.startsWith(projectBoundary)) {
-        const ev: SecurityEvent = { type: 'unauthorized_path_access', identifier: resolved, timestamp: new Date(), details: { requested: p } };
-        void auditSecurityEvent(ev);
+      const allowed = isPathAllowed(projectBoundary, resolved, policy.allowedPaths);
+      if (!allowed) {
+        const ev: SecurityEvent = { type: 'unauthorized_path_access', identifier: resolved, timestamp: new Date(), details: { requested: p, policy: policy.allowedPaths ?? [] } };
+        void this.auditSecurityEvent(ev);
         throw new Error('Path access outside project boundary');
       }
       return;
@@ -85,12 +59,13 @@ export function initializeSecurityWalls(_config: unknown, pool: Pool, redis: Red
     validateNetworkCall(urlStr: string) {
       try {
         const u = new URL(urlStr);
-        if (!WHITELIST_HOSTS.has(u.hostname)) {
+        const allowedHost = policy.allowedHosts.includes(u.hostname) || policy.allowedHosts.includes('*');
+        if (!allowedHost) {
           const ev: SecurityEvent = { type: 'network_violation', identifier: u.hostname, timestamp: new Date(), details: { url: urlStr } };
-          void auditSecurityEvent(ev);
-          throw new Error('Network call to non-whitelisted host');
+          void this.auditSecurityEvent(ev);
+          throw new Error('Network call blocked by policy');
         }
-      } catch (err) {
+      } catch {
         throw new Error('Invalid URL');
       }
     },
@@ -100,19 +75,18 @@ export function initializeSecurityWalls(_config: unknown, pool: Pool, redis: Red
         try {
           const p = path.resolve(f.replace(/^~\//, `${process.env.HOME || process.env.USERPROFILE || ''}/`));
           if (fs.existsSync(p)) fs.chmodSync(p, 0o600);
-        } catch (err) {
+        } catch {
           // best-effort
         }
       }
     },
 
     async enforceRateLimit(scope: string, identifier: string, maxAttempts: number) {
-      // prefer Redis sliding window
       try {
         if (redis && (redis as any).multi) {
           const key = `rate:${scope}:${identifier}`;
           const now = Date.now();
-          const window = 60 * 1000; // 1 minute
+          const window = 60 * 1000;
           await (redis as any).zAdd(key, { score: now, value: String(now) });
           await (redis as any).zRemRangeByScore(key, 0, now - window);
           await (redis as any).expire(key, 60);
@@ -120,31 +94,31 @@ export function initializeSecurityWalls(_config: unknown, pool: Pool, redis: Red
           if (c > maxAttempts) {
             await lockoutIp(redis, identifier, 5 * 60 * 1000);
             const ev: SecurityEvent = { type: 'rate_limit_exceeded', identifier, timestamp: new Date(), details: { scope, attempts: c } };
-            void auditSecurityEvent(ev);
+            void this.auditSecurityEvent(ev);
             throw new Error('Rate limit exceeded');
           }
           return;
         }
-      } catch (err) {
+      } catch {
         // fallback to in-memory
       }
-      // in-memory fallback
+
       const now = Date.now();
       const key = `${scope}:${identifier}`;
       const entry = inMemoryRate.get(key) ?? { count: 0, firstAt: now };
       if (now - entry.firstAt > 60 * 1000) {
-        entry.count = 0; entry.firstAt = now;
+        entry.count = 0;
+        entry.firstAt = now;
       }
       entry.count += 1;
       inMemoryRate.set(key, entry);
       if (entry.count > maxAttempts) {
-        void auditSecurityEvent({ type: 'rate_limit_exceeded', identifier, timestamp: new Date(), details: { scope, attempts: entry.count } });
+        void this.auditSecurityEvent({ type: 'rate_limit_exceeded', identifier, timestamp: new Date(), details: { scope, attempts: entry.count } });
         throw new Error('Rate limit exceeded');
       }
     },
 
     isBinaryCompiled(): boolean {
-      // heuristics: check for pkg or ncc artifacts
       try {
         const pkgPath = path.resolve(process.cwd(), 'dist');
         return fs.existsSync(pkgPath) && fs.statSync(pkgPath).isDirectory();
@@ -155,10 +129,15 @@ export function initializeSecurityWalls(_config: unknown, pool: Pool, redis: Red
 
     async auditSecurityEvent(event: SecurityEvent) {
       try {
-        await pool.query('INSERT INTO security_events(type, identifier, details, created_at) VALUES($1,$2,$3::jsonb,now())', [event.type, event.identifier, JSON.stringify(event.details || {})]);
-      } catch (err) {
-        // best-effort: ignore
+        if (pool) {
+          await pool.query('INSERT INTO security_events(type, identifier, details, created_at) VALUES($1,$2,$3::jsonb,now())', [event.type, event.identifier, JSON.stringify(event.details || {})]);
+          return;
+        }
+      } catch {
+        // best-effort
       }
+
+      persistSecurityEvent(event);
     },
   };
 }
@@ -185,28 +164,54 @@ export async function isIpLocked(redis: Redis, ip: string): Promise<boolean> {
   return false;
 }
 
-export function auditSecurityEvent(ev: SecurityEvent) {
-  // Best-effort security audit logging for non-DB callers.
-  console.log('Security audit event:', ev);
+export const WHITELIST_HOSTS = new Set<string>(DEFAULT_POLICY.allowedHosts);
+
+export const PROTECTED_FILES = ['.env', '.env.local', '.git/config', '~/.ssh', '/etc/passwd', '/etc/shadow'];
+
+function loadSecurityPolicy(config: unknown): SecurityPolicy {
+  const loaded = (config ?? {}) as Partial<SecurityPolicy> & { allowedHosts?: string[] | string };
+  const policy: SecurityPolicy = {
+    ...DEFAULT_POLICY,
+    ...loaded,
+    allowedHosts: normalizeHosts(loaded.allowedHosts ?? DEFAULT_POLICY.allowedHosts),
+  };
+
+  const candidatePaths = [path.resolve(process.cwd(), '.sugar', 'security-policy.json'), path.resolve(process.cwd(), 'security-policy.json')];
+  for (const candidate of candidatePaths) {
+    if (!fs.existsSync(candidate)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(candidate, 'utf8')) as Partial<SecurityPolicy> & { allowedHosts?: string[] | string };
+      policy.allowedHosts = normalizeHosts(raw.allowedHosts ?? policy.allowedHosts);
+      if (raw.projectRoot) policy.projectRoot = raw.projectRoot;
+      if (Array.isArray(raw.allowedPaths)) policy.allowedPaths = raw.allowedPaths;
+      if (typeof raw.defaultDeny === 'boolean') policy.defaultDeny = raw.defaultDeny;
+    } catch {
+      // ignore malformed policy files
+    }
+    break;
+  }
+
+  return policy;
 }
 
-export const WHITELIST_HOSTS = new Set<string>([
-  'api.sugarcube.ai',
-  'hub.sugarcube.ai',
-  'git.sugarcube.ai',
-  'models.ollama.local',
-  'sarvam-api.example.com',
-]);
+function normalizeHosts(value: string[] | string | undefined): string[] {
+  if (Array.isArray(value)) return value.map((entry) => entry.trim()).filter(Boolean);
+  if (typeof value === 'string') return value.split(',').map((entry) => entry.trim()).filter(Boolean);
+  return DEFAULT_POLICY.allowedHosts;
+}
 
-export const PROTECTED_FILES = [
-  '.env',
-  '.env.local',
-  '.git/config',
-  '~/.ssh',
-  '/etc/passwd',
-  '/etc/shadow',
-];
+function isPathAllowed(projectBoundary: string, resolvedPath: string, allowedPaths?: string[]): boolean {
+  if (resolvedPath.startsWith(projectBoundary)) return true;
+  if (allowedPaths?.some((candidate) => resolvedPath.startsWith(path.resolve(projectBoundary, candidate)))) return true;
+  return false;
+}
 
-function getProjectBoundary(): string {
-  return path.resolve(process.cwd());
+function persistSecurityEvent(ev: SecurityEvent): void {
+  const auditPath = path.resolve(process.cwd(), '.sugar', 'security-audit.jsonl');
+  try {
+    fs.mkdirSync(path.dirname(auditPath), { recursive: true });
+    fs.appendFileSync(auditPath, `${JSON.stringify({ ...ev, timestamp: ev.timestamp.toISOString() })}\n`);
+  } catch {
+    // best-effort file audit fallback
+  }
 }

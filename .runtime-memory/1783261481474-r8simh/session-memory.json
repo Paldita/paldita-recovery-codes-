@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0ea043e3-0042-4826-9d7c-166bf7f7500f",
+    "sessionId": "0ea043e3-0042-4826-9d7c-166bf7f7500f",
+    "type": "action",
+    "content": "Test memory for session layer",
+    "createdAt": "2026-07-05T14:24:41.540Z",
+    "updatedAt": "2026-07-05T14:24:41.540Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "test-user-1",
+      "projectId": "test-project-1",
+      "sessionId": "0ea043e3-0042-4826-9d7c-166bf7f7500f",
+      "type": "action",
+      "tags": [],
+      "source": "claude-session",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  }
+]

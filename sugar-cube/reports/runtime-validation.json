@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-07-05T13:20:47.310Z",
+  "checks": {
+    "readinessEndpoint": true,
+    "livenessEndpoint": true,
+    "startupValidation": true,
+    "dependencyValidation": true
+  },
+  "status": "ok"
+}

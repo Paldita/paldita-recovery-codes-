@@ -1,0 +1,49 @@
+[
+  {
+    "id": "aa11d4f8-c291-4fff-a33d-bf870e176fda",
+    "userId": "test-user-2",
+    "projectId": "test-project-2",
+    "layer": "semantic",
+    "content": "Initial memory content",
+    "createdAt": "2026-05-25T13:39:40.580Z",
+    "updatedAt": "2026-06-11T16:09:39.722Z",
+    "lastAccessed": "2026-05-25T13:39:40.586Z",
+    "archived": true,
+    "reinforcement": 3,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 1.1349999998263887,
+    "metadata": {
+      "tag": "test"
+    },
+    "source": "semantic"
+  },
+  {
+    "id": "77fb7ad8-4750-4248-afb4-6418eb007a54",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "semantic",
+    "content": "Test memory for semantic layer",
+    "createdAt": "2026-05-25T17:55:35.955Z",
+    "updatedAt": "2026-06-11T16:09:39.737Z",
+    "lastAccessed": "2026-05-25T17:55:35.955Z",
+    "archived": true,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "semantic",
+      "timestamp": 1779731735955
+    },
+    "source": "semantic"
+  }
+]

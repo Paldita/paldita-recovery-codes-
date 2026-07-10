@@ -1,0 +1,16 @@
+
+> @sugarcube/core@0.1.0 test:integration
+> vitest run tests/integration-merged.test.ts tests/production-foundation.test.ts --pool=threads
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.9 [39m[90mD:/New folder/sugar-cube[39m
+
+ [32m✓[39m tests/production-foundation.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 800[2mms[22m[39m
+     [33m[2m✓[22m[39m serves the runtime health endpoints over HTTP [33m 765[2mms[22m[39m
+ [32m✓[39m tests/integration-merged.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 21:37:14
+[2m   Duration [22m 9.07s[2m (transform 248ms, setup 0ms, import 1.02s, tests 826ms, environment 1ms)[22m
+

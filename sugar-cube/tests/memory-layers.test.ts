@@ -2,13 +2,13 @@ import { expect, test, beforeAll, afterAll } from 'vitest';
 import { createMemorySystem, type MemoryRecord, type MemoryLayer } from '../memory/index.js';
 import { calculateFusionScore, computeRecencyDecay } from '../memory/adapters.js';
 
-test('memory layers - 9-layer system integration', async () => {
+test('memory layers - 10-layer system integration', async () => {
   const memorySystem = createMemorySystem(null, null);
   await memorySystem.initialize();
 
   const userId = 'test-user-1';
   const projectId = 'test-project-1';
-  const layers: MemoryLayer[] = ['execution', 'semantic', 'episodic', 'procedural', 'hindsight', 'failurePattern', 'abstraction', 'worldState', 'toolState'];
+  const layers: MemoryLayer[] = ['execution', 'semantic', 'episodic', 'procedural', 'hindsight', 'failurePattern', 'abstraction', 'worldState', 'toolState', 'session'];
 
   const storedIds: Record<MemoryLayer, string> = {} as any;
 
@@ -20,8 +20,8 @@ test('memory layers - 9-layer system integration', async () => {
     expect(record.userId).toBe(userId);
   }
 
-  expect(Object.keys(storedIds).length).toBe(9);
-  console.log('✓ All 9 memory layers created successfully');
+  expect(Object.keys(storedIds).length).toBe(10);
+  console.log('✓ All 10 memory layers created successfully');
 });
 
 test('memory lifecycle - reinforcement & decay', async () => {

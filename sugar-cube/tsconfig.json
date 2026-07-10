@@ -2,11 +2,14 @@
   "compilerOptions": {
     "target": "ES2022",
     "module": "Node18",
-    "lib": ["ES2022"],
+    "lib": ["ES2022", "ES2023"],
     "moduleResolution": "NodeNext",
     "strict": true,
     "esModuleInterop": true,
+    "preserveShebang": true,
     "skipLibCheck": true,
+    "types": ["node"],
+    "typeRoots": ["./types", "./node_modules/@types"],
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "declaration": true,
@@ -20,6 +23,7 @@
   "exclude": [
     "node_modules",
     "dist",
+    "openclaw_apps/**",
     "**/*.test.ts",
     "**/__tests__/**",
     "**/test-*.ts",
@@ -27,7 +31,6 @@
     "**/*.e2e.test.ts",
     "**/*.live.test.ts",
     "tests/",
-    // Exclude build/cache files
     "*.buildinfo"
   ]
 }

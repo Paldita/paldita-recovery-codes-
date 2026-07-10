@@ -11,12 +11,20 @@
     "declaration": true,
     "sourceMap": true,
     "outDir": "dist",
-    "rootDir": "src",
+    "rootDir": "sugar-cube",
     "skipLibCheck": true,
     "noEmitOnError": false,
     "isolatedModules": true,
     "lib": ["ES2020"]
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "dist", "tests"]
+  "include": ["sugar-cube/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tests",
+    "sugar-cube/openclaw_apps/**",
+    "sugar-cube/tests/**",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ]
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "f6838cac-584a-423a-ab6b-f1244db51fca",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "failurePattern",
+    "content": "Test memory for failurePattern layer",
+    "createdAt": "2026-07-02T13:48:46.529Z",
+    "updatedAt": "2026-07-02T13:48:46.529Z",
+    "lastAccessed": "2026-07-02T13:48:46.529Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "failurePattern",
+      "timestamp": 1783000126529
+    },
+    "source": "failurePattern"
+  }
+]

@@ -1,0 +1,461 @@
+{
+  "@a2ui/lit": {
+    "wanted": "0.10.0",
+    "latest": "0.10.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@a2ui\\lit"
+  },
+  "@agentclientprotocol/sdk": {
+    "wanted": "0.21.1",
+    "latest": "1.2.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@agentclientprotocol\\sdk"
+  },
+  "@clack/core": {
+    "wanted": "1.3.1",
+    "latest": "1.4.3",
+    "dependent": "sugar-cube"
+  },
+  "@clack/prompts": {
+    "wanted": "1.4.0",
+    "latest": "1.7.0",
+    "dependent": "sugar-cube"
+  },
+  "@copilotkit/aimock": {
+    "wanted": "1.24.1",
+    "latest": "1.35.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@copilotkit\\aimock"
+  },
+  "@earendil-works/pi-agent-core": {
+    "wanted": "0.75.1",
+    "latest": "0.80.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@earendil-works\\pi-agent-core"
+  },
+  "@earendil-works/pi-ai": {
+    "wanted": "0.75.1",
+    "latest": "0.80.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@earendil-works\\pi-ai"
+  },
+  "@earendil-works/pi-coding-agent": {
+    "wanted": "0.75.1",
+    "latest": "0.80.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@earendil-works\\pi-coding-agent"
+  },
+  "@earendil-works/pi-tui": {
+    "wanted": "0.75.1",
+    "latest": "0.80.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@earendil-works\\pi-tui"
+  },
+  "@google/genai": {
+    "wanted": "2.3.0",
+    "latest": "2.10.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@google\\genai"
+  },
+  "@grammyjs/runner": {
+    "wanted": "2.0.3",
+    "latest": "2.0.3",
+    "dependent": "sugar-cube"
+  },
+  "@grammyjs/transformer-throttler": {
+    "wanted": "1.2.1",
+    "latest": "1.2.1",
+    "dependent": "sugar-cube"
+  },
+  "@homebridge/ciao": {
+    "wanted": "1.3.8",
+    "latest": "1.3.10",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@homebridge\\ciao"
+  },
+  "@lit-labs/signals": {
+    "wanted": "0.3.0",
+    "latest": "0.3.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@lit-labs\\signals"
+  },
+  "@lit/context": {
+    "wanted": "1.1.6",
+    "latest": "1.1.6",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@lit\\context"
+  },
+  "@lydell/node-pty": {
+    "wanted": "1.2.0-beta.12",
+    "latest": "1.2.0-beta.12",
+    "dependent": "sugar-cube"
+  },
+  "@mdx-js/mdx": {
+    "wanted": "3.1.1",
+    "latest": "3.1.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@mdx-js\\mdx"
+  },
+  "@modelcontextprotocol/sdk": {
+    "wanted": "1.29.0",
+    "latest": "1.29.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@modelcontextprotocol\\sdk"
+  },
+  "@mozilla/readability": {
+    "wanted": "0.6.0",
+    "latest": "0.6.0",
+    "dependent": "sugar-cube"
+  },
+  "@openclaw/fs-safe": {
+    "wanted": "0.2.4",
+    "latest": "0.4.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@openclaw\\fs-safe"
+  },
+  "@openclaw/proxyline": {
+    "wanted": "0.3.3",
+    "latest": "0.3.3",
+    "dependent": "sugar-cube"
+  },
+  "@types/markdown-it": {
+    "wanted": "14.1.2",
+    "latest": "14.1.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@types\\markdown-it"
+  },
+  "@types/node": {
+    "wanted": "25.8.0",
+    "latest": "26.1.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@types\\node"
+  },
+  "@typescript-eslint/eslint-plugin": {
+    "wanted": "7.18.0",
+    "latest": "8.63.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@typescript-eslint\\eslint-plugin"
+  },
+  "@typescript/native-preview": {
+    "wanted": "7.0.0-dev.20260517.1",
+    "latest": "7.0.0-dev.20260707.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\@typescript\\native-preview"
+  },
+  "ajv": {
+    "wanted": "8.20.0",
+    "latest": "8.20.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\ajv"
+  },
+  "axios": {
+    "wanted": "1.16.0",
+    "latest": "1.18.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\axios"
+  },
+  "better-sqlite3": {
+    "wanted": "9.6.0",
+    "latest": "12.11.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\better-sqlite3"
+  },
+  "chalk": {
+    "wanted": "5.6.2",
+    "latest": "5.6.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\chalk"
+  },
+  "chokidar": {
+    "wanted": "5.0.0",
+    "latest": "5.0.0",
+    "dependent": "sugar-cube"
+  },
+  "commander": {
+    "wanted": "14.0.3",
+    "latest": "15.0.0",
+    "dependent": "sugar-cube"
+  },
+  "croner": {
+    "wanted": "10.0.1",
+    "latest": "10.0.1",
+    "dependent": "sugar-cube"
+  },
+  "dotenv": {
+    "wanted": "17.4.2",
+    "latest": "17.4.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\dotenv"
+  },
+  "eslint": {
+    "wanted": "8.57.1",
+    "latest": "10.6.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\eslint"
+  },
+  "express": {
+    "wanted": "5.2.1",
+    "latest": "5.2.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\express"
+  },
+  "fastify": {
+    "wanted": "5.10.0",
+    "latest": "5.10.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\fastify"
+  },
+  "file-type": {
+    "wanted": "22.0.1",
+    "latest": "22.0.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\file-type"
+  },
+  "geoip-lite": {
+    "wanted": "2.0.3",
+    "latest": "2.0.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\geoip-lite"
+  },
+  "grammy": {
+    "wanted": "1.42.0",
+    "latest": "1.44.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\grammy"
+  },
+  "ipaddr.js": {
+    "wanted": "2.4.0",
+    "latest": "2.4.0",
+    "dependent": "sugar-cube"
+  },
+  "jiti": {
+    "wanted": "2.7.0",
+    "latest": "2.7.0",
+    "dependent": "sugar-cube"
+  },
+  "jscpd": {
+    "wanted": "4.2.2",
+    "latest": "5.0.12",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\jscpd"
+  },
+  "jsdom": {
+    "wanted": "29.1.1",
+    "latest": "29.1.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\jsdom"
+  },
+  "json5": {
+    "wanted": "2.2.3",
+    "latest": "2.2.3",
+    "dependent": "sugar-cube"
+  },
+  "jszip": {
+    "wanted": "3.10.1",
+    "latest": "3.10.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\jszip"
+  },
+  "kysely": {
+    "wanted": "0.29.1",
+    "latest": "0.29.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\kysely"
+  },
+  "linkedom": {
+    "wanted": "0.18.12",
+    "latest": "0.18.13",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\linkedom"
+  },
+  "lit": {
+    "wanted": "3.3.3",
+    "latest": "3.3.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\lit"
+  },
+  "markdown-it": {
+    "wanted": "14.1.1",
+    "latest": "14.3.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\markdown-it"
+  },
+  "maxmind": {
+    "wanted": "2.12.0",
+    "latest": "5.0.6",
+    "dependent": "sugar-cube"
+  },
+  "node-edge-tts": {
+    "wanted": "1.2.10",
+    "latest": "1.2.10",
+    "dependent": "sugar-cube"
+  },
+  "openai": {
+    "wanted": "6.38.0",
+    "latest": "6.45.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\openai"
+  },
+  "pdfjs-dist": {
+    "wanted": "5.7.284",
+    "latest": "6.1.200",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\pdfjs-dist"
+  },
+  "pg": {
+    "wanted": "8.22.0",
+    "latest": "8.22.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\pg"
+  },
+  "playwright-core": {
+    "wanted": "1.60.0",
+    "latest": "1.61.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\playwright-core"
+  },
+  "qrcode": {
+    "wanted": "1.5.4",
+    "latest": "1.5.4",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\qrcode"
+  },
+  "quickjs-wasi": {
+    "wanted": "2.2.0",
+    "latest": "3.0.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\quickjs-wasi"
+  },
+  "redis": {
+    "wanted": "4.7.1",
+    "latest": "6.1.0",
+    "dependent": "sugar-cube"
+  },
+  "rimraf": {
+    "wanted": "5.0.10",
+    "latest": "6.1.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\rimraf"
+  },
+  "sharp": {
+    "wanted": "0.34.5",
+    "latest": "0.35.3",
+    "dependent": "sugar-cube"
+  },
+  "signal-utils": {
+    "wanted": "0.21.1",
+    "latest": "0.21.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\signal-utils"
+  },
+  "sqlite-vec": {
+    "wanted": "0.1.9",
+    "latest": "0.1.9",
+    "dependent": "sugar-cube"
+  },
+  "tar": {
+    "wanted": "7.5.15",
+    "latest": "7.5.19",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\tar"
+  },
+  "tokenjuice": {
+    "wanted": "0.7.1",
+    "latest": "0.8.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\tokenjuice"
+  },
+  "tree-sitter-bash": {
+    "wanted": "0.25.1",
+    "latest": "0.25.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\tree-sitter-bash"
+  },
+  "ts-node": {
+    "wanted": "10.9.2",
+    "latest": "10.9.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\ts-node"
+  },
+  "tsdown": {
+    "wanted": "0.22.0",
+    "latest": "0.22.4",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\tsdown"
+  },
+  "tslog": {
+    "wanted": "4.10.2",
+    "latest": "4.11.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\tslog"
+  },
+  "tsx": {
+    "wanted": "4.22.0",
+    "latest": "4.23.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\tsx"
+  },
+  "typebox": {
+    "wanted": "1.1.38",
+    "latest": "1.3.6",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\typebox"
+  },
+  "typescript": {
+    "wanted": "6.0.3",
+    "latest": "7.0.2",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\typescript"
+  },
+  "undici": {
+    "wanted": "8.3.0",
+    "latest": "8.7.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\undici"
+  },
+  "unrun": {
+    "wanted": "0.3.0",
+    "latest": "0.3.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\unrun"
+  },
+  "uuid": {
+    "wanted": "10.0.0",
+    "latest": "14.0.1",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\uuid"
+  },
+  "vitest": {
+    "wanted": "4.1.6",
+    "latest": "4.1.10",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\vitest"
+  },
+  "web-push": {
+    "wanted": "3.6.7",
+    "latest": "3.6.7",
+    "dependent": "sugar-cube"
+  },
+  "web-tree-sitter": {
+    "wanted": "0.26.8",
+    "latest": "0.26.10",
+    "dependent": "sugar-cube"
+  },
+  "ws": {
+    "wanted": "8.20.1",
+    "latest": "8.21.0",
+    "dependent": "sugar-cube"
+  },
+  "yaml": {
+    "wanted": "2.9.0",
+    "latest": "2.9.0",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\yaml"
+  },
+  "zod": {
+    "wanted": "4.4.3",
+    "latest": "4.4.3",
+    "dependent": "sugar-cube",
+    "location": "D:\\New folder\\sugar-cube\\node_modules\\zod"
+  }
+}

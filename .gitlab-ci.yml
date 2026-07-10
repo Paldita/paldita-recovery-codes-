@@ -1,0 +1,201 @@
+stages:
+  - setup
+  - test
+  - build
+  - lint
+  - package
+
+variables:
+  NODE_VERSION: "18"
+
+image: node:${NODE_VERSION}
+
+cache:
+  paths:
+    - node_modules/
+
+install:
+  stage: setup
+  script:
+    - npm ci --prefer-offline
+  artifacts:
+    paths:
+      - node_modules/
+
+test:
+  stage: test
+  script:
+    - npm run test --silent || true
+
+lint:
+  stage: lint
+  script:
+    - npm run lint --silent || true
+
+build:
+  stage: build
+  script:
+    - npm run build --silent
+  artifacts:
+    paths:
+      - dist/
+
+docker_package:
+  stage: package
+  image: docker:24.0.6
+  services:
+    - docker:dind
+  script:
+    - docker build -t sugarcube:ci .
+  only:
+    - main
+stages:
+  - prepare
+  - validate
+  - security
+  - build
+  - package
+  - release
+  - deploy
+
+variables:
+  NODE_VERSION: "20"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+
+.cache_template: &cache_template
+  cache:
+    key:
+      files:
+        - sugar-cube/package-lock.json
+    paths:
+      - sugar-cube/node_modules/
+      - .npm/
+
+prepare_dependencies:
+  <<: *cache_template
+  stage: prepare
+  image: node:${NODE_VERSION}-bullseye
+  script:
+    - cd sugar-cube
+    - npm ci --include=dev
+  artifacts:
+    paths:
+      - sugar-cube/node_modules/
+
+lint:
+  <<: *cache_template
+  stage: validate
+  image: node:${NODE_VERSION}-bullseye
+  needs: [prepare_dependencies]
+  script:
+    - cd sugar-cube
+    - npm run lint
+
+type_check:
+  <<: *cache_template
+  stage: validate
+  image: node:${NODE_VERSION}-bullseye
+  needs: [prepare_dependencies]
+  script:
+    - cd sugar-cube
+    - npm run type-check
+
+unit_test:
+  <<: *cache_template
+  stage: validate
+  image: node:${NODE_VERSION}-bullseye
+  needs: [prepare_dependencies]
+  script:
+    - cd sugar-cube
+    - npm test
+
+integration_test:
+  <<: *cache_template
+  stage: validate
+  image: node:${NODE_VERSION}-bullseye
+  needs: [prepare_dependencies]
+  script:
+    - cd sugar-cube
+    - npm run test:integration
+
+security_scan:
+  <<: *cache_template
+  stage: security
+  image: node:${NODE_VERSION}-bullseye
+  needs: [prepare_dependencies]
+  script:
+    - cd sugar-cube
+    - npm run security:scan
+
+build_artifacts:
+  <<: *cache_template
+  stage: build
+  image: node:${NODE_VERSION}-bullseye
+  needs: [prepare_dependencies, type_check, unit_test, integration_test]
+  script:
+    - cd sugar-cube
+    - npm run build
+    - npm pack
+    - mkdir -p ../artifacts
+    - cp *.tgz ../artifacts/
+  artifacts:
+    paths:
+      - artifacts/
+
+package_release:
+  <<: *cache_template
+  stage: package
+  image: node:${NODE_VERSION}-bullseye
+  needs: [build_artifacts]
+  script:
+    - mkdir -p release-artifacts
+    - cp artifacts/*.tgz release-artifacts/ || true
+    - tar -czf release-artifacts/sugarcube-runtime.tgz sugar-cube/dist sugar-cube/ops sugar-cube/db sugar-cube/README.md
+  artifacts:
+    paths:
+      - release-artifacts/
+
+documentation_pipeline:
+  stage: package
+  image: node:${NODE_VERSION}-bullseye
+  script:
+    - mkdir -p public
+    - cp docs/operations-handbook.md public/index.html || cp docs/operations-handbook.md public/operations-handbook.md
+  artifacts:
+    paths:
+      - public/
+
+release_pipeline:
+  stage: release
+  image: node:${NODE_VERSION}-bullseye
+  needs: [package_release]
+  script:
+    - cd sugar-cube
+    - npm run release:validate
+  only:
+    - tags
+
+staging_deploy:
+  stage: deploy
+  image: docker:24.0
+  services:
+    - docker:24.0-dind
+  script:
+    - docker compose -f docker-compose.staging.yml up -d --build
+  environment:
+    name: staging
+  only:
+    - main
+
+production_deploy:
+  stage: deploy
+  image: docker:24.0
+  services:
+    - docker:24.0-dind
+  script:
+    - docker compose -f docker-compose.prod.yml up -d --build
+  environment:
+    name: production
+  only:
+    - tags

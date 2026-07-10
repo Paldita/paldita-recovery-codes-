@@ -1,0 +1,26 @@
+[
+  {
+    "id": "0a781d94-0809-4bbf-a405-7a0f50ef6aa5",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "toolState",
+    "content": "Test memory for toolState layer",
+    "createdAt": "2026-07-02T14:02:52.999Z",
+    "updatedAt": "2026-07-02T14:02:52.999Z",
+    "lastAccessed": "2026-07-02T14:02:52.999Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "toolState",
+      "timestamp": 1783000972999
+    },
+    "source": "toolState"
+  }
+]

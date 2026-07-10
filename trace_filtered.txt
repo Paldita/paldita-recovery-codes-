@@ -1,0 +1,1 @@
+sugar-cube/types/index.ts(32,27): error TS2304: Cannot find name 

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "2fac56da-aa66-422a-bdfd-7ed6baac46d9",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "session",
+    "content": "Test memory for session layer",
+    "createdAt": "2026-05-25T17:55:36.000Z",
+    "updatedAt": "2026-05-25T17:55:36.000Z",
+    "lastAccessed": "2026-05-25T17:55:36.000Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "session",
+      "timestamp": 1779731736000
+    },
+    "source": "session"
+  },
+  {
+    "id": "cb6e8b02-ec73-484a-9317-ba594efe9adb",
+    "userId": "claude-runtime-user",
+    "projectId": "claude-runtime-project",
+    "layer": "session",
+    "content": "Prefer native runtime memory paths",
+    "createdAt": "2026-05-26T09:27:12.030Z",
+    "updatedAt": "2026-05-26T09:27:12.030Z",
+    "lastAccessed": "2026-05-26T09:27:12.030Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "userId": "claude-runtime-user",
+      "projectId": "claude-runtime-project",
+      "sessionId": "session-native",
+      "type": "decision",
+      "source": "session-memory"
+    },
+    "source": "session"
+  },
+  {
+    "id": "2d33dddb-7452-4d62-bd1a-0363f1528f58",
+    "sessionId": "2d33dddb-7452-4d62-bd1a-0363f1528f58",
+    "type": "action",
+    "content": "Test memory for session layer",
+    "createdAt": "2026-06-11T16:09:38.936Z",
+    "updatedAt": "2026-06-11T16:09:38.936Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "test-user-1",
+      "projectId": "test-project-1",
+      "sessionId": "2d33dddb-7452-4d62-bd1a-0363f1528f58",
+      "type": "action",
+      "tags": [],
+      "source": "claude-session",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "cb6e8b02-ec73-484a-9317-ba594efe9adb",
+    "sessionId": "session-native",
+    "type": "decision",
+    "content": "Prefer native runtime memory paths",
+    "createdAt": "2026-06-11T16:09:39.829Z",
+    "updatedAt": "2026-06-11T16:09:39.829Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "claude-runtime-user",
+      "projectId": "claude-runtime-project",
+      "sessionId": "session-native",
+      "type": "decision",
+      "tags": [],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "2fac56da-aa66-422a-bdfd-7ed6baac46d9",
+    "sessionId": "2fac56da-aa66-422a-bdfd-7ed6baac46d9",
+    "type": "action",
+    "content": "Test memory for session layer",
+    "createdAt": "2026-06-11T16:09:39.831Z",
+    "updatedAt": "2026-06-11T16:09:39.831Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "system",
+      "projectId": null,
+      "sessionId": "2fac56da-aa66-422a-bdfd-7ed6baac46d9",
+      "type": "action",
+      "tags": [],
+      "source": "claude-session",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "7508f33d-38b8-4a7a-ad5d-d604f1f2cd11",
+    "sessionId": "session-native",
+    "type": "decision",
+    "content": "Prefer native runtime memory paths",
+    "createdAt": "2026-06-11T16:09:45.549Z",
+    "updatedAt": "2026-06-11T16:09:45.549Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "claude-runtime-user",
+      "projectId": "claude-runtime-project",
+      "sessionId": "session-native",
+      "type": "decision",
+      "tags": [],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  }
+]

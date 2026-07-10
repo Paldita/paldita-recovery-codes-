@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1e63508e-e37a-4587-a860-1938be61483e",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "hindsight",
+    "content": "Test memory for hindsight layer",
+    "createdAt": "2026-07-02T14:02:49.328Z",
+    "updatedAt": "2026-07-02T14:02:49.328Z",
+    "lastAccessed": "2026-07-02T14:02:49.328Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "hindsight",
+      "timestamp": 1783000969328
+    },
+    "source": "hindsight"
+  }
+]

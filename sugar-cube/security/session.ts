@@ -1,5 +1,6 @@
 /**
- * SUGAR CUBE SECURITY CORE: SESSION MANAGEMENT (HAND-WRITTEN)
+ * SUGAR CUBE SECURITY CORE: SESSION MANAGEMENT 
+ * 
  * 
  * JWT tokens with 15-minute expiry and refresh token rotation.
  * One-time use refresh tokens stored in Redis with automatic revocation.
@@ -24,6 +25,7 @@
 
 import type { RedisClientType as Redis } from 'redis';
 import crypto from 'node:crypto';
+import { validateSecretStrength } from '../operations/production-foundation.js';
 
 // Minimal, safe session manager implementation with optional Redis backing.
 // - Access tokens: JWT with 15-minute expiry (HS256 or RS256 if RSA key provided)
@@ -47,8 +49,15 @@ function signRs256(data: string, privateKey: string) {
 }
 
 function verifyHs256(data: string, secret: string, signature: string) {
-  const expected = signHs256(data, secret);
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+  try {
+    const expected = signHs256(data, secret);
+    const expectedBuffer = Buffer.from(expected, 'base64url');
+    const actualBuffer = Buffer.from(signature, 'base64url');
+    if (expectedBuffer.length !== actualBuffer.length) return false;
+    return crypto.timingSafeEqual(expectedBuffer, actualBuffer);
+  } catch {
+    return false;
+  }
 }
 
 function verifyRs256(data: string, publicKey: string, signature: string) {
@@ -100,10 +109,21 @@ const MEM_REFRESH_STORE = new Map<string, any>();
 const MEM_BLACKLIST = new Set<string>();
 const MEM_SESSION_VERSION = new Map<string, number>();
 
+function validateProductionSecret(secret: string | undefined, fallbackName: string): void {
+  const issues = validateSecretStrength(secret, fallbackName);
+  if (issues.length > 0) {
+    throw new Error(`Production security policy failed: a strong secret is required - ${issues.join('; ')}`);
+  }
+}
+
 export function createSessionManager(jwtSecret: string, rsaKey: string, redis?: Redis): SessionManager {
   if (!jwtSecret && !rsaKey) throw new Error('Either jwtSecret or rsaKey must be provided');
 
+  const isProduction = (process.env.NODE_ENV ?? 'development').toLowerCase() === 'production';
   const secret = rsaKey && rsaKey.includes('BEGIN') ? rsaKey : jwtSecret;
+  if (isProduction) {
+    validateProductionSecret(secret, rsaKey && rsaKey.includes('BEGIN') ? 'RSA_PRIVATE_KEY' : 'JWT_SECRET');
+  }
 
   async function storeRefreshToken(token: string, data: any) {
     if (redis && (redis as any).set) {
@@ -248,10 +268,41 @@ export interface SessionManager {
 // (Implementation provided above)
 
 export async function createSessionForDevice(body: any): Promise<SessionToken> {
-  const userId = body?.userId ?? `dev-${genId(4)}`;
-  const deviceId = body?.deviceId ?? `dev-${genId(4)}`;
-  const jwtSecret = process.env.JWT_SECRET ?? 'devsecret-change-me';
+  // Avoid minting tokens with placeholder secrets in production.
+  const nodeEnv = process.env.NODE_ENV ?? 'development';
+  const isProd = nodeEnv === 'production';
+
+  const userId = body?.userId ?? null;
+  const deviceId = body?.deviceId ?? null;
+  if (!userId || !deviceId) {
+    throw new Error('Missing required fields: userId and deviceId');
+  }
+
+  const jwtSecret = process.env.JWT_SECRET ?? '';
   const rsaKey = process.env.RSA_PRIVATE_KEY ?? '';
-  const manager = createSessionManager(jwtSecret, rsaKey, undefined as any);
+
+  if (isProd && !jwtSecret && !rsaKey) {
+    throw new Error('Missing required environment secrets: JWT_SECRET or RSA_PRIVATE_KEY');
+  }
+
+  // Redis session backend wiring
+  let redisClient: any = undefined;
+  const allowInMemory = process.env.ALLOW_INMEMORY_SESSION === 'true';
+
+  if (!allowInMemory) {
+    // Production or strict development: require Redis
+    try {
+      const redis = await import('redis');
+      const RedisClient = (redis as any).createClient;
+      redisClient = RedisClient({
+        url: process.env.REDIS_URL || 'redis://localhost:6379',
+      });
+      await redisClient.connect();
+    } catch (err: any) {
+      throw new Error(`Failed to connect to Redis: ${err?.message}. Set ALLOW_INMEMORY_SESSION=true for development without Redis.`);
+    }
+  }
+
+  const manager = createSessionManager(jwtSecret, rsaKey, redisClient);
   return manager.create(String(userId), String(deviceId));
 }

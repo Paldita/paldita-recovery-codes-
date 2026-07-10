@@ -60,9 +60,17 @@
     "start": "node dist/cli.js",
     "dev:cli": "node --loader ts-node/esm cli.ts",
     "test": "vitest run tests --pool=threads",
+    "test:integration": "vitest run tests/integration-merged.test.ts tests/production-foundation.test.ts --pool=threads",
     "lint": "eslint .",
     "clean": "rimraf dist",
-    "dev:stack:up": "docker compose -f docker-compose.dev.yml up -d"
+    "dev:stack:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:bootstrap": "tsx db/bootstrap.ts",
+    "security:scan": "node scripts/security-scan.mjs",
+    "release:validate": "npm run build && node scripts/release-validate.mjs",
+    "ops:validate": "npm run build && node scripts/runtime-validate.mjs",
+    "plugins:list": "node --loader ts-node/esm cli-plugins.ts list",
+    "plugins:status": "node --loader ts-node/esm cli-plugins.ts status",
+    "ci": "npm ci && npm run type-check && npm run test"
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "0.21.1",
@@ -119,7 +127,9 @@
     "web-tree-sitter": "0.26.8",
     "ws": "8.20.1",
     "yaml": "2.9.0",
-    "zod": "4.4.3"
+    "zod": "4.4.3",
+    "geoip-lite": "^2.0.3",
+    "maxmind": "^2.2.0"
   },
   "devDependencies": {
     "@a2ui/lit": "0.10.0",

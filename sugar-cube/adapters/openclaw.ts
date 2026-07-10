@@ -179,8 +179,10 @@ export class OpenClawIntegration {
             id: `${userId}:${entry.path}:${chunk.startLine}-${chunk.endLine}`,
             userId,
             projectId,
+            layer: 'semantic',
             content: chunk.text,
             createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
             metadata: {
               path: entry.path,
               source: 'openclaw',

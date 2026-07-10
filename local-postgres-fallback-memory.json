@@ -1,0 +1,94 @@
+[
+  {
+    "id": "5c3b8077-df88-442d-b672-16f672d75f7c",
+    "userId": "test-user-2",
+    "projectId": "test-project-2",
+    "layer": "semantic",
+    "content": "Initial memory content",
+    "createdAt": "2026-05-25T17:50:04.692Z",
+    "updatedAt": "2026-05-25T17:50:04.692Z",
+    "lastAccessed": "2026-05-25T17:50:04.695Z",
+    "archived": false,
+    "reinforcement": 3,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 1.1349999993055553,
+    "metadata": {
+      "tag": "test"
+    },
+    "source": "semantic"
+  },
+  {
+    "id": "a2adcf88-5000-4df0-a58d-5aa407a5f694",
+    "userId": "demo-user",
+    "projectId": null,
+    "layer": "semantic",
+    "content": "Demo: observed failure pattern when routing to external model",
+    "createdAt": "2026-05-27T05:59:25.119Z",
+    "updatedAt": "2026-05-27T05:59:25.119Z",
+    "lastAccessed": "2026-05-27T05:59:25.119Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "demo": true
+    },
+    "source": "semantic"
+  },
+  {
+    "id": "219cc40f-d0ec-45d4-b5c2-01e412047bda",
+    "userId": "demo-user",
+    "projectId": null,
+    "layer": "semantic",
+    "content": "Demo: observed failure pattern when routing to external model",
+    "createdAt": "2026-05-27T06:22:56.578Z",
+    "updatedAt": "2026-05-27T06:22:56.578Z",
+    "lastAccessed": "2026-05-27T06:22:56.578Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "demo": true
+    },
+    "source": "semantic"
+  },
+  {
+    "id": "59790e3c-1e86-4cdf-a9e6-92df48a176f5",
+    "userId": "demo-user",
+    "projectId": null,
+    "layer": "semantic",
+    "content": "Demo: observed failure pattern when routing to external model",
+    "createdAt": "2026-05-27T06:34:03.104Z",
+    "updatedAt": "2026-05-27T06:34:03.104Z",
+    "lastAccessed": "2026-05-27T06:34:03.104Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "demo": true
+    },
+    "source": "semantic"
+  }
+]

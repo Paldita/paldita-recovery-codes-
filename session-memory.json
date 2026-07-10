@@ -1,0 +1,314 @@
+[
+  {
+    "id": "207e7553-fa11-4747-a393-2dd8e9905dc9",
+    "sessionId": "demo-session-1",
+    "type": "action",
+    "content": "User initiated demo run",
+    "createdAt": "2026-05-27T05:55:22.219Z",
+    "updatedAt": "2026-05-27T05:55:22.219Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "action",
+      "tags": [
+        "demo",
+        "run"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "68e80e95-0085-4117-8804-210bea6ba6a9",
+    "sessionId": "demo-session-1",
+    "type": "decision",
+    "content": "Chose fallback model route",
+    "createdAt": "2026-05-27T05:55:22.235Z",
+    "updatedAt": "2026-05-27T05:55:22.235Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "decision",
+      "tags": [
+        "routing"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "99c54731-e02f-435c-812c-dbaed98023a1",
+    "sessionId": "demo-session-1",
+    "type": "artifact",
+    "content": "Saved temporary result blob",
+    "createdAt": "2026-05-27T05:55:22.250Z",
+    "updatedAt": "2026-05-27T05:55:22.250Z",
+    "source": "claude-session",
+    "importance": 0.6,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "artifact",
+      "tags": [
+        "artifact"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "6d7caa87-a0cb-4cba-86df-120a914c62cc",
+    "sessionId": "demo-session-1",
+    "type": "action",
+    "content": "test content",
+    "createdAt": "2026-05-27T05:58:22.884Z",
+    "updatedAt": "2026-05-27T05:58:22.884Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "action",
+      "tags": [
+        "demo"
+      ],
+      "source": "claude-session",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "5c40ab9f-1b09-4c96-8c7e-f4357df44b4a",
+    "sessionId": "demo-session-2",
+    "type": "action",
+    "content": "hello world",
+    "createdAt": "2026-05-27T05:58:46.569Z",
+    "updatedAt": "2026-05-27T05:58:46.569Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-2",
+      "type": "action",
+      "tags": [
+        "demo"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "eb8c39aa-53ec-4853-b07a-23481caf839a",
+    "sessionId": "demo-session-1",
+    "type": "action",
+    "content": "User initiated demo run",
+    "createdAt": "2026-05-27T05:59:25.016Z",
+    "updatedAt": "2026-05-27T05:59:25.016Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "action",
+      "tags": [
+        "demo",
+        "run"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "0b310a42-a300-412a-a21f-7f5be3d09aeb",
+    "sessionId": "demo-session-1",
+    "type": "decision",
+    "content": "Chose fallback model route",
+    "createdAt": "2026-05-27T05:59:25.056Z",
+    "updatedAt": "2026-05-27T05:59:25.056Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "decision",
+      "tags": [
+        "routing"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "176e0ff7-7fac-477e-ac25-33aff67e6e3a",
+    "sessionId": "demo-session-1",
+    "type": "artifact",
+    "content": "Saved temporary result blob",
+    "createdAt": "2026-05-27T05:59:25.060Z",
+    "updatedAt": "2026-05-27T05:59:25.060Z",
+    "source": "claude-session",
+    "importance": 0.6,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "artifact",
+      "tags": [
+        "artifact"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "9afb6bf9-5924-41b1-8477-91e6d1038ae3",
+    "sessionId": "demo-session-1",
+    "type": "action",
+    "content": "User initiated demo run",
+    "createdAt": "2026-05-27T06:22:56.540Z",
+    "updatedAt": "2026-05-27T06:22:56.540Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "action",
+      "tags": [
+        "demo",
+        "run"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "ff0b3cca-20fe-4b95-a51f-91e2f1282298",
+    "sessionId": "demo-session-1",
+    "type": "decision",
+    "content": "Chose fallback model route",
+    "createdAt": "2026-05-27T06:22:56.545Z",
+    "updatedAt": "2026-05-27T06:22:56.545Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "decision",
+      "tags": [
+        "routing"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "b1429faa-4d5d-4804-bf61-68dd214322f3",
+    "sessionId": "demo-session-1",
+    "type": "artifact",
+    "content": "Saved temporary result blob",
+    "createdAt": "2026-05-27T06:22:56.547Z",
+    "updatedAt": "2026-05-27T06:22:56.547Z",
+    "source": "claude-session",
+    "importance": 0.6,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "artifact",
+      "tags": [
+        "artifact"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "78211be2-a69e-41e0-b2a3-7a946c6b39d5",
+    "sessionId": "demo-session-1",
+    "type": "action",
+    "content": "User initiated demo run",
+    "createdAt": "2026-05-27T06:34:03.038Z",
+    "updatedAt": "2026-05-27T06:34:03.038Z",
+    "source": "claude-session",
+    "importance": 0.45,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "action",
+      "tags": [
+        "demo",
+        "run"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "c9402d31-b88e-48d9-b910-b910898d3cdd",
+    "sessionId": "demo-session-1",
+    "type": "decision",
+    "content": "Chose fallback model route",
+    "createdAt": "2026-05-27T06:34:03.044Z",
+    "updatedAt": "2026-05-27T06:34:03.044Z",
+    "source": "claude-session",
+    "importance": 0.9,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "decision",
+      "tags": [
+        "routing"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  },
+  {
+    "id": "e72d2f30-79f6-415f-8cbe-8f579f27097f",
+    "sessionId": "demo-session-1",
+    "type": "artifact",
+    "content": "Saved temporary result blob",
+    "createdAt": "2026-05-27T06:34:03.047Z",
+    "updatedAt": "2026-05-27T06:34:03.047Z",
+    "source": "claude-session",
+    "importance": 0.6,
+    "metadata": {
+      "userId": "demo-user",
+      "projectId": null,
+      "sessionId": "demo-session-1",
+      "type": "artifact",
+      "tags": [
+        "artifact"
+      ],
+      "source": "session-memory",
+      "linkedMemoryIds": [],
+      "pinned": false
+    }
+  }
+]

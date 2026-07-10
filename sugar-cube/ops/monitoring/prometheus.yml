@@ -1,0 +1,6 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: sugarcube
+    static_configs:
+      - targets: ["sugarcube:9100"]

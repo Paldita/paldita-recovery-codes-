@@ -1,0 +1,21 @@
+[
+  {
+    "id": "adf6181c-8176-4ddb-9def-a07b4086fe3e",
+    "createdAt": "2026-07-02T14:02:49.591Z",
+    "updatedAt": "2026-07-02T14:02:49.591Z",
+    "score": 1,
+    "lastAccessed": "2026-07-02T14:02:49.581Z",
+    "archived": false,
+    "reinforcement": 3,
+    "priorityWeight": 0.9,
+    "layerWeight": 0.78,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.7,
+    "confidenceScore": 0.8,
+    "userId": "legacy-user-1",
+    "projectId": "legacy-project-1",
+    "layer": "hindsight",
+    "content": "Fixed bug by rolling back to v1.2.2"
+  }
+]

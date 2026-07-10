@@ -1,0 +1,26 @@
+[
+  {
+    "id": "225d1fec-8f23-4e22-81d7-e81a66faf401",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "procedural",
+    "content": "Test memory for procedural layer",
+    "createdAt": "2026-07-02T15:08:09.133Z",
+    "updatedAt": "2026-07-02T15:08:09.133Z",
+    "lastAccessed": "2026-07-02T15:08:09.133Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "procedural",
+      "timestamp": 1783004889133
+    },
+    "source": "procedural"
+  }
+]

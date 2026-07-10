@@ -5,7 +5,9 @@
  */
 
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import type { AdapterRegistry } from './adapters/factory.js';
+// NOTE: we no longer use AdapterRegistry indirection; runtime injects concrete implementations
+import { sessionMemoryService } from './memory/session-memory.js';
+import { createSecretGate } from './security/secret-gate.js';
 
 export interface MainEngineConfig {
   port: number;
@@ -22,14 +24,33 @@ async function tryImport<T = any>(p: string): Promise<T | null> {
   }
 }
 
-export async function createMainEngine(config: MainEngineConfig, adapters?: AdapterRegistry): Promise<FastifyInstance> {
+export async function createMainEngine(config: MainEngineConfig): Promise<FastifyInstance> {
   const FastifyPkg = await tryImport('fastify');
   if (!FastifyPkg) throw new Error('Fastify is not installed. Please install fastify before starting the Main Engine.');
   const Fastify = (FastifyPkg as any).default ?? FastifyPkg;
   const fastify = Fastify({ logger: true });
 
+  // Initialize secret gate (GATE 1: IP/Session/Rate Limit/HMAC checks)
+  const secretGate = await createSecretGate({
+    enableGeofence: process.env.ENABLE_GEOFENCE === 'true',
+    allowedIps: process.env.ALLOWED_IPS ? process.env.ALLOWED_IPS.split(',') : undefined,
+  });
+
+  // Register secret gate as FIRST hook in lifecycle (before all others)
+  fastify.addHook('preHandler', secretGate.verify);
+
   fastify.addHook('preHandler', async (req: FastifyRequest) => {
-    (req as any).adapters = adapters ?? null;
+    // Expose concrete implementations if provided (runtime initializes these)
+    const runtime = (global as any).__sugarcube_runtime ?? null;
+    (req as any).openclaw = runtime?.openclaw ?? null;
+    (req as any).claude = runtime?.claude ?? null;
+    (req as any).paperclip = runtime?.paperclip ?? null;
+    (req as any).ruflo = runtime?.ruflo ?? null;
+
+    // Pipeline adapters
+    (req as any).otx = runtime?.otx ?? null;
+    (req as any).ghidra = runtime?.ghidra ?? null;
+    (req as any).godot = runtime?.godot ?? null;
   });
 
   // Health endpoint
@@ -88,7 +109,10 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
       return reply.status(503).send({ error: 'Fuel subsystem not available.' });
     }
     try {
-      const user = (req as any).user ?? null;
+      const user = (req as any).user?.userId ?? null;
+      if (!user) {
+        return reply.status(401).send({ error: 'User not authenticated' });
+      }
       const resp = await (fuelModule as any).getBalance(user);
       return reply.send(resp);
     } catch (err: any) {
@@ -101,8 +125,51 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
       return reply.status(503).send({ error: 'Fuel subsystem not available.' });
     }
     try {
+      const user = (req as any).user?.userId ?? null;
+      if (!user) {
+        return reply.status(401).send({ error: 'User not authenticated' });
+      }
       const body = (req as any).body ?? {};
-      const res = await (fuelModule as any).reserve(body);
+      const res = await (fuelModule as any).reserve({
+        userId: user,
+        ...body,
+      });
+      return reply.send(res);
+    } catch (err: any) {
+      return reply.status(400).send({ error: err && err.message });
+    }
+  });
+
+  // Fuel commit endpoint (after operation succeeds)
+  fastify.post('/fuel/commit', async (req: FastifyRequest, reply: FastifyReply) => {
+    if (!fuelModule || typeof (fuelModule as any).commitTx !== 'function') {
+      return reply.status(503).send({ error: 'Fuel subsystem not available.' });
+    }
+    try {
+      const body = (req as any).body ?? {};
+      const { txId } = body;
+      if (!txId) {
+        return reply.status(400).send({ error: 'Missing txId' });
+      }
+      const res = await (fuelModule as any).commitTx(txId);
+      return reply.send(res);
+    } catch (err: any) {
+      return reply.status(400).send({ error: err && err.message });
+    }
+  });
+
+  // Fuel release endpoint (on error, refund the fuel)
+  fastify.post('/fuel/release', async (req: FastifyRequest, reply: FastifyReply) => {
+    if (!fuelModule || typeof (fuelModule as any).releaseTx !== 'function') {
+      return reply.status(503).send({ error: 'Fuel subsystem not available.' });
+    }
+    try {
+      const body = (req as any).body ?? {};
+      const { txId } = body;
+      if (!txId) {
+        return reply.status(400).send({ error: 'Missing txId' });
+      }
+      const res = await (fuelModule as any).releaseTx(txId);
       return reply.send(res);
     } catch (err: any) {
       return reply.status(400).send({ error: err && err.message });
@@ -146,12 +213,12 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
   fastify.post('/adapters/openclaw/sync', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
       const body = (req as any).body ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.openclaw) {
-        return reply.status(503).send({ error: 'OpenClaw adapter not available' });
+      const openclaw = (req as any).openclaw;
+      if (!openclaw) {
+        return reply.status(503).send({ error: 'OpenClaw implementation not available' });
       }
       const { userId, projectId, extraPaths } = body;
-      const count = await adapters.openclaw.syncMemory(userId, projectId ?? null, extraPaths);
+      const count = await openclaw.syncMemory(userId, projectId ?? null, extraPaths);
       return reply.send({ success: true, syncedChunks: count });
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -161,12 +228,12 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
   fastify.post('/adapters/openclaw/search', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
       const body = (req as any).body ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.openclaw) {
-        return reply.status(503).send({ error: 'OpenClaw adapter not available' });
+      const openclaw = (req as any).openclaw;
+      if (!openclaw) {
+        return reply.status(503).send({ error: 'OpenClaw implementation not available' });
       }
       const { userId, projectId, query, topK } = body;
-      const results = await adapters.openclaw.search(userId, projectId ?? null, query, topK ?? 5);
+      const results = await openclaw.search(userId, projectId ?? null, query, topK ?? 5);
       return reply.send({ results });
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -176,11 +243,11 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
   // Paperclip issue management
   fastify.get('/adapters/paperclip/issues', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
-      const adapters = (req as any).adapters;
-      if (!adapters?.paperclip) {
-        return reply.status(503).send({ error: 'Paperclip adapter not available' });
+      const paperclip = (req as any).paperclip ?? null;
+      if (!paperclip) {
+        return reply.status(503).send({ error: 'Paperclip implementation not available' });
       }
-      const issues = await adapters.paperclip.listIssues();
+      const issues = await paperclip.listIssues();
       return reply.send({ issues });
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -190,12 +257,12 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
   fastify.post('/adapters/paperclip/issues', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
       const body = (req as any).body ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.paperclip) {
-        return reply.status(503).send({ error: 'Paperclip adapter not available' });
+      const paperclip = (req as any).paperclip ?? null;
+      if (!paperclip) {
+        return reply.status(503).send({ error: 'Paperclip implementation not available' });
       }
       const { title, description } = body;
-      const issue = await adapters.paperclip.createIssue(title, description);
+      const issue = await paperclip.createIssue(title, description);
       return reply.status(201).send(issue);
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -205,11 +272,11 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
   // Ruflo task coordination
   fastify.get('/adapters/ruflo/tasks', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
-      const adapters = (req as any).adapters;
-      if (!adapters?.ruflo) {
-        return reply.status(503).send({ error: 'Ruflo adapter not available' });
+      const ruflo = (req as any).ruflo ?? null;
+      if (!ruflo) {
+        return reply.status(503).send({ error: 'Ruflo implementation not available' });
       }
-      const tasks = adapters.ruflo.listTasks();
+      const tasks = ruflo.listTasks();
       return reply.send({ tasks });
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -219,12 +286,12 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
   fastify.post('/adapters/ruflo/tasks', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
       const body = (req as any).body ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.ruflo) {
-        return reply.status(503).send({ error: 'Ruflo adapter not available' });
+      const ruflo = (req as any).ruflo ?? null;
+      if (!ruflo) {
+        return reply.status(503).send({ error: 'Ruflo implementation not available' });
       }
       const { title, description } = body;
-      const task = adapters.ruflo.submitTask(title, description);
+      const task = ruflo.submitTask(title, description);
       return reply.status(201).send(task);
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -235,31 +302,27 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
     try {
       const { id } = (req as any).params ?? {};
       const body = (req as any).body ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.ruflo) {
-        return reply.status(503).send({ error: 'Ruflo adapter not available' });
+      const ruflo = (req as any).ruflo ?? null;
+      if (!ruflo) {
+        return reply.status(503).send({ error: 'Ruflo implementation not available' });
       }
       const { assignee, status } = body;
-      let task = adapters.ruflo.getTask(id);
-      if (assignee) task = adapters.ruflo.assignTask(id, assignee);
-      if (status) task = adapters.ruflo.updateTaskStatus(id, status);
+      let task = ruflo.getTask(id);
+      if (assignee) task = ruflo.assignTask(id, assignee);
+      if (status) task = ruflo.updateTaskStatus(id, status);
       return reply.send(task);
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
     }
   });
 
-  // ClaudeCode session memory
+  // Native Claude-style session memory
   fastify.post('/adapters/claude-code/sessions/:sessionId/memory', async (req: FastifyRequest, reply: FastifyReply) => {
     try {
       const { sessionId } = (req as any).params ?? {};
       const body = (req as any).body ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.claudeCode) {
-        return reply.status(503).send({ error: 'ClaudeCode adapter not available' });
-      }
       const { type, content } = body;
-      const memory = await adapters.claudeCode.storeMemory(sessionId, type, content);
+      const memory = await sessionMemoryService.store(sessionId, type, content);
       return reply.status(201).send(memory);
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
@@ -270,12 +333,103 @@ export async function createMainEngine(config: MainEngineConfig, adapters?: Adap
     try {
       const { sessionId } = (req as any).params ?? {};
       const query = (req as any).query ?? {};
-      const adapters = (req as any).adapters;
-      if (!adapters?.claudeCode) {
-        return reply.status(503).send({ error: 'ClaudeCode adapter not available' });
-      }
-      const memories = await adapters.claudeCode.queryMemories(sessionId, query.type);
+      const memories = await sessionMemoryService.query(sessionId, query.type);
       return reply.send({ memories });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  // Pipeline Adapter Routes (OTX -> Ghidra -> Godot state)
+  fastify.post('/adapters/otx/lookup', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const otx = (req as any).otx ?? null;
+      const godot = (req as any).godot ?? null;
+
+      if (!otx) return reply.status(503).send({ error: 'OTX implementation not available' });
+
+      const result = await otx.execute({
+        indicatorType: body.indicatorType,
+        indicatorValue: body.indicatorValue,
+      });
+
+      if (result?.success === true) {
+        await godot?.execute?.({
+          action: 'publishStatus',
+          payload: { currentStatus: `OTX pulses detected: ${result.data?.pulses_detected ?? 0}` },
+        });
+      }
+
+      return reply.send(result);
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  fastify.post('/adapters/ghidra/analyze', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const ghidra = (req as any).ghidra ?? null;
+      const godot = (req as any).godot ?? null;
+
+      if (!ghidra) return reply.status(503).send({ error: 'Ghidra implementation not available' });
+      if (!godot) return reply.status(503).send({ error: 'Godot state adapter not available' });
+
+      await godot.execute({
+        action: 'publishStatus',
+        payload: { currentStatus: 'Spawning Ghidra headless analyzer...' },
+      });
+
+      const result = await ghidra.execute({
+        binaryName: body.binaryName,
+        // allow optional overrides
+        callbackUrl: body.callbackUrl,
+        binariesDir: body.binariesDir,
+        scriptPath: body.scriptPath,
+        timeoutMs: body.timeoutMs,
+      });
+
+      return reply.send(result);
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  // Called by Ghidra bridge script as webhook when analysis completes
+  fastify.post('/adapters/ghidra/callback', async (req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const body = (req as any).body ?? {};
+      const godot = (req as any).godot ?? null;
+
+      if (!godot) return reply.status(503).send({ error: 'Godot state adapter not available' });
+
+      const functionsExtracted = body.functionsExtracted ?? [];
+      await godot.execute({
+        action: 'publishGhidraResult',
+        payload: { extractedFunctions: functionsExtracted },
+      });
+
+      return reply.send({ confirmation: 'Callback processed by Main Engine.' });
+    } catch (err: any) {
+      return reply.status(500).send({ error: err && err.message });
+    }
+  });
+
+  // Godot-side polling endpoint
+  fastify.get('/adapters/pipeline/status', async (_req: FastifyRequest, reply: FastifyReply) => {
+    try {
+      const runtime = (global as any).__sugarcube_runtime ?? null;
+      const godot = runtime?.godot ?? null;
+      if (!godot) return reply.status(503).send({ error: 'Godot state adapter not available' });
+
+      // Prefer direct getState(), fallback to execute({action:'getState'})
+      const state =
+        typeof godot.getState === 'function'
+          ? godot.getState()
+          : (await godot.execute({ action: 'getState' }))?.data;
+
+      return reply.send(state);
     } catch (err: any) {
       return reply.status(500).send({ error: err && err.message });
     }

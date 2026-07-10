@@ -41,6 +41,9 @@ export * from './prompts/system.js';
 // Configuration
 export { default as SUGAR_CUBE_CONFIG } from './config.js';
 
+// Production platform foundation
+export * from './operations/production-foundation.js';
+
 // Version
 export const VERSION = '2026.1.0';
 export const BUILD_DATE = '2026-04-19';

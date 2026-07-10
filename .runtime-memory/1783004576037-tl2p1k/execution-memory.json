@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c9b276b5-b5b4-416e-a990-8b619184fba0",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "execution",
+    "content": "Test memory for execution layer",
+    "createdAt": "2026-07-02T15:02:56.187Z",
+    "updatedAt": "2026-07-02T15:02:56.188Z",
+    "lastAccessed": "2026-07-02T15:02:56.188Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "execution",
+      "timestamp": 1783004576186
+    },
+    "source": "execution"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "6462a718-bf6f-4d8c-86d6-4f2027468875",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "abstraction",
+    "content": "Test memory for abstraction layer",
+    "createdAt": "2026-06-11T16:14:03.169Z",
+    "updatedAt": "2026-06-11T16:14:03.169Z",
+    "lastAccessed": "2026-06-11T16:14:03.169Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "abstraction",
+      "timestamp": 1781194443169
+    },
+    "source": "abstraction"
+  }
+]

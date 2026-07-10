@@ -1,0 +1,26 @@
+[
+  {
+    "id": "a9977461-b9a0-4a10-a05f-dfb99510d158",
+    "userId": "test-user-1",
+    "projectId": "test-project-1",
+    "layer": "episodic",
+    "content": "Test memory for episodic layer",
+    "createdAt": "2026-07-02T13:56:59.353Z",
+    "updatedAt": "2026-07-02T13:56:59.353Z",
+    "lastAccessed": "2026-07-02T13:56:59.353Z",
+    "archived": false,
+    "reinforcement": 0,
+    "priorityWeight": 0.5,
+    "layerWeight": 0.5,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.5,
+    "confidenceScore": 0.5,
+    "score": 0.54,
+    "metadata": {
+      "layer": "episodic",
+      "timestamp": 1783000619353
+    },
+    "source": "episodic"
+  }
+]

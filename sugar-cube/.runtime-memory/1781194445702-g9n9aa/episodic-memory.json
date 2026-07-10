@@ -1,0 +1,21 @@
+[
+  {
+    "id": "414ab969-69ff-43bb-af2f-f046c7b513c8",
+    "createdAt": "2026-06-11T16:14:06.107Z",
+    "updatedAt": "2026-06-11T16:14:06.108Z",
+    "score": 0.9929999998263889,
+    "lastAccessed": "2026-06-11T16:14:06.107Z",
+    "archived": false,
+    "reinforcement": 2,
+    "priorityWeight": 0.6,
+    "layerWeight": 0.75,
+    "contradictionPenalty": 0,
+    "contradictionTags": [],
+    "successCorrelation": 0.8,
+    "confidenceScore": 0.85,
+    "userId": "legacy-user-1",
+    "projectId": "legacy-project-1",
+    "layer": "episodic",
+    "content": "Deployed version 1.2.3 to production"
+  }
+]
