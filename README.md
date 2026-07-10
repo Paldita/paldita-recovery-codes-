@@ -1,10 +1,42 @@
+<div align="center">
+
 # Paldita
 
-**Confidential — Internal / Licensed Use Only**
+### Terminal-First AI Coding Agent — Two-Engine Architecture
 
+<sub>Formerly <strong>Sugar Cube</strong> · <code>@sugarcube/core</code></sub>
+
+<br/>
+
+[![Status](https://img.shields.io/badge/Status-Pre--Production-orange?style=for-the-badge)](#known-limitations)
+[![Version](https://img.shields.io/badge/Version-2026.1.0-blue?style=for-the-badge)](#overview)
+[![License](https://img.shields.io/badge/License-UNLICENSED-red?style=for-the-badge)](#license)
+[![Confidentiality](https://img.shields.io/badge/Confidentiality-Internal%20%2F%20Licensed%20Only-critical?style=for-the-badge)](#confidentiality-notice)
+
+[![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](#technology-stack--dependencies)
+[![Go](https://img.shields.io/badge/-Go-00ADD8?style=flat-square&logo=go&logoColor=white)](#technology-stack--dependencies)
+[![Node.js](https://img.shields.io/badge/Node.js-20-339933?style=flat-square&logo=node.js&logoColor=white)](#configuration--environment)
+[![Fastify](https://img.shields.io/badge/-Fastify-000000?style=flat-square&logo=fastify&logoColor=white)](#architecture-overview)
+[![PostgreSQL](https://img.shields.io/badge/-PostgreSQL%2016-4169E1?style=flat-square&logo=postgresql&logoColor=white)](#database-layer)
+[![Redis](https://img.shields.io/badge/-Redis%207-DC382D?style=flat-square&logo=redis&logoColor=white)](#database-layer)
+[![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](#deployment)
+[![Kubernetes](https://img.shields.io/badge/-Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](#deployment)
+[![Ollama](https://img.shields.io/badge/-Ollama-000000?style=flat-square&logo=ollama&logoColor=white)](#provider-abstraction)
+[![Vitest](https://img.shields.io/badge/-Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)](#testing-strategy)
+
+**Tags:** `ai-coding-agent` `terminal-agent` `two-engine-architecture` `fastify` `golang` `websocket` `hmac-signed` `local-inference` `ollama` `fuel-metering` `multi-agent-orchestration` `sandboxed-execution` `enterprise-internal` `proprietary`
+
+</div>
+
+---
+
+> **Confidential — Internal / Licensed Use Only**
+>
 > This repository is private, proprietary, commercial software. It is not open source and is not distributed under any public license (MIT, Apache, GPL, or otherwise). All rights are reserved by the copyright holder. Handling of this document and the underlying source should follow your organization's confidential-data policy.
 
-| | |
+## At a Glance
+
+| Field | Value |
 |---|---|
 | **Status** | Pre-production / active hardening (Foundation Freeze not yet declared — see [Known Limitations](#known-limitations)) |
 | **Version** | `2026.1.0` (per `index.ts`), package version `0.1.0` (per `package.json`) |
@@ -13,38 +45,23 @@
 | **Copyright** | © 2026 Eishit Nigam. All Rights Reserved. |
 | **Repository visibility** | Private |
 
-This README is generated from a static analysis of a Repomix-packed snapshot of the repository (`repomix-output.xml`, 330 tracked paths in the analyzed subset, ~1.19 MB packed). The snapshot explicitly excludes an `openclaw_apps` directory and anything matched by `.gitignore`, so this document describes what is verifiably present in the analyzed subset — not the full working tree that may exist on disk.
+> This README is generated from a static analysis of a Repomix-packed snapshot of the repository (`repomix-output.xml`, 330 tracked paths in the analyzed subset, ~1.19 MB packed). The snapshot explicitly excludes an `openclaw_apps` directory and anything matched by `.gitignore`, so this document describes what is verifiably present in the analyzed subset — not the full working tree that may exist on disk.
 
 ---
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Architecture Overview](#architecture-overview)
-3. [Repository Layout](#repository-layout)
-4. [Subsystem Reference](#subsystem-reference)
-5. [Memory Architecture](#memory-architecture)
-6. [Orchestration & Execution Layer](#orchestration--execution-layer)
-7. [Provider Abstraction](#provider-abstraction)
-8. [Agent Runtime](#agent-runtime)
-9. [Plugin System & Marketplace](#plugin-system--marketplace)
-10. [Security Architecture](#security-architecture)
-11. [Database Layer](#database-layer)
-12. [Payments & Monetization](#payments--monetization)
-13. [Terminal Engine & Cyber Tooling](#terminal-engine--cyber-tooling)
-14. [Reverse-Engineering / Tool Adapters](#reverse-engineering--tool-adapters)
-15. [Configuration & Environment](#configuration--environment)
-16. [Developer Workflow](#developer-workflow)
-17. [Testing Strategy](#testing-strategy)
-18. [CI/CD](#cicd)
-19. [Deployment](#deployment)
-20. [Observability](#observability)
-21. [Technology Stack & Dependencies](#technology-stack--dependencies)
-22. [Repository Statistics](#repository-statistics)
-23. [Known Limitations](#known-limitations)
-24. [Roadmap](#roadmap)
-25. [Confidentiality Notice](#confidentiality-notice)
-26. [License](#license)
+| | | |
+|---|---|---|
+| 1. [Overview](#overview) | 10. [Security Architecture](#security-architecture) | 19. [Deployment](#deployment) |
+| 2. [Architecture Overview](#architecture-overview) | 11. [Database Layer](#database-layer) | 20. [Observability](#observability) |
+| 3. [Repository Layout](#repository-layout) | 12. [Payments & Monetization](#payments--monetization) | 21. [Technology Stack & Dependencies](#technology-stack--dependencies) |
+| 4. [Subsystem Reference](#subsystem-reference) | 13. [Terminal Engine & Cyber Tooling](#terminal-engine--cyber-tooling) | 22. [Repository Statistics](#repository-statistics) |
+| 5. [Memory Architecture](#memory-architecture) | 14. [Reverse-Engineering / Tool Adapters](#reverse-engineering--tool-adapters) | 23. [Known Limitations](#known-limitations) |
+| 6. [Orchestration & Execution Layer](#orchestration--execution-layer) | 15. [Configuration & Environment](#configuration--environment) | 24. [Roadmap](#roadmap) |
+| 7. [Provider Abstraction](#provider-abstraction) | 16. [Developer Workflow](#developer-workflow) | 25. [Confidentiality Notice](#confidentiality-notice) |
+| 8. [Agent Runtime](#agent-runtime) | 17. [Testing Strategy](#testing-strategy) | 26. [License](#license) |
+| 9. [Plugin System & Marketplace](#plugin-system--marketplace) | 18. [CI/CD](#cicd) | |
 
 ---
 
@@ -345,6 +362,8 @@ Two bundled plugins are present:
 
 ## Security Architecture
 
+[![Security](https://img.shields.io/badge/Security-Hand--Written%20Core-critical?style=flat-square&logo=shieldsdotio&logoColor=white)](#security-architecture)
+
 Security is one of the most heavily documented subsystems in the repository — several files carry explicit `SECURITY: Pure TypeScript, zero AI assistance` headers, and the in-repo README labels five files as `[HAND-WRITTEN]` versus `[AI-ASSISTED]`, distinguishing the trust-critical core from integration glue.
 
 ### Threat Model / "Five Walls"
@@ -380,6 +399,10 @@ The in-repo README documents five independent, defense-in-depth layers. Cross-re
 
 ## Database Layer
 
+[![PostgreSQL](https://img.shields.io/badge/-PostgreSQL%2016-4169E1?style=flat-square&logo=postgresql&logoColor=white)](#database-layer)
+[![Redis](https://img.shields.io/badge/-Redis%207-DC382D?style=flat-square&logo=redis&logoColor=white)](#database-layer)
+[![SQLite](https://img.shields.io/badge/-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](#database-layer)
+
 ### Schema
 
 `db/migrations/001_init.sql` establishes the initial PostgreSQL schema. Tables identified:
@@ -407,6 +430,8 @@ The in-repo README documents five independent, defense-in-depth layers. Cross-re
 ---
 
 ## Payments & Monetization
+
+[![Razorpay](https://img.shields.io/badge/-Razorpay-0C2451?style=flat-square&logo=razorpay&logoColor=white)](#payments--monetization)
 
 `payments/razorpay.ts` (244 lines) implements Razorpay-based payments with IP-based geo-routing:
 
@@ -502,6 +527,8 @@ Additional environment variables required by specific integrations (see [Reverse
 
 ## Testing Strategy
 
+[![Vitest](https://img.shields.io/badge/-Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)](#testing-strategy)
+
 The analyzed subset contains **18 test files** under `tests/`, all Vitest-based:
 
 ```
@@ -535,6 +562,8 @@ The repository's own `reports/audits/master-foundation-audit.md` documents captu
 
 ## CI/CD
 
+[![GitHub Actions](https://img.shields.io/badge/-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](#cicd)
+
 `.github/workflows/ci.yml` defines a single `build` job on `ubuntu-latest`, triggered on push/PR to `main`/`master`:
 
 1. Checkout (`actions/checkout@v4`)
@@ -550,6 +579,9 @@ There is no separate deploy, security-scan, or release job in the analyzed CI co
 ---
 
 ## Deployment
+
+[![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](#deployment)
+[![Kubernetes](https://img.shields.io/badge/-Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](#deployment)
 
 ### Containerization
 
@@ -571,6 +603,10 @@ These two images disagree on Node version (20 vs. 18), port (9100 vs. 8080), and
 ---
 
 ## Observability
+
+[![Prometheus](https://img.shields.io/badge/-Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)](#observability)
+[![Grafana](https://img.shields.io/badge/-Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)](#observability)
+[![Loki](https://img.shields.io/badge/-Loki-F5A800?style=flat-square&logo=grafana&logoColor=white)](#observability)
 
 `ops/monitoring/` contains a self-hosted observability stack configuration:
 
@@ -687,43 +723,55 @@ These figures should not be treated as the total codebase size — the Repomix i
 
 ## Known Limitations
 
-This section is derived directly from the repository's own audit artifacts (`reports/audits/master-foundation-audit.md`, `INTEGRATION_LEFTOVERS_REPORT.md`, `MISSING_PRODUCTION_INPUTS.txt`) rather than external inference, and should be treated as a live punch list, not historical trivia.
+> **Live punch list, not historical trivia.** This section is derived directly from the repository's own audit artifacts (`reports/audits/master-foundation-audit.md`, `INTEGRATION_LEFTOVERS_REPORT.md`, `MISSING_PRODUCTION_INPUTS.txt`) rather than external inference.
 
-1. **Foundation Freeze not declared.** The repository's own Master Foundation Audit states test and build results are non-deterministic across runs: the same integration suite has both passed cleanly (`production-foundation.test.ts` 4/4, `integration-merged.test.ts` 5/5) and failed to even start due to a `pathe` module-resolution error in other captured runs.
-2. **Toolchain/environment instability.** Some build runs report `tsc` errors ("Cannot find type definition file for 'node'", "Unknown compiler option 'preserveShebang'"), symptomatic of a mismatched global vs. local `tsc` binary or an incomplete `node_modules` install.
-3. **Native module build risk on Windows.** `better-sqlite3` requires a native toolchain (Visual Studio Build Tools + Python) that is not guaranteed present on contributor machines; `npm ci --no-optional` is the documented workaround for skipping optional native modules.
-4. **Duplicated module trees.** `memory/`, `orchestration/`, and `security/` each have a parallel, overlapping implementation under `src/`. These need an explicit reconciliation decision (canonical source + deletion of the other, or a documented reason for the split) before this can be called a clean production layout.
-5. **Duplicate SQL migration numbering**, per the master audit — `db/migrations/001_init.sql` and the TypeScript-embedded `fuel/schema.ts` schema-setup path are two separate sources of schema truth.
-6. **Dual orchestration layers without an integration contract** — `orchestration/` (topology/governance/fuel/tracing) and `packages/core/agent/orchestrator.ts` are separate orchestrator implementations whose relationship is not made explicit in the analyzed source.
-7. **Vendor-brand leakage.** The master audit explicitly flags that supplier/upstream names ("Claude," "OpenClaw," "Ruflo") remain in documentation and possibly in code paths, and recommends a full sweep/replacement before external delivery. Note also that this generated README preserves those internal references where they name real subsystems (e.g., `adapters/openclaw.ts`) because removing them would misrepresent the source; a brand-neutralization pass on the *code itself* is a separate, recommended engineering task.
-8. **Dependency and lint-tooling version skew** between the two packages in this monorepo (TypeScript 5.5 vs. 6.0, ESLint 8 vs. 10, `@typescript-eslint` 7 vs. 8) — see [Version Skew Flags](#version-skew-flags).
-9. **CI pins Node 18** while the primary Dockerfile and core package tooling target Node 20 — a latent source of "works in CI, fails in prod" or vice versa.
-10. **Two Dockerfiles disagree** on Node version, exposed port, and entrypoint (`Dockerfile` → 9100/`dist/runtime.js` vs. `docker/main-engine.Dockerfile` → 8080/`dist/main-engine.js`); the Kubernetes manifest is wired to the latter.
-11. **Reverse-engineering pipeline incomplete.** `MISSING_PRODUCTION_INPUTS.txt` enumerates required external tooling and credentials (Ghidra headless path + Jython Python, `OTX_API_KEY`, and by extension the other cyber-tool credentials) that are not confirmed present; the OTX → Ghidra → Godot pipeline should be treated as unverified/non-functional until each item is provisioned.
-12. **Root-level memory JSON files** (`claude-memory.json`, `openclaw-memory.json`, etc.) appear to be development-session artifacts committed at the repository root rather than intentional application data — recommend confirming whether these should be `.gitignore`d.
-13. **`AI-powered search` in `EnhancedMemoryManager` is not yet a true vector/embedding search** — the code's own comment states it is currently enhanced text matching with basic semantic expansion, "in real implementation, use embeddings and vector search."
-14. **CI has no dedicated security-scan or dependency-audit job** — `scripts/security-scan.mjs` exists but is not invoked by `.github/workflows/ci.yml`; `npm-audit.json` / `npm-outdated.json` exist under `reports/audits/` as point-in-time captures, not a recurring pipeline check.
+| # | Limitation | Detail |
+|---|---|---|
+| 1 | **Foundation Freeze not declared** | The repository's own Master Foundation Audit states test and build results are non-deterministic across runs: the same integration suite has both passed cleanly (`production-foundation.test.ts` 4/4, `integration-merged.test.ts` 5/5) and failed to even start due to a `pathe` module-resolution error in other captured runs. |
+| 2 | **Toolchain/environment instability** | Some build runs report `tsc` errors ("Cannot find type definition file for 'node'", "Unknown compiler option 'preserveShebang'"), symptomatic of a mismatched global vs. local `tsc` binary or an incomplete `node_modules` install. |
+| 3 | **Native module build risk on Windows** | `better-sqlite3` requires a native toolchain (Visual Studio Build Tools + Python) that is not guaranteed present on contributor machines; `npm ci --no-optional` is the documented workaround for skipping optional native modules. |
+| 4 | **Duplicated module trees** | `memory/`, `orchestration/`, and `security/` each have a parallel, overlapping implementation under `src/`. These need an explicit reconciliation decision (canonical source + deletion of the other, or a documented reason for the split) before this can be called a clean production layout. |
+| 5 | **Duplicate SQL migration numbering** | `db/migrations/001_init.sql` and the TypeScript-embedded `fuel/schema.ts` schema-setup path are two separate sources of schema truth, per the master audit. |
+| 6 | **Dual orchestration layers without an integration contract** | `orchestration/` (topology/governance/fuel/tracing) and `packages/core/agent/orchestrator.ts` are separate orchestrator implementations whose relationship is not made explicit in the analyzed source. |
+| 7 | **Vendor-brand leakage** | The master audit explicitly flags that supplier/upstream names ("Claude," "OpenClaw," "Ruflo") remain in documentation and possibly in code paths, and recommends a full sweep/replacement before external delivery. This generated README preserves those internal references where they name real subsystems (e.g., `adapters/openclaw.ts`) because removing them would misrepresent the source; a brand-neutralization pass on the *code itself* is a separate, recommended engineering task. |
+| 8 | **Dependency and lint-tooling version skew** | Between the two packages in this monorepo (TypeScript 5.5 vs. 6.0, ESLint 8 vs. 10, `@typescript-eslint` 7 vs. 8) — see [Version Skew Flags](#version-skew-flags). |
+| 9 | **CI pins Node 18** | While the primary Dockerfile and core package tooling target Node 20 — a latent source of "works in CI, fails in prod" or vice versa. |
+| 10 | **Two Dockerfiles disagree** | On Node version, exposed port, and entrypoint (`Dockerfile` → 9100/`dist/runtime.js` vs. `docker/main-engine.Dockerfile` → 8080/`dist/main-engine.js`); the Kubernetes manifest is wired to the latter. |
+| 11 | **Reverse-engineering pipeline incomplete** | `MISSING_PRODUCTION_INPUTS.txt` enumerates required external tooling and credentials (Ghidra headless path + Jython Python, `OTX_API_KEY`, and by extension the other cyber-tool credentials) that are not confirmed present; the OTX → Ghidra → Godot pipeline should be treated as unverified/non-functional until each item is provisioned. |
+| 12 | **Root-level memory JSON files** | (`claude-memory.json`, `openclaw-memory.json`, etc.) appear to be development-session artifacts committed at the repository root rather than intentional application data — recommend confirming whether these should be `.gitignore`d. |
+| 13 | **"AI-powered search" is not yet true vector search** | In `EnhancedMemoryManager`, the code's own comment states it is currently enhanced text matching with basic semantic expansion, "in real implementation, use embeddings and vector search." |
+| 14 | **No dedicated security-scan/dependency-audit CI job** | `scripts/security-scan.mjs` exists but is not invoked by `.github/workflows/ci.yml`; `npm-audit.json` / `npm-outdated.json` exist under `reports/audits/` as point-in-time captures, not a recurring pipeline check. |
 
 ---
 
 ## Roadmap
 
-The in-repo README documents a three-phase roadmap. This is reproduced here as **stated intent**, not verified delivery — none of the V2/V3 items below have corresponding implementation evidence in the analyzed source subset beyond what is already documented in this README:
+> Reproduced here as **stated intent**, not verified delivery — none of the V2/V3 items below have corresponding implementation evidence in the analyzed source subset beyond what is already documented in this README.
 
-- **V1 (documented target: June–August 2026)** — the 36-feature "frozen scope" set referenced throughout the in-repo README; current status per this audit is pre-Foundation-Freeze (see [Known Limitations](#known-limitations)).
-- **V2 (documented target: late 2026)** — expanded multi-agent orchestration (a 49-agent ceiling is referenced), a visual workflow builder ("Lobster"), team collaboration features, custom model training, and a self-hosted enterprise variant.
-- **V3 (documented target: 2027)** — browser extension, IDE integrations (VS Code, JetBrains), and expanded language/runtime support.
+| Phase | Target | Scope |
+|---|---|---|
+| **V1** | June – August 2026 | The 36-feature "frozen scope" set referenced throughout the in-repo README; current status per this audit is pre-Foundation-Freeze (see [Known Limitations](#known-limitations)). |
+| **V2** | Late 2026 | Expanded multi-agent orchestration (a 49-agent ceiling is referenced), a visual workflow builder ("Lobster"), team collaboration features, custom model training, and a self-hosted enterprise variant. |
+| **V3** | 2027 | Browser extension, IDE integrations (VS Code, JetBrains), and expanded language/runtime support. |
 
 ---
 
 ## Confidentiality Notice
 
+[![Confidential](https://img.shields.io/badge/Confidential-Do%20Not%20Distribute-critical?style=flat-square)](#confidentiality-notice)
+
 This repository and its contents are confidential and proprietary. Distribution, reproduction, or disclosure outside of authorized personnel is not permitted without prior written consent from the copyright holder. This README itself may contain information derived from source comments and internal audit reports that is sensitive from a security-architecture standpoint (e.g., the specifics of the HMAC/JWT/device-binding scheme, protected-file lists, and rate-limit thresholds); treat it with the same handling requirements as the source code itself.
 
 ## License
+
+[![License: UNLICENSED](https://img.shields.io/badge/License-UNLICENSED-red?style=flat-square)](#license)
 
 **UNLICENSED.** This is not open-source software. No license — MIT, Apache, GPL, or otherwise — is granted by this repository or this document. All rights are reserved.
 
 ## Copyright
 
 Copyright © 2026 Eishit Nigam. All Rights Reserved.
+
+<div align="center">
+<sub>Built with TypeScript, Fastify, and Go · Internal Use Only</sub>
+</div>
