@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Status](https://img.shields.io/badge/Status-fucking not working -orange?style=for-the-badge)](#known-limitations)
+[![Status](https://img.shields.io/badge/Status-not-working-yet-orange?style=for-the-badge)](#known-limitations)
 [![Version](https://img.shields.io/badge/Version-2026.1.0-blue?style=for-the-badge)](#overview)
 [![License](https://img.shields.io/badge/License-UNLICENSED-red?style=for-the-badge)](#license)
 [![Confidentiality](https://img.shields.io/badge/Confidentiality-Internal%20%2F%20Licensed%20Only-critical?style=for-the-badge)](#confidentiality-notice)
